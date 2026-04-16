@@ -1,282 +1,544 @@
 <!DOCTYPE html>
+
 <html>
+
 <head>
-  <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
-  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
-  <meta property="og:url" content="URL OF THE WEBSITE"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/image/your_banner_image.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-
-
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-  <title>UniDomain: Pretraining a Unified PDDL Domain from Real-World Demonstrations for Generalizable Robot Task Planning</title>
-  <!-- <link rel="icon" type="image/x-icon" href="static/images/favicon.ico"> -->
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
-
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
+  <meta charset="utf-8" />
+  <meta
+    content="UniDomain: Pretraining a Unified PDDL Domain from Real-World Demonstrations for Generalizable Robot Task Planning"
+    name="description" />
+  <meta
+    content="UniDomain: Pretraining a Unified PDDL Domain from Real-World Demonstrations for Generalizable Robot Task Planning"
+    property="og:title" />
+  <meta
+    content="A project page for UniDomain, a framework that pre-trains a unified PDDL domain from robot demonstrations for generalizable task planning."
+    property="og:description" />
+  <meta content="./" property="og:url">
+  <meta content="https://roboticsjtu.github.io/UniDomain-Assets/images/universe_domain_2.png" property="og:image">
+  <meta content="1200" property="og:image:width" />
+  <meta content="630" property="og:image:height" />
+  <meta content="UniDomain" name="twitter:title" />
+  <meta content="Pretraining a Unified PDDL Domain from Real-World Demonstrations for Generalizable Robot Task Planning"
+    name="twitter:description" />
+  <meta content="https://roboticsjtu.github.io/UniDomain-Assets/images/universe_domain_2.png" name="twitter:image" />
+  <meta content="summary_large_image" name="twitter:card" />
+  <meta content="robotics, planning, PDDL, VLM, LLM, task planning" name="keywords" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>UniDomain: Pretraining a Unified PDDL Domain from Real-World Demonstrations for Generalizable Robot Task
+    Planning</title>
+  <link href="https://roboticsjtu.github.io/UniDomain-Assets/images/universe_domain_2.png" rel="icon" type="image/png" />
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet" />
+  <link href="static/css/bulma.min.css" rel="stylesheet" />
+  <link href="static/css/bulma-carousel.min.css" rel="stylesheet" />
+  <link href="static/css/bulma-slider.min.css" rel="stylesheet" />
+  <link href="static/css/fontawesome.all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet" />
+  <link href="static/css/index.css" rel="stylesheet" />
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer="" src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/bulma-carousel.min.js"></script>
   <script src="static/js/bulma-slider.min.js"></script>
   <script src="static/js/index.js"></script>
+  <link href="static/css/unidomain-page.css" rel="stylesheet" />
 </head>
+
 <body>
-
-
   <section class="hero">
     <div class="hero-body">
-      <div class="container is-max-desktop">
+      <div class="site-wrap">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">UniDomain: Pretraining a Unified PDDL Domain from Real-World Demonstrations for Generalizable Robot Task Planning</h1>
-            <div class="is-size-5 publication-authors">
+            <div class="hero-title-stack">
+              <div class="hero-brand-line">UniDomain</div>
+              <h1 class="title is-1 publication-title">
+                Pretraining a
+                <span><span class="brand-purple">Uni</span>fied</span>
+                PDDL
+                <span class="brand-purple">Domain</span>
+                from Real-World Demonstrations for Generalizable Robot Task Planning
+              </h1>
             </div>
-            <div class="buttons is-centered" style="margin-top: 1.5em;">
+            <div class="authors-block">
+              <div class="author-line">Haoming Ye<sup>1,2*</sup>, Yunxiao Xiao<sup>2,3*</sup>, Cewu Lu<sup>1,2</sup>,
+                Panpan Cai<sup>1,2†</sup></div>
+              <div class="affiliation-line"><sup>1</sup>Shanghai Jiao Tong University <sup>2</sup>Shanghai
+                Innovation Institute <sup>3</sup>Beijing University of Posts and Telecommunications</div>
+            </div>
+            <div class="buttons is-centered" style="margin-top: 1.55em;">
               <a class="button has-text-white has-background-black is-rounded" href="https://arxiv.org/abs/2507.21545">
                 <span class="icon"><i class="fas fa-file-pdf"></i></span>
                 <span>Paper</span>
               </a>
-              <a class="button has-text-white has-background-black is-rounded" href="https://github.com/RoboticSJTU/UniDomain">
+              <a class="button has-text-white has-background-black is-rounded"
+                href="https://github.com/RoboticSJTU/UniDomain">
                 <span class="icon"><i class="fab fa-github"></i></span>
-                <span>Code <small style="font-size: 75%; color: #ccc;"></small></span>
+                <span>Code</span>
               </a>
-              <a class="button has-text-white has-background-black is-rounded" href="https://huggingface.co/datasets/SII-PrimoButterfly/UniDomain-Data">
+              <a class="button has-text-white has-background-black is-rounded"
+                href="https://huggingface.co/datasets/SII-PrimoButterfly/UniDomain-Data">
                 <span class="icon"><i class="fas fa-database"></i></span>
-                <span>Data <small style="font-size: 75%; color: #ccc;"></small></span>
+                <span>Data</span>
               </a>
             </div>
-
-
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <video poster="" id="tree" autoplay controls muted loop height="100%">
-        <source src="https://roboticsjtu.github.io/UniDomain-Assets/videos/UniDomain_Video.mp4" type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered" style="margin-top: 1em;">
-        A teaser video introducing <b>UniDomain</b>.
-      </h2>
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
-
-
-<!-- visualization  -->
-<section class="section">
-  <div class="container is-max-desktop has-text-centered">
-    <figure>
-      <img src="https://roboticsjtu.github.io/UniDomain-Assets/images/universe_domain.png" alt="Visualization of Unified Domain" style="max-width: 100%;">
-      <figcaption class="has-text-justified" style="margin-top: 0.5em;">
-        <b>Visualization of our pre-trained unified domain,</b> with 3,137 operator nodes (green) and
-        2,875 predicate nodes (purple).
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Robotic task planning in real-world environments requires reasoning over implicit constraints from language and vision. 
-            While LLMs and VLMs offer strong priors, they struggle with long-horizon structure and symbolic grounding. 
-            Existing methods that combine LLMs with symbolic planning often rely on handcrafted or narrow domains, limiting generalization. 
-            We propose <b>UniDomain</b>, a framework that pre-trains a PDDL domain from robot manipulation demonstrations and applies it for online robotic task planning. 
-            It extracts <i>single domains</i> from <b>12,393</b> manipulation videos to form an <i>all-domain</i> set with <b>3137</b> operators, <b>2875</b> predicates, and <b>16,481</b> causal edges. 
-            Given a target class of tasks, it retrieves relevant atomics from the all-domain set and systematically fuses them into high-quality <i>meta-domain</i> to support compositional generalization in planning. 
-            Experiments on diverse real-world tasks show that <b>UniDomain</b> solves complex, unseen tasks in a zero-shot manner, achieving up to <b>58%</b> higher task success and <b>160%</b> improvement in plan optimality over state-of-the-art LLM and LLM-PDDL baselines.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
-
-<!-- Main contributions -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Contributions</h2>
-        <div class="content has-text-justified">
-          <p>Our main contributions of this work include:</p>
-          <ul>
-            <li>The first framework to pre-train a unified PDDL domain for robotics from large-scale, real-world demonstrations.</li>
-            <li>A novel LLM-based domain fusion method for combining small, disconnected PDDL domains into a coherent and compact meta-domain that supports compositional generalization.</li>
-            <li>A novel online task planner that applies the fused meta-domain to solve general, unseen tasks through VLM-grounded PDDL planning.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Paper Introduction -->
-<section class="section hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <h2 class="title is-3 has-text-centered">Overview</h2>
-
-            <figure>
-              <img src="https://roboticsjtu.github.io/UniDomain-Assets/images/uni-domain-overview.png" alt="Overview of UniDomain">
-              <figcaption class="has-text-justified mt-3">
-                In the learning phase, atomic PDDL domains are extracted from visual-language robot demonstrations 
-                through keyframe extraction (a), VLM-based domain construction, and LLM-based closed-loop refinement (b). 
-                These domains collectively form a unified domain capturing broad manipulation knowledge.
-                During Domain Fusion (c), task-class-relevant atomic domains are retrieved and hierarchically merged 
-                into a compact meta-domain by aligning functionally overlapping predicates and operators.
-                <br><br>
-                In the planning phase, Online Planning, a task instruction and a scene image are used to construct 
-                a grounded PDDL problem (d), which is then solved by a classical planner (e) using the fused meta-domain 
-                to produce executable plans (f).
-              </figcaption>
-            </figure>
-
+  </section>
+  <section class="section section-tight">
+    <div class="site-wrap">
+      <div class="section-shell abstract-shell">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title abstract-title">Abstract</h2>
+            <div class="text-panel">
+              <div class="content has-text-justified">
+                <p>
+                  Robotic task planning in real-world environments requires reasoning over implicit constraints from
+                  language and vision.
+                  While LLMs and VLMs offer strong priors, they struggle with long-horizon structure and symbolic
+                  grounding.
+                  Existing methods that combine LLMs with symbolic planning often rely on handcrafted or narrow domains,
+                  limiting generalization.
+                  We propose <b>UniDomain</b>, a framework that pre-trains a PDDL domain from robot manipulation
+                  demonstrations and applies it for online robotic task planning.
+                  It extracts <i>single domains</i> from <b>12,393</b> manipulation videos to form an <i>all-domain</i>
+                  set with <b>3137</b> operators, <b>2875</b> predicates, and <b>16,481</b> causal edges.
+                  Given a target class of tasks, it retrieves relevant atomics from the all-domain set and
+                  systematically fuses them into high-quality <i>meta-domain</i> to support compositional generalization
+                  in planning.
+                  Experiments on diverse real-world tasks show that <b>UniDomain</b> solves complex, unseen tasks in a
+                  zero-shot manner, achieving up to <b>58%</b> higher task success and <b>160%</b> improvement in plan
+                  optimality over state-of-the-art LLM and LLM-PDDL baselines.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+  <section class="section section-tight">
+    <div class="site-wrap">
+      <div class="section-shell hero-video-shell">
+        <div class="figure-frame">
+          <div class="media-stage" style="aspect-ratio: 16 / 9;">
+            <video autoplay="" controls="" id="tree" loop="" muted="" playsinline="" poster="">
+              <source src="https://roboticsjtu.github.io/UniDomain-Assets/videos/UniDomain_Video.mp4"
+                type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-
-<!-- Image carousel -->
-<section class="section hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-
-            <!-- 第一部分：Comparison Results -->
-            <h2 class="title is-3">Comparison Results</h2>
-            <p>
-              The evaluation tasks span 4 unseen task domains: BlockWorld, Desktop, Kitchen, and Combination. There are 100 tasks in total. We compare UniDomain against two categories of methods. The first three methods utilize LLMs or VLMs as planners, while the latter three approaches integrate LLMs with PDDL planning.
+  <section class="section section-tight">
+    <div class="site-wrap">
+      <div class="section-shell soft-warm highlights-shell">
+        <div class="has-text-centered section-heading">
+          <h2 class="title is-3">Highlights</h2>
+          <p class="section-subtitle">Teach robots a reusable planning world from demonstrations.</p>
+        </div>
+        <div class="highlight-grid">
+          <div class="highlight-feature-card">
+            <div class="highlight-feature-top">
+              <div>
+                <div class="highlight-kicker">Pretraining from Real-World Demonstrations</div>
+                <div class="highlight-metric">
+                  <span class="highlight-metric-line">12,393</span>
+                  <span class="highlight-metric-line">demonstrations</span>
+                </div>
+              </div>
+              <div class="highlight-feature-icon"><i class="fas fa-layer-group"></i></div>
+            </div>
+            <p>Pretrain once</b>, then reuse symbolic knowledge for <b>unseen tasks</b> with <b>zero-shot
+                planning</b>.</p>
+          </div>
+          <div class="highlight-feature-card">
+            <div class="highlight-feature-top">
+              <div>
+                <div class="highlight-kicker">Unified Domain as Planning World</div>
+                <div class="highlight-metric">
+                  <span class="highlight-metric-line">3,137 operators</span>
+                  <span class="highlight-metric-line">2,875 predicates</span>
+                  <span class="highlight-metric-line">16,481 causal edges</span>
+                </div>
+              </div>
+              <div class="highlight-feature-icon"><i class="fas fa-project-diagram"></i></div>
+            </div>
+            <p><b>One reusable symbolic graph</b> built from <b>real robot demonstrations</b>.</p>
+          </div>
+          <div class="highlight-feature-card">
+            <div class="highlight-feature-top">
+              <div>
+                <div class="highlight-kicker">State-of-the-Art Performance</div>
+                <div class="highlight-metric">
+                  <span class="highlight-metric-line">+58% success</span>
+                  <span class="highlight-metric-line">+160% optimality</span>
+                </div>
+              </div>
+              <div class="highlight-feature-icon"><i class="fas fa-trophy"></i></div>
+            </div>
+            <p>On <b>unseen long-horizon tasks</b>, UniDomain beats strong <b>LLM-only</b> and <b>LLM-PDDL</b>
+              baselines.</p>
+          </div>
+          <div class="highlight-feature-card">
+            <div class="highlight-feature-top">
+              <div>
+                <div class="highlight-kicker">Real-World Drink Serving</div>
+                <div class="highlight-metric">
+                  <span class="highlight-metric-line">Dual-arm humanoid</span>
+                  <span class="highlight-metric-line">robot serving</span>
+                </div>
+              </div>
+              <div class="highlight-feature-icon"><i class="fas fa-robot"></i></div>
+            </div>
+            <p>Users can <b>speak what they want</b>, and the robot prepares and <b>serves the drink at the table</b>.
             </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="site-wrap">
+      <div class="group-shell unified-group">
+        <div class="group-stack">
+          <div class="subsection-card">
+            <div class="unified-intro-wrap">
+              <div class="subsection-heading">
+                <h3 class="subsection-title">Inside the Unified Domain</h3>
+              </div>
+              <div class="section-desc">
+                <div class="desc-panel">
+                  <div class="md-text">
+                    <ul class="bullet-list">
+                      <li><b>One graph, two kinds of knowledge.</b> In the unified domain, <b>predicate nodes</b> in
+                        <b>purple</b> describe world states, while <b>operator nodes</b> in <b>green</b> describe
+                        reusable robot actions.
+                      </li>
+                      <li><b>Causality is explicit.</b> The edges capture the semantic relationships used in planning,
+                        including how predicates and operators connect through preconditions and effects.</li>
+                      <li><b>Local clusters reveal reusable patterns.</b> Nearby nodes often reflect predicates and
+                        operators that frequently appear together, exposing reusable planning motifs across tasks.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <figure class="figure-frame">
+                <img alt="Visualization of Unified Domain" class="paper-image tall-image"
+                  src="https://roboticsjtu.github.io/UniDomain-Assets/images/universe_domain.png" />
+                <figcaption class="simple-caption">Visualization of our pre-trained unified domain, with 3,137 operator
+                  nodes (green) and 2,875 predicate nodes (purple).</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="subsection-card">
+            <div class="subsection-heading">
+              <h3 class="subsection-title">Navigate in the Graph</h3>
+            </div>
 
-            <ul>
-              <li> Code-as-Policies: Directly generates executable Python-style plans from language instructions. </li>
-              <li> ReAct: Improves robustness through closed-loop reasoning with feedback. </li>
-              <li> VLM-CoT: Applies chain-of-thought prompting in a zero-shot vision-language setting. </li>
-              <li> ISR-LLM: Translates instructions into PDDL specifications and iteratively refines plans with validator feedback.</li>
-              <li> VLM-PDDL: Grounds scene and language into symbolic specifications and plans with classical solvers.</li>
-              <li> BoN-iVML: Generates an initial PDDL domain via Best-of-N sampling, refines it with verbalized feedback, and then constructs the problem file for planning.</li>
-            </ul>
+            <figure class="figure-frame">
+              <div class="graph-widget-shell">
+                <div id="unidomain-graph-widget"></div>
+                <div aria-label="Interaction tips" class="graph-tip-wrap graph-tip-floating" id="graph-tip-anchor"
+                  tabindex="0">
+                  <span class="graph-tip-trigger"><i class="fas fa-lightbulb"></i><span
+                      class="graph-tip-text">Tips</span></span>
+                  <div class="graph-tip-tooltip">
+                    <div class="graph-tip-title">Interaction Tips</div>
+                    <ul>
+                      <li><b>Hover</b> to inspect a node neighborhood.</li>
+                      <li><b>Select</b> a node to focus on its local structure.</li>
+                      <li><b>Click empty space</b> to clear the current selection.</li>
+                      <li><b>Drag nodes</b> to adjust positions.</li>
+                      <li><b>Use the mouse wheel</b> to zoom in and out.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="graph-bottom-texts">
+                <div class="graph-bottom-line primary" id="graph-view-note-primary"><b>Unified Domain (10% Sample)</b>:
+                  A sampled view of the full graph, showing the scale and connectivity learned from demonstrations.
+                </div>
+              </div>
+            </figure>
+          </div>
+          <div class="subsection-card">
+            <div class="subsection-heading">
+              <h3 class="subsection-title">The Vocabulary of the Graph</h3>
+            </div>
+            <div class="section-desc">
+              <div class="desc-panel">
+                <div class="md-text">
+                  <ul class="bullet-list">
+                    <li><b>Broad Coverage.</b> UniDomain spans <b>170</b> action categories, from everyday verbs like
+                      <b>push</b> and <b>stir</b> to fine-grained behaviors such as <b>scrunch</b> and <b>rub</b>.
+                      The compact meta-domain still preserves rich semantic knowledge for efficient planning.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="responsive-two-panel">
+              <div class="panel-card action-panel">
+                <div class="action-carousel">
+                  <button aria-label="Previous view" class="carousel-arrow left" id="action-prev"
+                    type="button">❮</button>
+                  <div class="carousel-track" id="action-carousel-track"></div>
+                  <button aria-label="Next view" class="carousel-arrow right" id="action-next" type="button">❯</button>
+                </div>
+                <div class="carousel-meta">
+                  <div class="carousel-caption has-text-centered" id="action-caption">View 1</div>
+                  <div class="carousel-dots" id="action-dots"></div>
+                </div>
+              </div>
+              <div class="panel-card">
+                <div class="media-stage chart-stage">
+                  <img alt="Action type distribution of synthesized meta domain"
+                    src="https://roboticsjtu.github.io/UniDomain-Assets/images/Action_type_distribution_of_Sythesized_domain.png" />
+                </div>
+                <div class="simple-caption">Meta Domain</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="site-wrap">
+      <div class="group-shell showcase-group">
+        <div class="group-stack">
 
-            <figure>
-              <img src="https://roboticsjtu.github.io/UniDomain-Assets/images/baseline.png" alt="Comparison results of UniDomain and baselines">
-              <figcaption>
-                Comparison results of <b>UniDomain</b> and state-of-the-art methods on unseen evaluation tasks:
-                (a) success rates ↑, success-weighted relative path lengths ↑, and optimality rates with thresholds (K = 2, 1, 0) ↑;
-                (b) thinking time (s) ↓ of the top-performing methods;
-                (c) number of LLM calls ↓ of the top-performing methods.
-                Average values are shown with standard errors.
+          <div class="subsection-card">
+            <div class="subsection-heading">
+              <h3 class="subsection-title">See Planning in Action</h3>
+            </div>
+            <div class="section-desc">
+              <div class="desc-panel">
+                <div class="md-text has-text-centered">
+                  <p>Given a scene image and a natural-language instruction, UniDomain grounds a PDDL problem and solves
+                    it into an executable plan.</p>
+                </div>
+              </div>
+            </div>
+            <div class="tab-buttons" id="task-demo-tabs"></div>
+            <div class="io-grid">
+              <div class="task-card">
+                <div class="task-visual-wrap">
+                  <div class="media-stage photo-stage">
+                    <img alt="Task input image" id="task-demo-image" src="https://roboticsjtu.github.io/UniDomain-Assets/images/overview_task.png" />
+                  </div>
+                  <div class="task-instruction">
+                    <div class="label">Task Instruction</div>
+                    <div id="task-demo-instruction">Move the corn from the pot into the orange bowl, wipe the table with
+                      the towel in the drawer and put it back to the closed drawer.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="output-stack">
+                <div class="code-card">
+                  <h3>PDDL Problem Generated by <span class="brand-purple">UniDomain</span></h3>
+                  <div class="scroll-pane" id="task-problem-pane"></div>
+                </div>
+                <div class="code-card">
+                  <h3>Executable Plan</h3>
+                  <div class="scroll-pane" id="task-plan-pane"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="site-wrap">
+      <div class="group-shell results-group">
+        <div class="group-stack">
+          <div class="subsection-card">
+            <div class="subsection-heading">
+              <h3 class="subsection-title">From Demonstrations to Planning</h3>
+            </div>
+            <div class="section-desc">
+              <div class="desc-panel">
+                <div class="md-text">
+                  <ul class="bullet-list">
+                    <li><b>Pretrain symbolic domains from demonstrations.</b> UniDomain segments each video into
+                      keyframes, proposes an initial domain, and refines it through closed-loop verification.</li>
+                    <li><b>Fuse relevant domain fragments into a meta-domain.</b> UniDomain retrieves the right
+                      domains and merges them into a compact planning graph for a task family.</li>
+                    <li><b>Ground the scene and plan online.</b> UniDomain grounds a scene image and user instruction
+                      into a PDDL problem, which is then solved into a plan.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <figure class="figure-frame">
+              <img alt="Overview of UniDomain" class="paper-image"
+                src="https://roboticsjtu.github.io/UniDomain-Assets/images/uni-domain-overview.png" />
+              <figcaption class="simple-caption">
+                UniDomain first learns reusable domains from demonstrations, then fuses the right planning
+                graph for a task family, and finally grounds the scene to produce a plan.
               </figcaption>
             </figure>
-
-            <!-- 第二部分：Ablation Studies -->
-            <h2 class="title is-3">Ablation Studies</h2>
-            <p>
-              We conduct ablation studies to understand the contributions of core components in UniDomain.
-              Results show that removing the closed-loop verification significantly reduces atomic domain quality,
-              causing failures in solvability and task logic. Hierarchical fusion is critical, as a naive union
-              of atomic domains or direct LLM-based merging yields unusable domains due to semantic and
-              structural inconsistencies. Additionally, predicate grouping and task-relevant filtering substantially
-              boost planning performance, particularly in tasks requiring complex reasoning and compositional
-              generalization.
-            </p>
-
-            <figure>
-              <img src="https://roboticsjtu.github.io/UniDomain-Assets/images/ab1.png" alt="Ablation study on domain generation">
-              <figcaption>
-                Results for ablation studies on domain generation:
-                (a) ablation on the atomic domain learning method;
-                (b) ablation on the domain fusion method.
-                All values are success rates ↑ with standard errors.
+          </div>
+          <div class="subsection-card">
+            <div class="subsection-heading">
+              <h3 class="subsection-title">State-of-the-Art Performance</h3>
+            </div>
+            <div class="section-desc">
+              <div class="desc-panel">
+                <div class="md-text">
+                  <p class="plain-copy">Across <b>100 unseen long-horizon tasks</b> in <b>four domains</b>, UniDomain
+                    outperforms both
+                    direct <b>LLM/VLM planners</b> and hybrid <b>LLM-PDDL baselines</b> on success, plan quality, and
+                    efficiency.</p>
+                </div>
+              </div>
+            </div>
+            <figure class="figure-frame">
+              <img alt="Comparison results of UniDomain and baselines" class="paper-image"
+                src="https://roboticsjtu.github.io/UniDomain-Assets/images/baseline.png" />
+              <figcaption class="simple-caption">
+                Main comparison on unseen tasks: UniDomain leads on core planning metrics while maintaining competitive
+                runtime and fewer LLM calls among top-performing methods.
               </figcaption>
             </figure>
-
-            <figure>
-              <img src="https://roboticsjtu.github.io/UniDomain-Assets/images/ab2.png" alt="Ablation study of the UniDomain planner">
-              <figcaption>
-                Results for ablation study of the <b>UniDomain</b> planner.
-                Each bar shows average task success rates ↑ with standard errors.
+            <div class="tab-buttons metric-tab-buttons" id="supplement-tabs"></div>
+            <div class="combined-stage compact-results">
+              <div class="legend-embed">
+                <img alt="Shared legend for specific result figures" src="https://roboticsjtu.github.io/UniDomain-Assets/images/specific_legend.jpg" />
+              </div>
+              <div class="legend-divider"></div>
+              <div class="result-image-wrap">
+                <img alt="Specific comparison result" id="supplement-image"
+                  src="https://roboticsjtu.github.io/UniDomain-Assets/images/specific_baseline_comparison_SR.png" />
+              </div>
+            </div>
+            <div class="metric-caption" id="supplement-caption">Success Rate breakdown</div>
+          </div>
+          <div class="subsection-card">
+            <div class="subsection-heading">
+              <h3 class="subsection-title">Why It Works</h3>
+            </div>
+            <div class="section-desc">
+              <div class="desc-panel">
+                <div class="md-text">
+                  <ul class="bullet-list">
+                    <li><b>Verification keeps the learned domains usable.</b> Without closed-loop verification, atomic
+                      domains become brittle in syntax, solvability, and task logic.</li>
+                    <li><b>Hierarchical fusion builds a coherent planning graph.</b> Naive union or direct
+                      LLM-only merging produces domains that do not compose cleanly.</li>
+                    <li><b>Task-relevant grounding makes the planner much stronger.</b> Predicate grouping and
+                      task-relevant filtering significantly improve planning performance.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <figure class="figure-frame" style="margin-bottom: 1.25rem;">
+              <img alt="Ablation study on domain generation" class="paper-image ablation-image-top"
+                src="https://roboticsjtu.github.io/UniDomain-Assets/images/ab1.png" />
+              <figcaption class="simple-caption">
+                Closed-loop verification and hierarchical fusion are essential for building usable atomic domains and
+                compact meta-domains.
               </figcaption>
             </figure>
-
-          </div> <!-- .content -->
-        </div> <!-- .column -->
-      </div> <!-- .columns -->
-    </div> <!-- .container -->
-  </div> <!-- .hero-body -->
-</section>
-
-      <!-- End image carousel -->
-
+            <figure class="figure-frame">
+              <img alt="Ablation study of the UniDomain planner" class="paper-image ablation-image-bottom"
+                src="https://roboticsjtu.github.io/UniDomain-Assets/images/ab2.png" />
+              <figcaption class="simple-caption">
+                Predicate grouping and task-relevant filtering significantly improve planning performance on
+                compositional tasks.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="site-wrap">
+      <div class="group-shell showcase-group">
+        <div class="group-stack">
+          <div class="subsection-card">
+            <div class="subsection-heading">
+              <h3 class="subsection-title">From Language to a Drink on the Table</h3>
+            </div>
+            <div class="section-desc">
+              <div class="desc-panel">
+                <div class="md-text">
+                  <p class="plain-copy">UniDomain can be seamlessly integrated into a <b>real robot system</b>. In our
+                    drink-making setup,
+                    a <b>dual-arm humanoid robot</b> takes <b>spoken requests</b>, reasons over ingredients and
+                    preparation steps, and <b>serves the finished drink to the user</b>.</p>
+                  <p class="plain-copy">The user can <b>customize what to make</b> from available ingredients such as
+                    <b>tea</b>,
+                    <b>milk</b>, <b>water</b>, <b>floral teas</b>, and fruit syrups including <b>mango</b>,
+                    <b>lychee</b>, and <b>kumquat lemon</b>, rather than choosing from a single fixed recipe.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="example-prompt"><b>Example request:</b> “Make me a cup of milk tea with mango juice.”</div>
+            <figure class="figure-frame">
+              <div class="media-stage" style="aspect-ratio: 16 / 9;">
+                <video controls="" loop="" muted="" playsinline="" preload="metadata">
+                  <source src="https://roboticsjtu.github.io/UniDomain-Assets/videos/real-world-demo.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="site-wrap">
+      <div class="section-shell">
+        <div class="has-text-centered section-heading">
+          <h2 class="title is-3">BibTeX</h2>
+        </div>
+        <div class="bib-card">
+          <div class="bib-header">
+            <button class="copy-button" id="copy-bibtex" type="button">Copy</button>
+          </div>
+          <pre class="bibtex-block" id="bibtex-content">@inproceedings{ye2025unidomain,
+    title={UniDomain: Pretraining a Unified {PDDL} Domain from Real-World Demonstrations for Generalizable Robot Task Planning},
+    author={Haoming Ye and Yunxiao Xiao and Cewu Lu and Panpan Cai},
+    booktitle={The Thirty-ninth Annual Conference on Neural Information Processing Systems},
+    year={2025},
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
   <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
+    <div class="site-wrap">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website is licensed under a
+              <a href="http://creativecommons.org/licenses/by-sa/4.0/" rel="license" target="_blank">
+                Creative Commons Attribution-ShareAlike 4.0 International License
+              </a>.
+            </p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</footer>
+  </footer>
+  <script src="static/js/visgraph.min.js"></script>
+  <script src="static/js/visgraph-layout.min.js"></script>
+  <script src="static/js/unified_domain_graph.js"></script>
+  <script src="static/js/meta_domain_graph.js"></script>
+  <script src="static/js/unidomain-graph-widget.js"></script>
+  <script src="static/js/unidomain-page-data.js"></script>
+  <script src="static/js/unidomain-page.js"></script>
+</body>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+</html>
