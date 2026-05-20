@@ -752,11 +752,16 @@ save_dir/
 If you find our work helpful, please cite:
 
 ```bibtex
-@inproceedings{ye2025unidomain,
-    title={UniDomain: Pretraining a Unified {PDDL} Domain from Real-World Demonstrations for Generalizable Robot Task Planning},
-    author={Haoming Ye and Yunxiao Xiao and Cewu Lu and Panpan Cai},
-    booktitle={The Thirty-ninth Annual Conference on Neural Information Processing Systems},
-    year={2025},
+@inproceedings{NEURIPS2025_b8358a00,
+ author = {Ye, Haoming and Xiao, Yunxiao and Lu, Cewu and Cai, Panpan},
+ booktitle = {Advances in Neural Information Processing Systems},
+ editor = {D. Belgrave and C. Zhang and H. Lin and R. Pascanu and P. Koniusz and M. Ghassemi and N. Chen},
+ pages = {126668--126713},
+ publisher = {Curran Associates, Inc.},
+ title = {UniDomain: Pretraining a Unified PDDL Domain from Real-World Demonstrations for Generalizable Robot Task Planning},
+ url = {https://proceedings.neurips.cc/paper_files/paper/2025/file/b8358a00e5b870194b974ddf8dd415c3-Paper-Conference.pdf},
+ volume = {38},
+ year = {2025}
 }
 ```
 
