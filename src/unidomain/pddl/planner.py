@@ -14,6 +14,7 @@ Architecture Position:
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -120,12 +121,17 @@ class PDDLPlanner:
         search_strategy = "astar(lmcut())"
 
         command = [
-            "python", self._fast_downward_path,
+            sys.executable, self._fast_downward_path,
             "--plan-file", output_path,
             str(domain_file),
             str(problem_file),
             "--search", search_strategy
         ]
+
+        # An unsolvable rerun may leave a previous plan file untouched. Remove
+        # only this run's exact output target before invoking the planner.
+        output_path = Path(output_path)
+        output_path.unlink(missing_ok=True)
 
         start_time = time.perf_counter_ns()
 
@@ -144,24 +150,34 @@ class PDDLPlanner:
                     cwd=temp_dir
                 )
                 # On success, Fast Downward writes to --plan-file (output_path) automatically.
+                if not output_path.is_file():
+                    raise RuntimeError(
+                        "Fast Downward exited successfully without writing a plan"
+                    )
             
             except subprocess.CalledProcessError as e:
-                # Environment variable does not point to a valid Fast Downward executable
-                if e.stderr:
+                planner_stdout = e.stdout or ""
+                complete_search_marker = (
+                    "Completely explored state space -- no solution!"
+                )
+                proved_unsolvable = e.returncode in {10, 11} or (
+                    e.returncode == 12
+                    and complete_search_marker in planner_stdout
+                )
+                if proved_unsolvable:
+                    output_path = setup_path(output_path, is_file=True)
+                    output_path.write_text(planner_stdout, encoding="utf-8")
+                else:
+                    details = e.stderr or planner_stdout or "no planner diagnostics"
                     raise RuntimeError(
-                        f"Run Fast Downward failed: {e.stderr}. "
-                        "This is likely the path to Fast Downward is incorrect. "
-                        f"Please check {self._fast_downward_path}"
-                    )
-                
-                # On failure, write the error log to the output path for debugging analysis
-                planner_error = e.stdout
-                output_path = setup_path(output_path, is_file=True)
-                output_path.write_text(planner_error, encoding="utf-8")
+                        f"Fast Downward failed with exit code {e.returncode}: "
+                        f"{details}"
+                    ) from e
 
-            except subprocess.TimeoutExpired:
-                output_path = setup_path(output_path, is_file=True)
-                output_path.write_text(f"Planner timed out after {timeout} seconds.", encoding="utf-8")
+            except subprocess.TimeoutExpired as error:
+                raise TimeoutError(
+                    f"Fast Downward timed out after {timeout} seconds"
+                ) from error
 
         if timer:
             planner_time = (time.perf_counter_ns() - start_time) / 1e9
@@ -183,6 +199,7 @@ class PDDLPlanner:
         """
 
         start_time = time.perf_counter_ns()
+        failures = []
         with ThreadPoolExecutor(max_workers=num_workers) as executor:
             # Map future to input arguments for error reporting
             future_to_paths = {
@@ -201,11 +218,15 @@ class PDDLPlanner:
                 try:
                     future.result()
                 except Exception as e:
-                    print(f"Error processing domain '{paths[0]}' and problem '{paths[1]}': {e}")
+                    failures.append(
+                        f"domain={paths[0]}, problem={paths[1]}: {e}"
+                    )
 
         # Record total wall-clock time for the batch
         total_time = (time.perf_counter_ns() - start_time) / 1e9
         self._recorder.record(total_time)
+        if failures:
+            raise RuntimeError("Planner execution failed:\n" + "\n".join(failures))
 
     def write_record(self, save_path: Paths) -> None:
         self._recorder.write_record(save_path)

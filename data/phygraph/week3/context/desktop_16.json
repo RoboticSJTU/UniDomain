@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1",
+  "scene_id": "desktop_16",
+  "source_task": "Desktop-16",
+  "goal": "(and (on_table tissue1 table1) (on book_white book_pink))",
+  "visible_inventory_complete": true,
+  "visible_inventory_provenance": "closed_inventory_benchmark_protocol",
+  "held_candidates_complete": true,
+  "held_candidates_provenance": "benchmark_initial_hand_protocol",
+  "hand_state_provenance": "benchmark_protocol",
+  "supplemental_entities": [
+    {"id": "robot1", "category": "robot", "provenance": "known_robot", "observed": false},
+    {"id": "tissue1", "category": "tissue", "provenance": "language_referent", "observed": false}
+  ]
+}

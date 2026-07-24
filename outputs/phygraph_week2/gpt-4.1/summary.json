@@ -1,0 +1,129 @@
+{
+  "schema_version": "week2-gpt41-smoke-summary-v1",
+  "date": "2026-07-22",
+  "requested_model": "gpt-4.1",
+  "provider_profile": "VVEAI",
+  "provider_snapshot_verified": false,
+  "protocol": {
+    "track": "closed_inventory",
+    "observation_scope": "image_only",
+    "temperature": 0.0,
+    "scene_count": 3,
+    "runs_per_scene": 3,
+    "selection": "none",
+    "aggregation": "micro_over_independent_relation_attempts"
+  },
+  "reliability": {
+    "completed_runs": 9,
+    "attempted_runs": 9,
+    "relation_calls": 10,
+    "first_attempt_schema_valid": 8,
+    "schema_valid_attempts": 9,
+    "schema_error_attempts": 1,
+    "invalid_json_attempts": 0,
+    "api_error_attempts": 0,
+    "schema_valid_rate": 0.9
+  },
+  "primary_all_attempt": {
+    "gold_count": 76,
+    "covered_count": 42,
+    "correct_count": 42,
+    "coverage": 0.5526315789473685,
+    "strict_accuracy": 0.5526315789473685,
+    "covered_accuracy": 1.0,
+    "parent_query_count": 44,
+    "parent_top1_count": 38,
+    "parent_top1": 0.8636363636363636,
+    "parent_recall_at_3": 0.9545454545454546,
+    "parent_recall_at_5": 0.9545454545454546,
+    "parent_mrr": 0.9090909090909091
+  },
+  "primary_valid_only_diagnostic": {
+    "gold_count": 72,
+    "covered_count": 42,
+    "correct_count": 42,
+    "coverage": 0.5833333333333334,
+    "strict_accuracy": 0.5833333333333334,
+    "covered_accuracy": 1.0,
+    "gold_true_count": 42,
+    "covered_gold_true_count": 42,
+    "gold_false_count": 30,
+    "covered_gold_false_count": 0,
+    "parent_query_count": 42,
+    "parent_top1_count": 38,
+    "parent_top1": 0.9047619047619048,
+    "parent_recall_at_3": 1.0,
+    "parent_recall_at_5": 1.0,
+    "parent_mrr": 0.9523809523809523
+  },
+  "all_edge_all_attempt_diagnostic": {
+    "gold_count": 97,
+    "covered_count": 58,
+    "correct_count": 58,
+    "coverage": 0.5979381443298969,
+    "strict_accuracy": 0.5979381443298969,
+    "covered_accuracy": 1.0,
+    "parent_query_count": 65,
+    "parent_top1_count": 54,
+    "parent_top1": 0.8307692307692308,
+    "parent_recall_at_3": 0.8923076923076924,
+    "parent_recall_at_5": 0.8923076923076924,
+    "parent_mrr": 0.8615384615384616
+  },
+  "all_edge_valid_only_diagnostic": {
+    "gold_count": 90,
+    "covered_count": 58,
+    "correct_count": 58,
+    "coverage": 0.6444444444444445,
+    "strict_accuracy": 0.6444444444444445,
+    "covered_accuracy": 1.0,
+    "parent_query_count": 60,
+    "parent_top1_count": 54,
+    "parent_top1": 0.9,
+    "parent_recall_at_3": 0.9666666666666667,
+    "parent_recall_at_5": 0.9666666666666667,
+    "parent_mrr": 0.9333333333333333
+  },
+  "per_scene_primary_all_attempt": {
+    "combination_16": {
+      "strict_accuracy": 0.6363636363636364,
+      "parent_top1": 0.9047619047619048
+    },
+    "desktop_16": {
+      "strict_accuracy": 0.375,
+      "parent_top1": 0.75
+    },
+    "kitchen_12": {
+      "strict_accuracy": 0.5555555555555556,
+      "parent_top1": 0.8666666666666667
+    }
+  },
+  "structural_diagnostics": {
+    "multi_location_subject_runs": 4,
+    "multi_location_subjects": [
+      "combination_16/sample_1:egg1",
+      "combination_16/sample_2:egg1",
+      "kitchen_12/sample_2:jujube1",
+      "kitchen_12/sample_2:walnut1"
+    ],
+    "duplicate_triples": 0,
+    "triple_conflicts": 0,
+    "self_edges": 0,
+    "cycles": 0,
+    "target_role_mismatches": 0,
+    "unknown_endpoints": 0,
+    "transitive_shortcuts": 0
+  },
+  "usage": {
+    "input_tokens": 23879,
+    "output_tokens": 10681,
+    "total_tokens": 34560,
+    "estimated_cost_usd_from_repository_price_table": 0.133206,
+    "cumulative_model_time_seconds": 204.419452705
+  },
+  "warnings": [
+    "Covered accuracy is not full ternary accuracy: no planning-relevant false gold was emitted.",
+    "The provider response snapshot and official provider identity were not recorded.",
+    "Three closed-inventory smoke scenes do not establish generalization."
+  ]
+}

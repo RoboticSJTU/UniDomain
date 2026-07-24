@@ -1,0 +1,1212 @@
+{
+  "claim_boundary": {
+    "cohort_label": "paper-reported success cohort derived as all100 minus the author-followup failure15",
+    "execution_success_verified": false,
+    "interpretation": "A passthrough row means no static gate trigger. A review or replan row is an unresolved regression risk until the full route and task execution are measured.",
+    "planner_runs_executed_by_audit": 0,
+    "static_gate_analysis_only": true,
+    "task_executions_performed": 0,
+    "vlm_calls_executed_by_audit": 0
+  },
+  "derivation": {
+    "all100_task_count": 100,
+    "derived_reported_success_task_count": 85,
+    "excluded_failure_task_count": 15,
+    "expected_reported_success_task_count": 85,
+    "failure_task_ids": [
+      "Desktop-16",
+      "Desktop-17",
+      "Desktop-18",
+      "Desktop-19",
+      "Desktop-20",
+      "Kitchen-12",
+      "Kitchen-13",
+      "Combination-8",
+      "Combination-16",
+      "Combination-18",
+      "Combination-19",
+      "Combination-36",
+      "Combination-38",
+      "Combination-39",
+      "Combination-40"
+    ],
+    "partition_verified": true,
+    "reported_success_task_ids": [
+      "BlockWorld-1",
+      "BlockWorld-2",
+      "BlockWorld-3",
+      "BlockWorld-4",
+      "BlockWorld-5",
+      "BlockWorld-6",
+      "BlockWorld-7",
+      "BlockWorld-8",
+      "BlockWorld-9",
+      "BlockWorld-10",
+      "BlockWorld-11",
+      "BlockWorld-12",
+      "BlockWorld-13",
+      "BlockWorld-14",
+      "BlockWorld-15",
+      "BlockWorld-16",
+      "BlockWorld-17",
+      "BlockWorld-18",
+      "BlockWorld-19",
+      "BlockWorld-20",
+      "Desktop-1",
+      "Desktop-2",
+      "Desktop-3",
+      "Desktop-4",
+      "Desktop-5",
+      "Desktop-6",
+      "Desktop-7",
+      "Desktop-8",
+      "Desktop-9",
+      "Desktop-10",
+      "Desktop-11",
+      "Desktop-12",
+      "Desktop-13",
+      "Desktop-14",
+      "Desktop-15",
+      "Kitchen-1",
+      "Kitchen-2",
+      "Kitchen-3",
+      "Kitchen-4",
+      "Kitchen-5",
+      "Kitchen-6",
+      "Kitchen-7",
+      "Kitchen-8",
+      "Kitchen-9",
+      "Kitchen-10",
+      "Kitchen-11",
+      "Kitchen-14",
+      "Kitchen-15",
+      "Kitchen-16",
+      "Kitchen-17",
+      "Kitchen-18",
+      "Kitchen-19",
+      "Kitchen-20",
+      "Combination-1",
+      "Combination-2",
+      "Combination-3",
+      "Combination-4",
+      "Combination-5",
+      "Combination-6",
+      "Combination-7",
+      "Combination-9",
+      "Combination-10",
+      "Combination-11",
+      "Combination-12",
+      "Combination-13",
+      "Combination-14",
+      "Combination-15",
+      "Combination-17",
+      "Combination-20",
+      "Combination-21",
+      "Combination-22",
+      "Combination-23",
+      "Combination-24",
+      "Combination-25",
+      "Combination-26",
+      "Combination-27",
+      "Combination-28",
+      "Combination-29",
+      "Combination-30",
+      "Combination-31",
+      "Combination-32",
+      "Combination-33",
+      "Combination-34",
+      "Combination-35",
+      "Combination-37"
+    ],
+    "set_expression": "all100_task_ids - failure15_task_ids"
+  },
+  "non_passthrough_tasks": [
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "physical_subjects": [
+        "bowl1"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "9751868a0cf1c0fff63336aaf297f2b9b1a283f4742981e227e2c824797978e8",
+        "problem_sha256": "b3391dc133cc1055956ffab1e971cdc93a3420a50b41f58987cb3dc4901bd771"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_physical_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "source_graph_not_pass",
+          "detail": "The static source-graph status is UNKNOWN, not PASS."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_physical_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "UNKNOWN",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Kitchen-1"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "physical_subjects": [
+        "bowl1"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "3ebf6339f492c9b8f73835a5c033a988d334332503dadb249e8b9f5b7139b99e",
+        "problem_sha256": "f4221a86a3f769ede31a6662e61a4290e5393c581b277f500da7df8409874abe"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_physical_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "source_graph_not_pass",
+          "detail": "The static source-graph status is UNKNOWN, not PASS."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_physical_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "UNKNOWN",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Kitchen-2"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "physical_subjects": [
+        "bowl1"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "7b20ae24cf4bf5d84c7581a1f88e59b9d4f92da67330a4f7dea07cf4754329f0",
+        "problem_sha256": "7da59aeae3ea17c726ccbeb0a86087b44fdbc8ac326dfb6570683c6285a09f6d"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_physical_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "source_graph_not_pass",
+          "detail": "The static source-graph status is UNKNOWN, not PASS."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_physical_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "UNKNOWN",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Kitchen-3"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "physical_subjects": [
+        "bowl1"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "7b20ae24cf4bf5d84c7581a1f88e59b9d4f92da67330a4f7dea07cf4754329f0",
+        "problem_sha256": "e3b3360f178ecfb4a68ce6cc506ad0c4a0967d2b50df528fd4e5bccfb0f073f9"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_physical_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "source_graph_not_pass",
+          "detail": "The static source-graph status is UNKNOWN, not PASS."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_physical_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "UNKNOWN",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Kitchen-4"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "physical_subjects": [
+        "bowl_left",
+        "bowl_right"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "1657eba5cacd67a24b0534bbfb81c5eaa181f5333fe175128a7ee512a89f038e",
+        "problem_sha256": "76d982275adfa5246f1eb19568609145aa0f8156f33701e0a657fd7fb5de8503"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_physical_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "source_graph_not_pass",
+          "detail": "The static source-graph status is UNKNOWN, not PASS."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_physical_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "UNKNOWN",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Kitchen-5"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review"
+        ]
+      },
+      "locked_components": [
+        "initial_state"
+      ],
+      "physical_subjects": [],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "c0b1f1605ee120f9b2458f21d16a9898430a010dc6816434be2ee451989452b2",
+        "problem_sha256": "3904fb0537be9f9bd44c36e4720d32be388100da8134201fb0da34cfadeece50"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_goal_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "instruction_goal_not_pass",
+          "detail": "The static instruction-goal status is UNKNOWN, not PASS."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_goal_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "UNKNOWN",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Kitchen-9"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review"
+        ]
+      },
+      "locked_components": [
+        "initial_state"
+      ],
+      "physical_subjects": [],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "0b631e1b2b359a8c039d113d754a5fdb3f6907f3e8671137bb51d8d906e45e52",
+        "problem_sha256": "700883009a250e771e98723b2d9b88b126c1a1e7465d5fe3cd9b6c9be3478d77"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_goal_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_goal_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-11"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review"
+        ]
+      },
+      "locked_components": [
+        "initial_state"
+      ],
+      "physical_subjects": [],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "0b4bf295b3c00152f4fafd4ba6f34d2af9fd0d240da8036a1d4310feb972b96c",
+        "problem_sha256": "ab3db37d4a334b47adb0275f3a5b3a7044bdfd21d87e45de46363505f2704b39"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_goal_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_goal_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-12"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review"
+        ]
+      },
+      "locked_components": [
+        "initial_state"
+      ],
+      "physical_subjects": [],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "0b4bf295b3c00152f4fafd4ba6f34d2af9fd0d240da8036a1d4310feb972b96c",
+        "problem_sha256": "dc65e11da2e802a42e132e1a37bae39c92ee6c807f97284eda7b8921cab091de"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_goal_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_goal_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-13"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review"
+        ]
+      },
+      "locked_components": [
+        "initial_state"
+      ],
+      "physical_subjects": [],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "0b631e1b2b359a8c039d113d754a5fdb3f6907f3e8671137bb51d8d906e45e52",
+        "problem_sha256": "281b46a31245c96efb6019e9aa00de22d607ec160d709b96de48fd80ec96b76a"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_goal_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_goal_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-14"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review"
+        ]
+      },
+      "locked_components": [
+        "initial_state"
+      ],
+      "physical_subjects": [],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "0b631e1b2b359a8c039d113d754a5fdb3f6907f3e8671137bb51d8d906e45e52",
+        "problem_sha256": "15787c44e3b93595ec79089e0e6d5b6ceb278ff47c7fdf26654560222ce41f33"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_goal_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_goal_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-15"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review"
+        ]
+      },
+      "locked_components": [
+        "initial_state"
+      ],
+      "physical_subjects": [],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "c4986c8ecdffc07e3075288a7d0063075da120c3cde312c0bb0b2e339249cb30",
+        "problem_sha256": "c0322a437705c6213b14852286b18cc2a67a4663f6c42b1ef9e294bf412183a9"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_goal_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "instruction_goal_not_pass",
+          "detail": "The static instruction-goal status is UNKNOWN, not PASS."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_goal_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "UNKNOWN",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-17"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review"
+        ]
+      },
+      "locked_components": [
+        "initial_state"
+      ],
+      "physical_subjects": [],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "956bcaa2ba3415f733b147e64da936d3524cd910a35b8aca3b0983f5873e5466",
+        "problem_sha256": "d8296c524c155e671586005bbc10c10e87565b07755240083ae9267ea1a3560a"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_goal_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_goal_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-25"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "ad3d340a8f126ce3d1ece5a0187f5416e4ccd28c4f18d24e81452c24490c288a",
+        "problem_sha256": "a684eb35f543069b01bc90564b3b87ae928b26a9c95132b725f3b6d9162ae93c"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_physical_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_physical_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-26"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 2,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review",
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state"
+      ],
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "955d100902ab2dcf604a4dcef2f80ac7709aae5dd8118c4cc48ad55f3718f9db",
+        "problem_sha256": "20337f25e711beb56ed93f9d6ee284a4bf473fe83246a74f38b50fe5a8d5920e"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_joint_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_joint_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-27"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 2,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review",
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state"
+      ],
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "b3d47b8fd1f6961da5e447870f18e2996b8744381bcef3d9a301d35dc709a180",
+        "problem_sha256": "4e22f93df4065e94956392a378b6b2f112e820338fa772fcf2919f1f95cd7afb"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_joint_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_joint_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-28"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 1,
+        "outcome_unmeasured": true,
+        "stages": [
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "d790bafdc199e21c7e2e4c9ea086dfb7e73378fd61d05310f8459c7a0f0caa18",
+        "problem_sha256": "697107fbc5744708c4681f725c47216996f6bc65f5c4e1d1b30dd9768da3c763"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_physical_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_physical_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-29"
+    },
+    {
+      "execution_success_verified": false,
+      "extra_vlm": {
+        "actual_call_count": null,
+        "executed_by_this_audit": false,
+        "execution_status": "NOT_RUN_STATIC_ONLY",
+        "nominal_call_count_if_executed": 2,
+        "outcome_unmeasured": true,
+        "stages": [
+          "goal_review",
+          "physical_review"
+        ]
+      },
+      "locked_components": [
+        "unreviewed_initial_state"
+      ],
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "regression_risk_status": "UNRESOLVED_STATIC_RISK",
+      "released_artifacts": {
+        "plan_sha256": "e13cb82632fca9eed4a30a2bc70b4ab4787c2463063420e6ab913a2496d1244c",
+        "problem_sha256": "ab943f4a3a0b5186b9bb32fd60fd4c08d164fe7610e32d07bdf9c0ca8287fcb1"
+      },
+      "risk_reasons": [
+        {
+          "code": "non_passthrough_route",
+          "detail": "The static gate selected targeted_joint_review, so byte-exact passthrough is not established."
+        },
+        {
+          "code": "required_vlm_review_not_executed",
+          "detail": "The static route requires goal_review, physical_review, but this audit made no VLM call."
+        },
+        {
+          "code": "released_plan_not_locked",
+          "detail": "The gate decision does not lock the released plan for byte-exact passthrough."
+        },
+        {
+          "code": "perception_agreement_not_pass",
+          "detail": "Perception agreement is NOT_PROVIDED; no fresh visual execution was performed by this audit."
+        }
+      ],
+      "route": "targeted_joint_review",
+      "route_group": "review",
+      "source_status": {
+        "graph_status": "PASS",
+        "instruction_goal_status": "PASS",
+        "ordered_goal_status": "no_explicit_order/UNKNOWN",
+        "perception_agreement_status": "NOT_PROVIDED"
+      },
+      "static_status": "REVIEW_REQUIRED_UNTESTED",
+      "task_execution_repeated": false,
+      "task_id": "Combination-30"
+    }
+  ],
+  "passthrough_task_ids": [
+    "BlockWorld-1",
+    "BlockWorld-2",
+    "BlockWorld-3",
+    "BlockWorld-4",
+    "BlockWorld-5",
+    "BlockWorld-6",
+    "BlockWorld-7",
+    "BlockWorld-8",
+    "BlockWorld-9",
+    "BlockWorld-10",
+    "BlockWorld-11",
+    "BlockWorld-12",
+    "BlockWorld-13",
+    "BlockWorld-14",
+    "BlockWorld-15",
+    "BlockWorld-16",
+    "BlockWorld-17",
+    "BlockWorld-18",
+    "BlockWorld-19",
+    "BlockWorld-20",
+    "Desktop-1",
+    "Desktop-2",
+    "Desktop-3",
+    "Desktop-4",
+    "Desktop-5",
+    "Desktop-6",
+    "Desktop-7",
+    "Desktop-8",
+    "Desktop-9",
+    "Desktop-10",
+    "Desktop-11",
+    "Desktop-12",
+    "Desktop-13",
+    "Desktop-14",
+    "Desktop-15",
+    "Kitchen-6",
+    "Kitchen-7",
+    "Kitchen-8",
+    "Kitchen-10",
+    "Kitchen-11",
+    "Kitchen-14",
+    "Kitchen-15",
+    "Kitchen-16",
+    "Kitchen-17",
+    "Kitchen-18",
+    "Kitchen-19",
+    "Kitchen-20",
+    "Combination-1",
+    "Combination-2",
+    "Combination-3",
+    "Combination-4",
+    "Combination-5",
+    "Combination-6",
+    "Combination-7",
+    "Combination-9",
+    "Combination-10",
+    "Combination-20",
+    "Combination-21",
+    "Combination-22",
+    "Combination-23",
+    "Combination-24",
+    "Combination-31",
+    "Combination-32",
+    "Combination-33",
+    "Combination-34",
+    "Combination-35",
+    "Combination-37"
+  ],
+  "schema_version": "unidomain-success85-static-regression-risk-audit-v1",
+  "source_receipts": {
+    "all100_gate_audit": {
+      "path": "outputs/online_repair/week5_v1/gate_audit_all100_v4.json",
+      "sha256": "488227c88783d72f2eb1624631882e5724a5e4f10a52f88b82bf3e32dae7a9b2"
+    },
+    "failure15_cohort": {
+      "path": "data/online_repair/week4_failure15_v1.json",
+      "sha256": "626e20738d5758d576cedd8b409d572a90f9da2ff66babb2b9cce87c88304e13"
+    }
+  },
+  "summary": {
+    "actual_extra_vlm_calls_executed_by_audit": 0,
+    "graph_status_counts": {
+      "PASS": 80,
+      "UNKNOWN": 5
+    },
+    "nominal_extra_vlm_calls_if_executed": 21,
+    "non_passthrough_task_count": 18,
+    "passthrough_task_count": 67,
+    "replan_or_repair_task_count": 0,
+    "review_task_count": 18,
+    "route_counts": {
+      "passthrough": 67,
+      "targeted_goal_review": 8,
+      "targeted_joint_review": 3,
+      "targeted_physical_review": 7
+    },
+    "route_group_counts": {
+      "passthrough": 67,
+      "review": 18
+    },
+    "task_count": 85,
+    "task_execution_success_count": null,
+    "tasks_with_nominal_extra_vlm": 18
+  }
+}

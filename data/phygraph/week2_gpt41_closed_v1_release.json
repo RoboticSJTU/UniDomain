@@ -1,0 +1,46 @@
+{
+  "schema_version": "week2-release-v1",
+  "release_id": "week2_gpt41_closed_v1",
+  "frozen_contract": "raw_vlm_candidates_0.2_sparse_proposals",
+  "git_head_at_freeze": "3176c59120f51179d7276aea5648c181edcc87f8",
+  "source_recovery_note": "The PhyGraph worktree was not committed at freeze time; this manifest hash-locks the exact legacy contracts, prompt, inputs, nine completed runs, evaluations, summary, and report without claiming Git-only recoverability.",
+  "artifacts": [
+    {"kind": "contract", "path": "src/unidomain/phygraph/vlm_schemas.py", "sha256": "9c4b44bc0499ff5341b914aa35de225f48a07de47832b54697a9b2bb158edfb0"},
+    {"kind": "contract", "path": "src/unidomain/phygraph/vlm_observer.py", "sha256": "fbb352a9cbebba3f37daa00813e3b9b8ff86924b075a64d817330918fa6f7a60"},
+    {"kind": "contract", "path": "src/unidomain/phygraph/vlm_evaluation.py", "sha256": "1cf4fdd7bd31e54565b3d8353ee7429ef62f78ebea438e81dca183851ad3235b"},
+    {"kind": "prompt", "path": "src/unidomain/phygraph/prompts/relation_candidates.txt", "sha256": "5ccd3ca0c778e80241b07dac1b889b16ad5ff423bcaf74038d603adf9adfce46"},
+    {"kind": "input_manifest", "path": "data/phygraph/week2_manifest.json", "sha256": "b76a2cfb5ed88e5588c4dccf4c1f852f15202b5c09b079e6e739c1a7281cffd6"},
+    {"kind": "report", "path": "docs/phygraph_week2_gpt41_results.md", "sha256": "bd451f8b71b865a8b821dd9f765f314aea4ac969270862b7af2ce360c157a7e0"},
+    {"kind": "summary", "path": "outputs/phygraph_week2/gpt-4.1/summary.json", "sha256": "5e3b7e85ef3bb8ca17853f6c26170dbf2e558f33f00ede95dc728aeaf656375d"},
+
+    {"kind": "evaluation", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/combination_16/sample_0/evaluation.json", "sha256": "676c7c5f377f47f470f016505750176517a4bd783512c09d8bfcee128d90b1e1"},
+    {"kind": "candidate", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/combination_16/sample_0/raw_candidate_scene.json", "sha256": "cbfa4422630d4f5c508665c435b4dce5f643de7ae54bbb7f24b4b4fd2a9b54ee"},
+    {"kind": "run_manifest", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/combination_16/sample_0/run_manifest.json", "sha256": "877fc6f2d54a840403364db6b4f009048c4e0dd7bdc6cc55cc5f5a76a438e152"},
+    {"kind": "evaluation", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/combination_16/sample_1/evaluation.json", "sha256": "5a846397b3ee0ed94f6218164467e60e3a8811c9a012af6c5b8ec52b00f5cbaa"},
+    {"kind": "candidate", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/combination_16/sample_1/raw_candidate_scene.json", "sha256": "6497bedb533922b9ae1f0577104a28ba0ea05c1ef43aeeba4ed71e3792407b50"},
+    {"kind": "run_manifest", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/combination_16/sample_1/run_manifest.json", "sha256": "13553f0ff19b201abcfdfda06118057dbd73f829ca0173b19e3ccb0bfec6adde"},
+    {"kind": "evaluation", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/combination_16/sample_2/evaluation.json", "sha256": "08649c875714afffcd527c3cf54d64265558f8543746285134bd778c2e053a3d"},
+    {"kind": "candidate", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/combination_16/sample_2/raw_candidate_scene.json", "sha256": "2ff41e140c42ae8ce217a60a098781ba8d2af4c31180df0c78be85f78489aeba"},
+    {"kind": "run_manifest", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/combination_16/sample_2/run_manifest.json", "sha256": "231ec66747b160d45d19588dd1f6529058bebe82b3585d978b4bcdfcc18ddca1"},
+
+    {"kind": "evaluation", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/desktop_16/sample_0/evaluation.json", "sha256": "26a02b46f7f9f2c984038baa0a01b7ca99457f126a9693e7505091e0201145aa"},
+    {"kind": "candidate", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/desktop_16/sample_0/raw_candidate_scene.json", "sha256": "fefc527f827398c28560b9c88fe4724f4fd4fc54fbb1cb2e9bacad97ae439ac0"},
+    {"kind": "run_manifest", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/desktop_16/sample_0/run_manifest.json", "sha256": "81702afc72e93d17cbcf17cff4104e987894c9265e8e19361bcbd040bf3f8eee"},
+    {"kind": "evaluation", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/desktop_16/sample_1/evaluation.json", "sha256": "0b4b4371e3e5fee7c917b3d82d7ff3d1d5c152447c21754b3ccabb60c3a71d5a"},
+    {"kind": "candidate", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/desktop_16/sample_1/raw_candidate_scene.json", "sha256": "61f56b36af5d8334aab0ee4b57d4d8276e8072167706d529f3d243fafe6468a1"},
+    {"kind": "run_manifest", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/desktop_16/sample_1/run_manifest.json", "sha256": "624b982a4458442ece425fbb6dafb5df095002972891428c9b544b573a81674a"},
+    {"kind": "evaluation", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/desktop_16/sample_2/evaluation.json", "sha256": "e2060bce0cb0225ed8da8899bb501d6227ca7f276bfaf7c4bca456da0b9396d9"},
+    {"kind": "candidate", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/desktop_16/sample_2/raw_candidate_scene.json", "sha256": "4a5078fa82ff7cd7cf472a6ab6f10c79e1902c3e1108422dd7b11ec0716754aa"},
+    {"kind": "run_manifest", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/desktop_16/sample_2/run_manifest.json", "sha256": "34694dc155b7a8913b05c407f3c521abea951766f734091d1185e36c76aaac7e"},
+
+    {"kind": "evaluation", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/kitchen_12/sample_0/evaluation.json", "sha256": "dec6a0fded4afe60874216ecba614998d177a632cf4f2a584cb73208acf53444"},
+    {"kind": "candidate", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/kitchen_12/sample_0/raw_candidate_scene.json", "sha256": "3696c265784bc7b4bf2d48e6ea6cc983641f5353037046c15996820ff985d1b4"},
+    {"kind": "run_manifest", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/kitchen_12/sample_0/run_manifest.json", "sha256": "464ca21993930363b43b3ce432f39573f4b8783e890f13c61ea809464e25b848"},
+    {"kind": "evaluation", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/kitchen_12/sample_1/evaluation.json", "sha256": "71e5b28dacaa5a226ed4c908638b63e2a9bc91804640bb425baf8b8c272e04cd"},
+    {"kind": "candidate", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/kitchen_12/sample_1/raw_candidate_scene.json", "sha256": "0d0e9ec916cfbca176174e6a5f260c69c4cc21151329ff6f864e4b83391be95d"},
+    {"kind": "run_manifest", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/kitchen_12/sample_1/run_manifest.json", "sha256": "2b326420c1052c028c256727fe44e790107f3c27db5519ab04c0c090b8a30752"},
+    {"kind": "evaluation", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/kitchen_12/sample_2/evaluation.json", "sha256": "45a6a2814e460f6aaea45e0c3257fd1b5a50d6e22ae958970c00d99a787848e6"},
+    {"kind": "candidate", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/kitchen_12/sample_2/raw_candidate_scene.json", "sha256": "b72d40a83dbc4c3130e277fd7146f1682b4dcfeececb69edae846f89c7e692bb"},
+    {"kind": "run_manifest", "path": "outputs/phygraph_week2/gpt-4.1/closed_inventory/kitchen_12/sample_2/run_manifest.json", "sha256": "0b9081f3e346a62ba1f8630cc838bd77cfcf5a57c8ffd40a35ffcda19a97fa32"}
+  ]
+}

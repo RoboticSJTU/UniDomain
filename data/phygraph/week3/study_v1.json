@@ -1,0 +1,51 @@
+{
+  "schema_version": "week3-study-v1",
+  "study_id": "phygraph_week3_smoke_v1",
+  "frozen_at": "2026-07-22T00:00:00+08:00",
+  "git_head_at_freeze": "3176c59120f51179d7276aea5648c181edcc87f8",
+  "inventory_track": "closed_inventory",
+  "oracle_isolation": "post_hoc_only",
+  "week2_release_id": "week2_gpt41_closed_v1",
+  "strategies": [
+    "local_top1",
+    "typed_local_anchor",
+    "global_consistency"
+  ],
+  "run_matrix": [
+    {"scene_id": "combination_16", "sample_indices": [0, 1, 2]},
+    {"scene_id": "desktop_16", "sample_indices": [0, 1, 2]},
+    {"scene_id": "kitchen_12", "sample_indices": [0, 1, 2]}
+  ],
+  "artifacts": [
+    {"kind": "environment", "path": "pyproject.toml", "sha256": "429ff5182806c6b9058ddb0917bb5d81e027e79f35347666c0d752a356adbd3d"},
+    {"kind": "source", "path": "src/unidomain/phygraph/schemas.py", "sha256": "d3462576181cd4f39ce7b95edaf112c4d4b3d58943cd025ec165d93f84fdd2c6"},
+    {"kind": "source", "path": "src/unidomain/phygraph/compiler.py", "sha256": "39274f789930172d8b7b3f9e42d3ddc1ad96aac4ecf4fe2ce9fedf0a713e2888"},
+    {"kind": "source", "path": "src/unidomain/phygraph/domain_adapter.py", "sha256": "d484668dd358d3d08a00ff109d07e19381aa9178439a47147c431c444e829ac9"},
+    {"kind": "source", "path": "src/unidomain/phygraph/pipeline.py", "sha256": "83ddff87352419c5269df59ce944edef3acba83d705d344013f4ad95a83211a3"},
+    {"kind": "source", "path": "src/unidomain/phygraph/belief_schemas.py", "sha256": "7294275adc2b3241cbee0c824d5545845084cb782d50290511e1db2728c53e7f"},
+    {"kind": "source", "path": "src/unidomain/phygraph/consistency.py", "sha256": "e5031c49dcddd8fc06da20ce374368fd3f449580940ae3c9963d7e5cac6796af"},
+    {"kind": "source", "path": "src/unidomain/phygraph/week3_evaluation.py", "sha256": "0d48e24676b9ad2d7d0e349a545735b9f893992b3c3ad0eabad105eb5b50b105"},
+    {"kind": "source", "path": "src/unidomain/phygraph/plan_validation.py", "sha256": "ec73c716b662a52c9601a89d6d13c41a27394ad5dd9376a65e1becdf1c641d63"},
+    {"kind": "source", "path": "src/unidomain/phygraph/week3_cli.py", "sha256": "b6b0c49d986e4161845b772922e773b38b031166abca0836fb25917baa6bd414"},
+    {"kind": "source", "path": "src/unidomain/phygraph/study.py", "sha256": "7db5cde59a959812ed77d84bf0b84a287fb627c3f1881cf887731dfc22eeaab9"},
+    {"kind": "source", "path": "src/unidomain/phygraph/release.py", "sha256": "b226d35b20e5347e1e41bd94306ec50c8f19e56cc28b04f895d3b5cecb8c2648"},
+    {"kind": "source", "path": "src/unidomain/phygraph/week2_sparse.py", "sha256": "85d9f0762b7cb443fe55574396c5e44057a980f6237ae6b97c9ff950e24aa3d8"},
+    {"kind": "test", "path": "tests/phygraph/test_week2_release_sparse.py", "sha256": "2d8c2887540543004532d582563a1ffae4b2915b48b529eb283dbb5cea34a172"},
+    {"kind": "test", "path": "tests/phygraph/test_week3_consistency.py", "sha256": "06d3ab8370c015b3adebb52f11f3fd796e13387b0d5b49d9646a24db6f69e3ad"},
+    {"kind": "test", "path": "tests/phygraph/test_plan_validation.py", "sha256": "e66a6ae618ff67282ab1123d618482008e6322ca6f9aaf3f8a972282ef67b54c"},
+    {"kind": "test", "path": "tests/phygraph/test_week3_evaluation.py", "sha256": "ee85625ec19797d59bf34422e8056fe7290059257a6c2d103b04871c65f6aca9"},
+    {"kind": "test", "path": "tests/phygraph/test_week3_study.py", "sha256": "2ceed244a0ce7fdc772a10fb7a6b0d57b66024dfa90b13a2cad233b8ece1158c"},
+    {"kind": "role_catalog", "path": "data/phygraph/week3/category_roles_v1.json", "sha256": "04343b37bdc4343d0d697f3b73acd8009bfb77cc46d7e70ff81ea35609bd454f"},
+    {"kind": "resolver_config", "path": "data/phygraph/week3/resolver_config_v1.json", "sha256": "a2dca044dfccbdf35bdceff1263410a1a5318dc9b537d8b669e9efd0996c4c78"},
+    {"kind": "task_context", "path": "data/phygraph/week3/context/combination_16.json", "sha256": "b0182e59f4b0aaec46218191b303975cc8fc3059632bb47477e6500987e1b088"},
+    {"kind": "task_context", "path": "data/phygraph/week3/context/desktop_16.json", "sha256": "3d6641777a9fe6d61cc1b4609652c9ab1a03a41896c83cd49748a290a883fb25"},
+    {"kind": "task_context", "path": "data/phygraph/week3/context/kitchen_12.json", "sha256": "01238a81c22fee31e4383c2fa688846d7a4b9307cd4a35b76cea46d2fcfa5c24"},
+    {"kind": "week2_release", "path": "data/phygraph/week2_gpt41_closed_v1_release.json", "sha256": "be0ee75e159966129a900206ec87edf007cf5ab2e2a2cecf1da05c4fe73021b9"},
+    {"kind": "week2_input_manifest", "path": "data/phygraph/week2_manifest.json", "sha256": "b76a2cfb5ed88e5588c4dccf4c1f852f15202b5c09b079e6e739c1a7281cffd6"},
+    {"kind": "domain", "path": "data/meta_domain/meta_domain.json", "sha256": "7187e0e73c331bfad4c338b517e6b78ef522c10d7b9b1322dbfc196056b8e53d"},
+    {"kind": "observation_spec", "path": "src/unidomain/phygraph/default_observation_spec.json", "sha256": "82c9c244c6d162cb8c57bf8cc3bb7bf7f79ffec7d41fa1fee54ff7d6b824ffa3"},
+    {"kind": "evaluation_oracle", "path": "data/phygraph/oracle/combination_16.json", "sha256": "a9f2a3f1535dd0024222a3d34eeef2f0d3fb3f3467c1484a78b25c1f72634adb"},
+    {"kind": "evaluation_oracle", "path": "data/phygraph/oracle/desktop_16.json", "sha256": "325761d110aad9df318701d035160035fcbabf96049adf650ed3625e8f7c9853"},
+    {"kind": "evaluation_oracle", "path": "data/phygraph/oracle/kitchen_12.json", "sha256": "5607961a85459c55e32af501c3835528154f8da8f809aecfa54f876c085081ab"}
+  ]
+}

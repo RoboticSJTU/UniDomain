@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1",
+  "scene_id": "combination_16",
+  "source_task": "Combination-16",
+  "goal": "(and (on_plate egg1 plate_red) (on_rack book_yellow rack_left))",
+  "visible_inventory_complete": true,
+  "visible_inventory_provenance": "closed_inventory_benchmark_protocol",
+  "held_candidates_complete": true,
+  "held_candidates_provenance": "benchmark_initial_hand_protocol",
+  "hand_state_provenance": "benchmark_protocol",
+  "supplemental_entities": [
+    {"id": "robot1", "category": "robot", "provenance": "known_robot", "observed": false}
+  ]
+}

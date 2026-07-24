@@ -2,6 +2,20 @@
 data/
 outputs/
 
+# Keep the small, hand-audited PhyGraph Oracle fixtures reproducible.
+!data/
+data/*
+!data/phygraph/
+!data/phygraph/**
+data/phygraph/week3/environment_v1.json
+!data/meta_domain/
+data/meta_domain/*
+!data/meta_domain/meta_domain.json
+!data/online_repair/
+data/online_repair/*
+!data/online_repair/physical_semantic_contract_v1.json
+!data/online_repair/week4_failure15_v1.json
+
 # IDE
 .vscode/
 

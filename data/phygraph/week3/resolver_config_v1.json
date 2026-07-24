@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1",
+  "config_id": "typed_global_consistency_v1",
+  "min_parent_probability": 0.5,
+  "min_mode_probability": 0.5,
+  "ambiguity_margin": 0.05,
+  "max_assignments": 100000,
+  "anchor_probability_aggregation": "max",
+  "hierarchical_anchor_policy": "abstain",
+  "require_known_target_capability": true,
+  "operational_mode_precedence": ["held", "inside", "direct_support"]
+}

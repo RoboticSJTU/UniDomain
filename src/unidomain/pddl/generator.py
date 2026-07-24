@@ -23,7 +23,9 @@ __all__ = ["domain2file", "problem2file"]
 
 _DOMAIN_TEMPLATE = """
 (define (domain {domain_name})
-    (:requirements :strips :typing :equality :negative-preconditions :disjunctive-preconditions)
+    (:requirements :strips :typing :equality :negative-preconditions
+                   :disjunctive-preconditions :existential-preconditions
+                   :conditional-effects)
     (:predicates
 {predicates}
     )

@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "scene_id": "held_synthetic_to_replace_with_capture",
+  "observation_scope": "synthetic",
+  "held_candidates_complete": true,
+  "hand_state_provenance": "synthetic",
+  "entities": [
+    {"id": "robot1", "categories": ["robot"], "roles": ["robot"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "table1", "categories": ["table"], "roles": ["fixture", "surface", "stable_support_root"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "block_red", "categories": ["block"], "roles": ["movable", "surface", "intrinsic_stack_target"], "roles_complete": true, "incoming_support_complete": true}
+  ],
+  "relations": [
+    {"kind": "held", "subject": "block_red", "target": "robot1", "truth": "true", "provenance": "synthetic"},
+    {"kind": "direct_support", "subject": "block_red", "target": "table1", "truth": "false", "provenance": "synthetic"}
+  ],
+  "properties": [],
+  "goal": "(and (on_table block_red table1))"
+}

@@ -1,0 +1,795 @@
+{
+  "calls_executed_in_remaining_live_batch": 10,
+  "completed_task_count": 14,
+  "four_certificate_candidate_count": 2,
+  "four_certificate_candidate_task_ids": [
+    "Combination-39",
+    "Combination-40"
+  ],
+  "frozen_evidence_call_accounting": {
+    "counts_selected_evidence_chain_not_all_research_calls": true,
+    "original_unidomain_two_calls_per_task_included": false,
+    "region_vlm_calls": 15,
+    "relation_graph_vlm_calls": 2,
+    "total_extra_vlm_calls": 17
+  },
+  "real_robot_execution_performed": false,
+  "schema_version": "unidomain-week6-failure15-summary-v3",
+  "scope": "author-followup failure cohort; Desktop-20 skipped by user",
+  "skipped_task_count": 1,
+  "task_count": 15,
+  "tasks": [
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_01",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "identity:book_pink",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "identity:tissue1",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:book_pink:rack1",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:book_white:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:in_drawer:tissue1:drawer_yellow",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "nonpass_claim_not_rack_depth_eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Desktop-16",
+      "task_index": 1,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "UNKNOWN",
+      "week6_visual_certificate_status": "UNKNOWN"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_02",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "identity:pink_book",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "identity:tissue1",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:pink_book:rack1",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:in_drawer:tissue1:yellow_drawer",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:white_book:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "nonpass_claim_not_rack_depth_eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Desktop-17",
+      "task_index": 2,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "UNKNOWN",
+      "week6_visual_certificate_status": "UNKNOWN"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_03",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "identity:pink_book",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "identity:table1",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "identity:tissue1",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:pink_book:rack1",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:in_drawer:tissue1:green_drawer",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:white_book:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "nonpass_claim_not_rack_depth_eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Desktop-18",
+      "task_index": 3,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "UNKNOWN",
+      "week6_visual_certificate_status": "UNKNOWN"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_04",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "identity:table1",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "identity:tissue1",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:book_pink:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:book_white:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:in_drawer:tissue1:drawer_yellow",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "nonpass_claim_not_rack_depth_eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Desktop-19",
+      "task_index": 4,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "UNKNOWN",
+      "week6_visual_certificate_status": "UNKNOWN"
+    },
+    {
+      "evaluation_status": "SKIPPED_BY_USER",
+      "new_vlm_calls": 0,
+      "real_robot_execution_performed": false,
+      "reason": "Desktop-20 was explicitly abandoned because the book identity is unreliable.",
+      "task_id": "Desktop-20",
+      "task_index": 5
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_06",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "relation:on_table:bowl1:table1",
+          "issue_codes": [
+            "support_contact_gap_too_large"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:in_bowl:jujube1:bowl1",
+          "issue_codes": [
+            "containment_depth_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:orange_plate:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:red_plate:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:in_bowl:walnut1:bowl1",
+          "issue_codes": [
+            "containment_depth_unverified"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "base_status_not_unknown",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Kitchen-12",
+      "task_index": 6,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "FAIL",
+      "week6_visual_certificate_status": "FAIL"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_07",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "relation:on_rack:blue_plate:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_table:bowl1:table1",
+          "issue_codes": [
+            "support_direction_reversed"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:in_bowl:corn1:bowl1",
+          "issue_codes": [
+            "containment_depth_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:in_bowl:jujube1:bowl1",
+          "issue_codes": [
+            "containment_depth_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:red_plate:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "base_status_not_unknown",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Kitchen-13",
+      "task_index": 7,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "FAIL",
+      "week6_visual_certificate_status": "FAIL"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/final_four_v5/task_08",
+      "evidence_mode": "deterministic_replay_of_frozen_gpt41_evidence",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 0,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "identity:block8",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on:block6:block2",
+          "issue_codes": [
+            "support_contact_gap_too_large"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:in_drawer:block8:drawer",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 2,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "base_status_not_unknown",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Combination-8",
+      "task_index": 8,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "FAIL",
+      "week6_visual_certificate_status": "FAIL"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_09",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "identity:bowl_blue",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_table:book_yellow:table1",
+          "issue_codes": [
+            "support_contact_gap_too_large"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:on_table:bowl_blue:table1",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:in_bowl:egg1:bowl_blue",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:plate_red:rack_right",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "base_status_not_unknown",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Combination-16",
+      "task_index": 9,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "FAIL",
+      "week6_visual_certificate_status": "FAIL"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_10",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "relation:on_table:book_white:table1",
+          "issue_codes": [
+            "fixture_support_surface_missing"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:in_bowl:corn1:green_bowl",
+          "issue_codes": [
+            "containment_depth_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_table:green_bowl:table1",
+          "issue_codes": [
+            "fixture_support_surface_missing"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "nonpass_claim_not_rack_depth_eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Combination-18",
+      "task_index": 10,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "UNKNOWN",
+      "week6_visual_certificate_status": "UNKNOWN"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_11",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "identity:table1",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_table:book_paris:table1",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:in_bowl:corn1:green_bowl",
+          "issue_codes": [
+            "containment_depth_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_table:green_bowl:table1",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:yellow_plate:rack_right",
+          "issue_codes": [
+            "competing_support_context_unlocalized"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "nonpass_claim_not_rack_depth_eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Combination-19",
+      "task_index": 11,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "UNKNOWN",
+      "week6_visual_certificate_status": "UNKNOWN"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/failure15_remaining_v1/task_12",
+      "evidence_mode": "live_gpt41_visual_stage",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 1,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "identity:bowl_white",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_green:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_white:rack1",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "base_status_not_unknown",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Combination-36",
+      "task_index": 12,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "FAIL",
+      "week6_visual_certificate_status": "FAIL"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/final_four_v5/task_13",
+      "evidence_mode": "deterministic_replay_of_frozen_gpt41_evidence",
+      "four_certificate_candidate": false,
+      "new_vlm_calls_in_live_visual_run": 0,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [
+        {
+          "claim_id": "identity:bowl_orange",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_green:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_orange:rack1",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_white:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_yellow:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        }
+      ],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "base_status_not_unknown",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "relation_upgraded_claim_ids": [],
+      "relation_vlm_calls_in_frozen_evidence": 0,
+      "task_id": "Combination-38",
+      "task_index": 13,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "FAIL",
+      "week6_visual_certificate_status": "FAIL"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/final_four_v5/task_14",
+      "evidence_mode": "deterministic_replay_of_frozen_gpt41_evidence",
+      "four_certificate_candidate": true,
+      "new_vlm_calls_in_live_visual_run": 0,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": true,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [
+          "relation:on_rack:bowl_green:rack1",
+          "relation:on_rack:bowl_white:rack1"
+        ],
+        "reason": "eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": true
+      },
+      "relation_upgraded_claim_ids": [
+        "relation:on_rack:bowl_green:rack1",
+        "relation:on_rack:bowl_white:rack1"
+      ],
+      "relation_vlm_calls_in_frozen_evidence": 1,
+      "task_id": "Combination-39",
+      "task_index": 14,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "UNKNOWN",
+      "week6_visual_certificate_status": "PASS"
+    },
+    {
+      "evaluation_status": "COMPLETED",
+      "evidence_directory": "outputs/online_repair/week6_v1/final_four_v5/task_15",
+      "evidence_mode": "deterministic_replay_of_frozen_gpt41_evidence",
+      "four_certificate_candidate": true,
+      "new_vlm_calls_in_live_visual_run": 0,
+      "new_vlm_calls_in_summary_build": 0,
+      "nonpass_claims": [],
+      "real_robot_execution_performed": false,
+      "region_vlm_calls_in_frozen_evidence": 1,
+      "relation_fusion_applied": true,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [
+          "relation:on_rack:bowl_green:rack1",
+          "relation:on_rack:bowl_white:rack1"
+        ],
+        "reason": "eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": true
+      },
+      "relation_upgraded_claim_ids": [
+        "relation:on_rack:bowl_green:rack1",
+        "relation:on_rack:bowl_white:rack1"
+      ],
+      "relation_vlm_calls_in_frozen_evidence": 1,
+      "task_id": "Combination-40",
+      "task_index": 15,
+      "week5_three_symbolic_certificates_pass": true,
+      "week6_geometry_certificate_status": "UNKNOWN",
+      "week6_visual_certificate_status": "PASS"
+    }
+  ],
+  "visual_status_counts": {
+    "FAIL": 6,
+    "PASS": 2,
+    "UNKNOWN": 6
+  }
+}

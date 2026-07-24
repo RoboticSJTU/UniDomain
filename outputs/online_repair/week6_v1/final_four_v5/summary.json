@@ -1,0 +1,286 @@
+{
+  "evaluation_case_selection_uses_task_ids": true,
+  "evaluation_mode": "deterministic_replay_of_frozen_gpt41_evidence",
+  "final_status_counts": {
+    "FAIL": 2,
+    "PASS": 2,
+    "UNKNOWN": 0
+  },
+  "new_vlm_calls": 0,
+  "real_robot_execution_performed": false,
+  "runtime_policy_uses_task_ids": false,
+  "schema_version": "unidomain-week6-four-case-audit-v2",
+  "task_count": 4,
+  "tasks": [
+    {
+      "case_directory": "outputs/online_repair/week6_v1/final_four_v5/task_08",
+      "evaluation_binding_receipt": {
+        "path": "outputs/online_repair/week5_v1/prepared_failure15_v8/tasks/task_08/evaluation_binding.json",
+        "sha256": "531b106e149cb151e49c3b40eba4ac3cda96e713779037e235de6dde50964bd8"
+      },
+      "final_certificate_status": "FAIL",
+      "final_nonpass_claims": [
+        {
+          "claim_id": "identity:block8",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on:block6:block2",
+          "issue_codes": [
+            "support_contact_gap_too_large"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:in_drawer:block8:drawer",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "frozen_evidence_vlm_calls": 2,
+      "geometry_certificate_status": "FAIL",
+      "geometry_nonpass_claims": [
+        {
+          "claim_id": "identity:block8",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on:block6:block2",
+          "issue_codes": [
+            "support_contact_gap_too_large"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:in_drawer:block8:drawer",
+          "issue_codes": [
+            "entity_not_visible"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "new_vlm_calls": 0,
+      "plan_steps": 25,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "base_status_not_unknown",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "source_task_image": {
+        "path": "data/tasks/Combination/task_8.jpg",
+        "sha256": "93db207cd063915654d03aecccd9d39d379fe6c865f7c7c9984cb0c8a64dbf54"
+      },
+      "task_id": "Combination-8",
+      "task_index": 8,
+      "upgraded_claim_ids": []
+    },
+    {
+      "case_directory": "outputs/online_repair/week6_v1/final_four_v5/task_13",
+      "evaluation_binding_receipt": {
+        "path": "outputs/online_repair/week5_v1/prepared_failure15_v8/tasks/task_13/evaluation_binding.json",
+        "sha256": "367476f85f08b00d3a71ab5f24bcbe3b98a778ab2fb5afda1b4fccf8f33075a1"
+      },
+      "final_certificate_status": "FAIL",
+      "final_nonpass_claims": [
+        {
+          "claim_id": "identity:bowl_orange",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_green:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_orange:rack1",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_white:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_yellow:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        }
+      ],
+      "frozen_evidence_vlm_calls": 1,
+      "geometry_certificate_status": "FAIL",
+      "geometry_nonpass_claims": [
+        {
+          "claim_id": "identity:bowl_orange",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_green:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_orange:rack1",
+          "issue_codes": [
+            "entity_identity_ambiguous"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_white:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_yellow:rack1",
+          "issue_codes": [
+            "rack_region_overlap_too_small"
+          ],
+          "status": "FAIL"
+        }
+      ],
+      "new_vlm_calls": 0,
+      "plan_steps": 21,
+      "relation_fusion_applied": false,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [],
+        "reason": "base_status_not_unknown",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": false
+      },
+      "source_task_image": {
+        "path": "data/tasks/Combination/task_38.jpg",
+        "sha256": "f68347ba060e8c995c3005b9b8066a72ec05a3f5f43c28d13cf69896bf6b1d9a"
+      },
+      "task_id": "Combination-38",
+      "task_index": 13,
+      "upgraded_claim_ids": []
+    },
+    {
+      "case_directory": "outputs/online_repair/week6_v1/final_four_v5/task_14",
+      "evaluation_binding_receipt": {
+        "path": "outputs/online_repair/week5_v1/prepared_failure15_v8/tasks/task_14/evaluation_binding.json",
+        "sha256": "4c4f0eaf0132baf3ef9253ffbdd11f35e0b3bc7a2f2929b6e6d9722878b84386"
+      },
+      "final_certificate_status": "PASS",
+      "final_nonpass_claims": [],
+      "frozen_evidence_vlm_calls": 2,
+      "geometry_certificate_status": "UNKNOWN",
+      "geometry_nonpass_claims": [
+        {
+          "claim_id": "relation:on_rack:bowl_green:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_white:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "new_vlm_calls": 0,
+      "plan_steps": 21,
+      "relation_fusion_applied": true,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [
+          "relation:on_rack:bowl_green:rack1",
+          "relation:on_rack:bowl_white:rack1"
+        ],
+        "reason": "eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": true
+      },
+      "source_task_image": {
+        "path": "data/tasks/Combination/task_39.jpg",
+        "sha256": "0a31d83603e0bb8ff0d571ff2a26740657107ac50e0e694beb1e6bf5c5c0812b"
+      },
+      "task_id": "Combination-39",
+      "task_index": 14,
+      "upgraded_claim_ids": [
+        "relation:on_rack:bowl_green:rack1",
+        "relation:on_rack:bowl_white:rack1"
+      ]
+    },
+    {
+      "case_directory": "outputs/online_repair/week6_v1/final_four_v5/task_15",
+      "evaluation_binding_receipt": {
+        "path": "outputs/online_repair/week5_v1/prepared_failure15_v8/tasks/task_15/evaluation_binding.json",
+        "sha256": "d5c60f91eb4d4cae72bf8231bfae4d560254e9a5ad7bb21edbbaa6aabfdc2235"
+      },
+      "final_certificate_status": "PASS",
+      "final_nonpass_claims": [],
+      "frozen_evidence_vlm_calls": 2,
+      "geometry_certificate_status": "UNKNOWN",
+      "geometry_nonpass_claims": [
+        {
+          "claim_id": "relation:on_rack:bowl_green:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        },
+        {
+          "claim_id": "relation:on_rack:bowl_white:rack1",
+          "issue_codes": [
+            "rack_depth_or_contact_unverified"
+          ],
+          "status": "UNKNOWN"
+        }
+      ],
+      "new_vlm_calls": 0,
+      "plan_steps": 21,
+      "relation_fusion_applied": true,
+      "relation_review_eligibility": {
+        "eligible_claim_ids": [
+          "relation:on_rack:bowl_green:rack1",
+          "relation:on_rack:bowl_white:rack1"
+        ],
+        "reason": "eligible",
+        "schema_version": "unidomain-visual-relation-eligibility-v1",
+        "should_run_relation_review": true
+      },
+      "source_task_image": {
+        "path": "data/tasks/Combination/task_40.jpg",
+        "sha256": "dd3c7421f52bbbd96e99102d6e2d4d9dae11e5e24398dfeed8e354ae0df1c368"
+      },
+      "task_id": "Combination-40",
+      "task_index": 15,
+      "upgraded_claim_ids": [
+        "relation:on_rack:bowl_green:rack1",
+        "relation:on_rack:bowl_white:rack1"
+      ]
+    }
+  ]
+}

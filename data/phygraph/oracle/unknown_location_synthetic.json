@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1",
+  "scene_id": "unknown_location_synthetic",
+  "observation_scope": "synthetic",
+  "held_candidates_complete": false,
+  "hand_state_provenance": "synthetic_incomplete",
+  "entities": [
+    {"id": "robot1", "categories": ["robot"], "roles": ["robot"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "table1", "categories": ["table"], "roles": ["fixture", "surface", "stable_support_root"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "rack1", "categories": ["rack"], "roles": ["fixture", "surface"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "plate_red", "categories": ["plate"], "roles": ["movable", "surface"], "observed": false, "inventory_provenance": "synthetic_occlusion", "roles_complete": true, "incoming_support_complete": false}
+  ],
+  "relations": [
+    {"kind": "direct_support", "subject": "rack1", "target": "table1", "truth": "true", "provenance": "synthetic", "planning_relevant": false},
+    {"kind": "direct_support", "subject": "plate_red", "target": "rack1", "truth": "unknown", "provenance": "occluded"},
+    {"kind": "direct_support", "subject": "plate_red", "target": "table1", "truth": "unknown", "provenance": "occluded"}
+  ],
+  "properties": [],
+  "goal": "(and (on_table plate_red table1))"
+}

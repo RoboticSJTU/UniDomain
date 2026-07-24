@@ -1,0 +1,196 @@
+{
+  "schema_version": "unidomain-physical-semantic-contract-v1",
+  "contract_id": "unidomain_meta_domain_physical_semantics_v1",
+  "claim_scope": "domain_level_diagnostic_rules_not_task_answers",
+  "location_predicates": {
+    "on": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": []
+    },
+    "on_table": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["table"]
+    },
+    "on_rack": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["rack"]
+    },
+    "in_drawer": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "inside",
+      "allowed_target_types": ["drawer"]
+    },
+    "in_pot": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "inside",
+      "allowed_target_types": ["pot"]
+    },
+    "in_bowl": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "inside",
+      "allowed_target_types": ["bowl"]
+    },
+    "on_plate": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["plate"]
+    },
+    "in_cup": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "inside",
+      "allowed_target_types": ["cup"]
+    },
+    "on_board": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["board"]
+    },
+    "on_chair_seat": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["chair"]
+    },
+    "on_couch": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["couch"]
+    },
+    "on_counter": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["counter"]
+    },
+    "on_floor": {
+      "subject_argument": 0,
+      "target_argument": null,
+      "mode": "direct_support",
+      "allowed_target_types": []
+    },
+    "on_stove": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["stove"]
+    },
+    "on_sink": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["sink"]
+    },
+    "in_bin": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "inside",
+      "allowed_target_types": ["bin"]
+    },
+    "in_box": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "inside",
+      "allowed_target_types": ["box", "storage_box"]
+    },
+    "on_bed": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["bed"]
+    },
+    "in_pack": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "inside",
+      "allowed_target_types": ["pack"]
+    },
+    "in_holder": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "inside",
+      "allowed_target_types": ["holder"]
+    },
+    "in_sink": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "inside",
+      "allowed_target_types": ["sink"]
+    },
+    "on_whiteboard_stand": {
+      "subject_argument": 0,
+      "target_argument": 1,
+      "mode": "direct_support",
+      "allowed_target_types": ["whiteboard_stand"]
+    },
+    "holding": {
+      "subject_argument": 1,
+      "target_argument": 0,
+      "mode": "held",
+      "allowed_target_types": []
+    }
+  },
+  "clear_predicate": "clear",
+  "stackable_context_predicates": ["on", "on_table"],
+  "stack_bridge_predicate": "on",
+  "stack_root_predicate": "on_table",
+  "stackable_predicate": "stackable",
+  "stable_root_type_predicates": ["table", "rack", "drawer"],
+  "fixture_type_predicates": [
+    "table",
+    "rack",
+    "drawer",
+    "pot",
+    "bowl",
+    "plate",
+    "cup",
+    "board",
+    "chair",
+    "couch",
+    "counter",
+    "stove",
+    "sink",
+    "bin",
+    "box",
+    "storage_box",
+    "bed",
+    "pack",
+    "holder",
+    "whiteboard_stand"
+  ],
+  "generic_stack_excluded_target_types": [
+    "table",
+    "rack",
+    "drawer",
+    "pot",
+    "plate",
+    "cup",
+    "board",
+    "chair",
+    "couch",
+    "counter",
+    "stove",
+    "sink",
+    "bin",
+    "box",
+    "storage_box",
+    "bed",
+    "pack",
+    "holder",
+    "whiteboard_stand"
+  ],
+  "stack_action_names": ["stack"],
+  "unstack_action_names": ["unstack"]
+}

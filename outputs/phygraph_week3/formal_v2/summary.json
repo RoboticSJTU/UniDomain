@@ -1,0 +1,223 @@
+{
+  "schema_version": "week3-formal-summary-v1",
+  "result_status": "formal_smoke_study_complete",
+  "claim_scope": "three_scene_closed_inventory_smoke_test_not_generalization_evidence",
+  "matrix_gate": {
+    "complete": true,
+    "fair_inputs": true,
+    "expected_run_count": 27,
+    "verified_run_count": 27,
+    "path": "outputs/phygraph_week3/formal_v2/matrix_audit.json",
+    "sha256": "a9c6cff406dd76d5f56a7e402c3e4ac14ad4e9bc4df6a056726bd485da722cbc"
+  },
+  "frozen_inputs": {
+    "week2_full_release_sha256": "be0ee75e159966129a900206ec87edf007cf5ab2e2a2cecf1da05c4fe73021b9",
+    "week2_inference_release_sha256": "e166a68659c35525065da14a4cd59c26dd21ad7fd4282ace01218eebb10d7c13",
+    "inference_study_sha256": "5c2b5308a2500a5c3c0d3943e1a6130100a8dc5d96c8e083f1520964fc8b4266",
+    "evaluation_study_sha256": "40272536f47edeccc1101adc07f082481aa3f3bfc689e9b828b52ea2ab9edc75",
+    "runtime_environment_sha256": "6fce0ce70949d1eafb1720972a6f483a4eac5959b5ed832a0589847f45ea7bd0",
+    "fast_downward_version": "23.06",
+    "fast_downward_entrypoint_sha256": "28b61fbbfc4a79859ca57418f9a69d9fd5c7f13e5d73fac1ae52bbd9d6e4b265",
+    "fast_downward_binary_sha256": "a8a837af6483590be579740442364908e08c9974aaf013a15af2decb366ab1c0",
+    "fast_downward_git_commit": "d70b107cd7e7b9825e00813b7c5447892ae3cc96"
+  },
+  "week2_sparse_proposals": {
+    "model_runs": 9,
+    "relation_attempts": 10,
+    "final_valid_runs": 9,
+    "schema_error_attempts": 1,
+    "absence_semantics": "not_proposed_neither_false_nor_unknown",
+    "explicit_gold_relations": 72,
+    "explicit_gold_true": 42,
+    "explicit_gold_false": 30,
+    "proposed_explicit_relations": 42,
+    "not_proposed_explicit_relations": 30,
+    "asserted_true_total": 62,
+    "asserted_true_with_explicit_gold": 42,
+    "unscored_asserted_true": 20,
+    "true_positive": 42,
+    "false_positive_on_explicit_binary_scope": 0,
+    "explicit_binary_scoped_positive_precision": 1.0,
+    "positive_recall": 1.0,
+    "explicit_false_recall": 0.0,
+    "anchor_queries": 42,
+    "anchor_top1_correct": 42,
+    "anchor_top1_accuracy": 1.0,
+    "competing_anchor_subjects": 0,
+    "same_anchor_multi_mode_subjects": 4
+  },
+  "belief_evaluation": {
+    "perception": {
+      "gold_subjects": 42,
+      "local_top1": {
+        "resolved": 42,
+        "correct_anchor": 42,
+        "operational_exact": 38,
+        "micro_coverage": 1.0,
+        "micro_anchor_accuracy": 1.0,
+        "micro_operational_exact_accuracy": 0.9047619047619048
+      },
+      "typed_local_anchor": {
+        "resolved": 42,
+        "correct_anchor": 42,
+        "operational_exact": 42,
+        "micro_coverage": 1.0,
+        "micro_anchor_accuracy": 1.0,
+        "micro_operational_exact_accuracy": 1.0
+      },
+      "global_consistency": {
+        "resolved": 42,
+        "correct_anchor": 42,
+        "operational_exact": 42,
+        "micro_coverage": 1.0,
+        "micro_anchor_accuracy": 1.0,
+        "micro_operational_exact_accuracy": 1.0
+      }
+    },
+    "planning_fused": {
+      "gold_subjects": 45,
+      "local_top1": {
+        "resolved": 42,
+        "correct_anchor": 42,
+        "operational_exact": 38,
+        "micro_coverage": 0.9333333333333333,
+        "micro_anchor_accuracy": 0.9333333333333333,
+        "conditional_anchor_accuracy": 1.0,
+        "micro_operational_exact_accuracy": 0.8444444444444444
+      },
+      "typed_local_anchor": {
+        "resolved": 42,
+        "correct_anchor": 42,
+        "operational_exact": 42,
+        "micro_coverage": 0.9333333333333333,
+        "micro_anchor_accuracy": 0.9333333333333333,
+        "conditional_anchor_accuracy": 1.0,
+        "micro_operational_exact_accuracy": 0.9333333333333333
+      },
+      "global_consistency": {
+        "resolved": 42,
+        "correct_anchor": 42,
+        "operational_exact": 42,
+        "micro_coverage": 0.9333333333333333,
+        "micro_anchor_accuracy": 0.9333333333333333,
+        "conditional_anchor_accuracy": 1.0,
+        "micro_operational_exact_accuracy": 0.9333333333333333
+      },
+      "per_scene_counts_across_three_model_runs": {
+        "combination_16": {
+          "gold": 21,
+          "resolved_all_strategies": 21,
+          "local_operational_exact": 19,
+          "typed_operational_exact": 21,
+          "global_operational_exact": 21
+        },
+        "desktop_16": {
+          "gold": 9,
+          "resolved_all_strategies": 6,
+          "local_operational_exact": 6,
+          "typed_operational_exact": 6,
+          "global_operational_exact": 6
+        },
+        "kitchen_12": {
+          "gold": 15,
+          "resolved_all_strategies": 15,
+          "local_operational_exact": 13,
+          "typed_operational_exact": 15,
+          "global_operational_exact": 15
+        }
+      }
+    }
+  },
+  "planning_outcomes": {
+    "denominator_model_runs_per_strategy": 9,
+    "local_top1": {
+      "projection_ready": 5,
+      "planner_complete": 2,
+      "compiler_fail_closed": 3,
+      "projection_abstained": 4,
+      "oracle_replay_valid_same_goal": 2
+    },
+    "typed_local_anchor": {
+      "projection_ready": 5,
+      "planner_complete": 5,
+      "compiler_fail_closed": 0,
+      "projection_abstained": 4,
+      "oracle_replay_valid_same_goal": 5
+    },
+    "global_consistency": {
+      "projection_ready": 5,
+      "planner_complete": 5,
+      "compiler_fail_closed": 0,
+      "projection_abstained": 4,
+      "oracle_replay_valid_same_goal": 5
+    },
+    "validated_plan_count": 12,
+    "all_found_plans_oracle_applicable_and_goal_satisfying": true,
+    "all_validations_bound_to_identical_goal_sexpression": true
+  },
+  "oracle_state_upper_bound": {
+    "unique_task_templates": 3,
+    "solved": 3,
+    "plans": {
+      "combination_16": {
+        "steps": 6,
+        "applicable": true,
+        "goal_satisfied": true,
+        "plan_sha256": "8faf7a00db9c80590308923cad8e661663341f2eb482c83ced1448254ee0baa5"
+      },
+      "desktop_16": {
+        "steps": 7,
+        "applicable": true,
+        "goal_satisfied": true,
+        "plan_sha256": "8f9ce3ae16b20bc9db3af8c46255adb5e9c5479614289abee6c151d7e720634f"
+      },
+      "kitchen_12": {
+        "steps": 8,
+        "applicable": true,
+        "goal_satisfied": true,
+        "plan_sha256": "3d3adf8372791ab080a0228a75f713238848fb65acb1cc4f25f158c0324ae399"
+      }
+    }
+  },
+  "comparison": {
+    "typed_vs_local_fused_operational_exact_gain": 0.0888888888888889,
+    "typed_vs_local_planner_success_gain": 0.3333333333333333,
+    "typed_and_global_semantic_decisions_equal_on_all_9_runs": true,
+    "global_advantage_demonstrated_on_real_runs": false
+  },
+  "artifact_tree_bindings": {
+    "digest_definition": "recursively_select_all_regular_files_under_root_then_lexicographically_sort_repo_relative_posix_paths_then_sha256_the_concatenation_of_lines_each_formatted_as_lowercase_file_sha256_two_ascii_spaces_repo_relative_posix_path_newline",
+    "perception_evaluations": {
+      "root": "outputs/phygraph_week3/formal_v2/evaluation/perception",
+      "include": "all_regular_files_recursive",
+      "file_count": 27,
+      "tree_sha256": "42e20d9887187b20f2d65f8bd324fa1709292a0cc92c4e8ad459f3f7408493c7"
+    },
+    "planning_fused_evaluations": {
+      "root": "outputs/phygraph_week3/formal_v2/evaluation/planning_fused",
+      "include": "all_regular_files_recursive",
+      "file_count": 27,
+      "tree_sha256": "6b85d0f6d129987538b0a6061f3ab142a9d530531238afccd91116be86182c6d"
+    },
+    "oracle_plan_validation": {
+      "root": "outputs/phygraph_week3/formal_v2/evaluation/oracle_plan_validation",
+      "include": "all_regular_files_recursive",
+      "file_count": 144,
+      "tree_sha256": "4e79e3ac2a792724e072f67a6e123d2c1e9a013f6ddb34886d0ef3388b276230"
+    },
+    "oracle_upper_bound": {
+      "root": "outputs/phygraph_week3/formal_v2/oracle_upper_bound",
+      "include": "all_regular_files_recursive",
+      "file_count": 45,
+      "tree_sha256": "1429bb22851171e4afb1146c1d79e11619300c829e0b5a99bbffe864343025cb"
+    }
+  },
+  "limitations": [
+    "The three model samples per scene share one image and one Oracle; they are not nine independent physical scenes.",
+    "No real run contains competing anchor targets, so the global solver has no demonstrated advantage over the typed local baseline.",
+    "The four eliminated operational-mode mismatches are defined relative to the legacy exclusive-location Oracle/compiler; they do not prove that direct support was physically false.",
+    "Desktop remains fail-closed because a language-referred tissue is outside the image-only inventory.",
+    "The role catalog is a project-development ontology and supports only a smoke-test claim.",
+    "Exact global enumeration is a small-scene implementation and is not a scalability result."
+  ]
+}

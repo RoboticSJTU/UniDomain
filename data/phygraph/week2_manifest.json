@@ -1,0 +1,94 @@
+{
+  "manifest_version": "0.2",
+  "path_base": "repository_root",
+  "protocol": {
+    "observation_scope": "image_only",
+    "instruction_supplied": false,
+    "goal_supplied": false,
+    "oracle_roles_supplied": false,
+    "oracle_relations_supplied": false,
+    "primary_track": "closed_inventory",
+    "diagnostic_track": "open_inventory",
+    "notes": [
+      "Closed-inventory runs receive only visible entity ids and category names.",
+      "Open-inventory exact-id scores are diagnostic until bbox identity gold exists.",
+      "Gold relations are scored only when explicitly labeled true, false, or unknown.",
+      "Formal evaluation is restricted to each scene's hash-locked scored_relations whitelist."
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "combination_16",
+      "source_task": "Combination-16",
+      "image": "data/tasks/Combination/task_16.jpg",
+      "image_sha256": "5976d336106a45d669c18873988e2a13d6f4dfb0db85aea5bcc0e5cb651d002d",
+      "oracle": "data/phygraph/oracle/combination_16.json",
+      "oracle_sha256": "a9f2a3f1535dd0024222a3d34eeef2f0d3fb3f3467c1484a78b25c1f72634adb",
+      "gold_scope": "visible_relations_from_oracle_fused",
+      "excluded_inventory_ids": [
+        "robot1"
+      ],
+      "scored_relations": [
+        {"kind": "direct_support", "subject": "rack_left", "target": "table1"},
+        {"kind": "direct_support", "subject": "rack_right", "target": "table1"},
+        {"kind": "direct_support", "subject": "book_bread", "target": "rack_left"},
+        {"kind": "direct_support", "subject": "book_jam", "target": "rack_left"},
+        {"kind": "direct_support", "subject": "book_yellow", "target": "table1"},
+        {"kind": "direct_support", "subject": "bowl_blue", "target": "table1"},
+        {"kind": "direct_support", "subject": "plate_yellow", "target": "rack_right"},
+        {"kind": "direct_support", "subject": "plate_red", "target": "rack_right"},
+        {"kind": "inside", "subject": "egg1", "target": "bowl_blue"},
+        {"kind": "direct_support", "subject": "book_bread", "target": "table1"},
+        {"kind": "direct_support", "subject": "book_jam", "target": "table1"},
+        {"kind": "direct_support", "subject": "plate_yellow", "target": "table1"},
+        {"kind": "direct_support", "subject": "plate_red", "target": "table1"}
+      ]
+    },
+    {
+      "scene_id": "desktop_16",
+      "source_task": "Desktop-16",
+      "image": "data/tasks/Desktop/task_16.jpg",
+      "image_sha256": "f0c0704a7896851ea93e63d20c0a91f3837454089ad84ee92cee75fb9c72d620",
+      "oracle": "data/phygraph/oracle/desktop_16_image_only.json",
+      "oracle_sha256": "31ad80c6875e424ac96616b8ebb8733d33a5180423568420c9e131dccb971e86",
+      "gold_scope": "image_only",
+      "excluded_inventory_ids": [
+        "robot1",
+        "tissue1"
+      ],
+      "scored_relations": [
+        {"kind": "direct_support", "subject": "rack1", "target": "table1"},
+        {"kind": "direct_support", "subject": "drawer_pink", "target": "table1"},
+        {"kind": "direct_support", "subject": "drawer_yellow", "target": "drawer_pink"},
+        {"kind": "direct_support", "subject": "book_white", "target": "rack1"},
+        {"kind": "direct_support", "subject": "book_pink", "target": "rack1"},
+        {"kind": "direct_support", "subject": "book_white", "target": "table1"},
+        {"kind": "direct_support", "subject": "book_pink", "target": "table1"}
+      ]
+    },
+    {
+      "scene_id": "kitchen_12",
+      "source_task": "Kitchen-12",
+      "image": "data/tasks/Kitchen/task_12.jpg",
+      "image_sha256": "a4e1718f3d055413d9d23da705eaa1ddc8ed8b90ecd9aa67b03c12f9bdc06100",
+      "oracle": "data/phygraph/oracle/kitchen_12.json",
+      "oracle_sha256": "5607961a85459c55e32af501c3835528154f8da8f809aecfa54f876c085081ab",
+      "gold_scope": "visible_relations_from_oracle_fused",
+      "excluded_inventory_ids": [
+        "robot"
+      ],
+      "scored_relations": [
+        {"kind": "direct_support", "subject": "rack1", "target": "table1"},
+        {"kind": "direct_support", "subject": "bowl1", "target": "table1"},
+        {"kind": "direct_support", "subject": "red_plate", "target": "rack1"},
+        {"kind": "direct_support", "subject": "orange_plate", "target": "rack1"},
+        {"kind": "inside", "subject": "jujube1", "target": "bowl1"},
+        {"kind": "inside", "subject": "walnut1", "target": "bowl1"},
+        {"kind": "direct_support", "subject": "red_plate", "target": "table1"},
+        {"kind": "direct_support", "subject": "orange_plate", "target": "table1"},
+        {"kind": "direct_support", "subject": "jujube1", "target": "table1"},
+        {"kind": "direct_support", "subject": "walnut1", "target": "table1"}
+      ]
+    }
+  ]
+}

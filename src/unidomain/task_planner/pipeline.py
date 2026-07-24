@@ -15,11 +15,11 @@ Architecture Position:
 """
 
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from unidomain.configs.constants import File, JSONKey
 from unidomain.configs.settings import config
-from unidomain.pddl.io import load_domain, save_domain
+from unidomain.pddl.io import load_domain, save_domain, save_problem
 from unidomain.pddl.parser import extract_domain_from_pddl
 from unidomain.schemas.llm_task_outputs import GenerateProblemOutputs
 from unidomain.schemas.prompt_args import GenerateProblemPromptArgs
@@ -27,6 +27,7 @@ from unidomain.schemas.typings import Paths, Problems
 from unidomain.services.llm_agent import LLMAgent, execute_llm_task
 from unidomain.task_planner.filtering import extract_operators_from_predicates, predicate_filtering
 from unidomain.task_planner.planning import planning
+from unidomain.task_planner.week5 import run_verification_gated_repair
 from unidomain.utils.batch_runner import execute_batch_tasks, load_batch_inputs
 from unidomain.utils.logger import get_task_logger
 from unidomain.utils.runtime import setup_path
@@ -68,6 +69,24 @@ def _generate_problem(
 
     return problems
 
+
+def _save_observation_pass(
+    *,
+    problems: Problems,
+    save_dir: Path,
+    pass_name: str,
+) -> None:
+    """Retain both normal VLM passes for downstream agreement certificates."""
+
+    observation_dir = save_dir / "perception_passes"
+    for index, (objects, init, goal) in enumerate(problems):
+        save_problem(
+            objects,
+            init,
+            goal,
+            observation_dir / f"{pass_name}_{index:02d}.json",
+        )
+
 def task_planner_pipeline(
     image_path: Paths,
     instruction: str,
@@ -78,6 +97,14 @@ def task_planner_pipeline(
     problem_parallelism: int = 1,
     filtering_with_operators: bool = True,
     planning_with_operators: bool = True,
+    verification_gated_repair: bool = True,
+    physical_contract_path: Optional[Paths] = None,
+    enable_visual_review: bool = True,
+    review_max_attempts: int = 3,
+    review_min_confidence: float = 0.80,
+    require_visual_grounding: bool = True,
+    visual_grounding_policy_path: Optional[Paths] = None,
+    visual_grounding_max_attempts: int = 3,
 ) -> bool:
     """Execute the task planning pipeline for a single (image, instruction) pair.
     
@@ -108,6 +135,27 @@ def task_planner_pipeline(
             Ignored if require_filtering is False.
         planning_with_operators (bool): Whether to use operators as input to LLM when planning.
             Similar to filtering_with_operators, but used for actual generated problems. Defaults to True.
+        verification_gated_repair (bool): Verify the candidate graph and plan,
+            selectively review failed components, and accept only a certified
+            plan. Defaults to True. Set False only to reproduce the original
+            unverified UniDomain pipeline.
+        physical_contract_path (Optional[Paths]): Optional physical-semantic
+            contract override. The packaged Week-5 contract is used by default.
+        enable_visual_review (bool): Permit the frozen gate to make its requested
+            targeted VLM calls. Disabling this does not bypass review: a route
+            that needs visual evidence raises an explicit error.
+        review_max_attempts (int): Maximum structured attempts per requested
+            targeted review.
+        review_min_confidence (float): Minimum confidence accepted by the
+            reconstruction validator.
+        require_visual_grounding (bool): Require the Week-6 pixel-grounded
+            fourth certificate for every repaired/non-passthrough candidate.
+            Byte-exact passthrough remains zero-call and is recorded as
+            NOT_APPLICABLE.
+        visual_grounding_policy_path (Optional[Paths]): Optional frozen
+            geometry-policy override.
+        visual_grounding_max_attempts (int): Maximum structured attempts for
+            the edge-blind region observation.
     
     Returns:
         bool: True if the pipeline completed execution (regardless of whether a
@@ -168,6 +216,11 @@ def task_planner_pipeline(
             prompt_args=prompt_args,
             n=filter_parallelism
         )
+        _save_observation_pass(
+            problems=filter_problems,
+            save_dir=save_dir,
+            pass_name="filter",
+        )
 
         # Filter predicates based on usage in these generated problems
         chosen_predicates = predicate_filtering(filter_problems, available_predicates)
@@ -194,21 +247,72 @@ def task_planner_pipeline(
         prompt_args=prompt_args,
         n=problem_parallelism,
     )
+    _save_observation_pass(
+        problems=final_problems,
+        save_dir=save_dir,
+        pass_name="final",
+    )
 
-    # Record metrics and solve PDDL problems
-    llm_agent.write_record(save_dir / File.FINAL_METRICS)
+    # Solve the original candidate first; Week 5 verifies it before publication.
     best_plan_path = planning(meta_domain_path, final_problems, save_dir)
 
-    # Copy final planning results to save_dir
+    accepted_plan_path = best_plan_path
+    if verification_gated_repair:
+        if best_plan_path is not None:
+            candidate_problem_path = (
+                Path(best_plan_path).parent / File.PROBLEM_JSON
+            )
+        else:
+            # The planner still materializes every candidate problem when no
+            # solution exists.  Use the first one as the explicit replan input.
+            candidate_problem_path = (
+                save_dir / f"{File.RESULTS_PREFIX}0" / File.PROBLEM_JSON
+            )
+        first_pass_path = (
+            save_dir / "perception_passes" / "filter_00.json"
+            if require_filtering
+            else None
+        )
+        week5_outcome = run_verification_gated_repair(
+            instruction=instruction,
+            image_path=image_path,
+            meta_domain_path=meta_domain_path,
+            problem_path=candidate_problem_path,
+            source_plan_path=best_plan_path,
+            first_pass_problem_path=first_pass_path,
+            llm_agent=llm_agent,
+            output_directory=save_dir / "week5",
+            contract_path=physical_contract_path,
+            enable_visual_review=enable_visual_review,
+            review_max_attempts=review_max_attempts,
+            review_min_confidence=review_min_confidence,
+            require_visual_grounding=require_visual_grounding,
+            visual_grounding_policy_path=visual_grounding_policy_path,
+            visual_grounding_max_attempts=visual_grounding_max_attempts,
+        )
+        accepted_plan_path = week5_outcome.accepted_plan_path
+
+    # Include both normal VLM calls and any gate-requested review calls.
+    llm_agent.write_record(save_dir / File.FINAL_METRICS)
+
+    # Publish only the accepted planning result.
     final_results_path = save_dir / File.FINAL_RESULTS
 
-    if best_plan_path is not None:
-        plan_content = best_plan_path.read_text(encoding="utf-8")
-        final_results_path.write_text(plan_content, encoding="utf-8")
-        execution_logger.info(f"Final Result:\n{plan_content}")
+    if accepted_plan_path is not None:
+        plan_bytes = Path(accepted_plan_path).read_bytes()
+        final_results_path.write_bytes(plan_bytes)
+        execution_logger.info(
+            "Final Result:\n"
+            + plan_bytes.decode("utf-8")
+        )
     else:
-        final_results_path.write_text("No solution found.", encoding="utf-8")
-        execution_logger.info("No solution found.")
+        message = (
+            "No verified solution found."
+            if verification_gated_repair
+            else "No solution found."
+        )
+        final_results_path.write_text(message, encoding="utf-8")
+        execution_logger.info(message)
 
     return True
 
@@ -222,6 +326,14 @@ def task_planner_batch_pipeline(
     problem_parallelism: int = 1,
     filtering_with_operators: bool = True,
     planning_with_operators: bool = True,
+    verification_gated_repair: bool = True,
+    physical_contract_path: Optional[Paths] = None,
+    enable_visual_review: bool = True,
+    review_max_attempts: int = 3,
+    review_min_confidence: float = 0.80,
+    require_visual_grounding: bool = True,
+    visual_grounding_policy_path: Optional[Paths] = None,
+    visual_grounding_max_attempts: int = 3,
 ) -> None:
     """Execute task planning in batch mode for multiple tasks.
     
@@ -264,6 +376,18 @@ def task_planner_batch_pipeline(
             Ignored if require_filtering is False.
         planning_with_operators (bool): Whether to use operators as input to LLM when planning.
             Similar to filtering_with_operators, but used for actual generated problems. Defaults to True.
+        verification_gated_repair (bool): Enable the Week-5 verification gate
+            and fail-closed selective repair for every task.
+        physical_contract_path (Optional[Paths]): Optional contract override.
+        enable_visual_review (bool): Permit only the visual reviews requested by
+            each frozen gate route.
+        review_max_attempts (int): Maximum structured attempts per review.
+        review_min_confidence (float): Reconstruction confidence threshold.
+        require_visual_grounding (bool): Require the Week-6 fourth certificate
+            for repaired candidates while leaving passthrough zero-call.
+        visual_grounding_policy_path (Optional[Paths]): Optional frozen
+            geometry-policy override.
+        visual_grounding_max_attempts (int): Maximum region-stage attempts.
     
     Returns:
         None
@@ -283,6 +407,14 @@ def task_planner_batch_pipeline(
             problem_parallelism=problem_parallelism,
             filtering_with_operators=filtering_with_operators,
             planning_with_operators=planning_with_operators,
+            verification_gated_repair=verification_gated_repair,
+            physical_contract_path=physical_contract_path,
+            enable_visual_review=enable_visual_review,
+            review_max_attempts=review_max_attempts,
+            review_min_confidence=review_min_confidence,
+            require_visual_grounding=require_visual_grounding,
+            visual_grounding_policy_path=visual_grounding_policy_path,
+            visual_grounding_max_attempts=visual_grounding_max_attempts,
         )
 
     execute_batch_tasks(
