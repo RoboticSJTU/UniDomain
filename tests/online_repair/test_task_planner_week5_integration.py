@@ -3,11 +3,16 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from unidomain.online_repair.sexpr import parse_problem_text
 from unidomain.pddl.io import save_domain, save_problem
 
 ROOT = Path(__file__).resolve().parents[2]
+pytestmark = pytest.mark.dataset
 META_DOMAIN_PATH = ROOT / "data/meta_domain/meta_domain.json"
+if not (ROOT / "data/tasks/tasks.json").is_file():
+    pytest.skip("requires `unidomain download tasks`", allow_module_level=True)
 TASKS = json.loads(
     (ROOT / "data/tasks/tasks.json").read_text(encoding="utf-8")
 )

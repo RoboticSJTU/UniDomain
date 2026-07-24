@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "data" / "phygraph" / "week2_manifest.json"
 
 
+@pytest.mark.dataset
 def test_repository_week2_manifest_is_hash_locked():
     manifest = load_week2_manifest(MANIFEST)
 
@@ -79,6 +80,7 @@ def test_manifest_requires_an_explicit_executable_relation_whitelist():
         Week2Manifest.model_validate(data)
 
 
+@pytest.mark.dataset
 def test_asset_verification_rejects_whitelist_entries_absent_from_oracle():
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
     data["scenes"][0]["scored_relations"][0]["target"] = "ghost_surface"

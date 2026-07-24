@@ -1,0 +1,87 @@
+{
+  "support_parent": {
+    "book_bread": "rack_left",
+    "book_jam": "rack_left",
+    "book_yellow": "table1",
+    "bowl_blue": "table1",
+    "plate_red": "rack_right",
+    "plate_yellow": "rack_right",
+    "rack_left": "table1",
+    "rack_right": "table1"
+  },
+  "support_ancestors": {
+    "robot1": [],
+    "table1": [],
+    "rack_left": [
+      "table1"
+    ],
+    "rack_right": [
+      "table1"
+    ],
+    "book_bread": [
+      "rack_left",
+      "table1"
+    ],
+    "book_jam": [
+      "rack_left",
+      "table1"
+    ],
+    "book_yellow": [
+      "table1"
+    ],
+    "bowl_blue": [
+      "table1"
+    ],
+    "plate_yellow": [
+      "rack_right",
+      "table1"
+    ],
+    "plate_red": [
+      "rack_right",
+      "table1"
+    ],
+    "egg1": []
+  },
+  "top_free": [
+    "book_bread",
+    "book_jam",
+    "book_yellow",
+    "bowl_blue",
+    "egg1",
+    "plate_red",
+    "plate_yellow",
+    "robot1"
+  ],
+  "top_free_truth": {
+    "robot1": "true",
+    "table1": "false",
+    "rack_left": "false",
+    "rack_right": "false",
+    "book_bread": "true",
+    "book_jam": "true",
+    "book_yellow": "true",
+    "bowl_blue": "true",
+    "plate_yellow": "true",
+    "plate_red": "true",
+    "egg1": "true"
+  },
+  "stack_accessible": [
+    "book_yellow",
+    "bowl_blue",
+    "rack_left",
+    "rack_right"
+  ],
+  "stack_accessible_truth": {
+    "robot1": "false",
+    "table1": "false",
+    "rack_left": "true",
+    "rack_right": "true",
+    "book_bread": "false",
+    "book_jam": "false",
+    "book_yellow": "true",
+    "bowl_blue": "true",
+    "plate_yellow": "false",
+    "plate_red": "false",
+    "egg1": "false"
+  }
+}

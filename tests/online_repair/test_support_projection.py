@@ -9,6 +9,8 @@ from unidomain.online_repair.support_projection import (
     project_immediate_supports,
 )
 
+pytestmark = pytest.mark.dataset
+
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = load_physical_contract(
     ROOT / "data/online_repair/physical_semantic_contract_v1.json"

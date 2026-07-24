@@ -1,0 +1,207 @@
+{
+  "schema_version": "0.1",
+  "scene_id": "kitchen_12_oracle",
+  "source_task": "Kitchen-12",
+  "image": "data/tasks/Kitchen/task_12.jpg",
+  "instruction": "There are a walnut and a jujube in the bowl. Put the jujube on the red plate and put the walnut on the orange plate.",
+  "observation_scope": "oracle_fused",
+  "held_candidates_complete": true,
+  "hand_state_provenance": "benchmark_protocol",
+  "entities": [
+    {
+      "id": "robot",
+      "categories": [
+        "robot"
+      ],
+      "roles": [
+        "robot"
+      ],
+      "observed": false,
+      "inventory_provenance": "benchmark_protocol",
+      "roles_complete": true,
+      "incoming_support_complete": true
+    },
+    {
+      "id": "table1",
+      "categories": [
+        "table"
+      ],
+      "roles": [
+        "fixture",
+        "surface",
+        "stable_support_root"
+      ],
+      "observed": true,
+      "inventory_provenance": "oracle_inventory",
+      "roles_complete": true,
+      "incoming_support_complete": true
+    },
+    {
+      "id": "rack1",
+      "categories": [
+        "rack"
+      ],
+      "roles": [
+        "fixture",
+        "surface"
+      ],
+      "observed": true,
+      "inventory_provenance": "oracle_inventory",
+      "roles_complete": true,
+      "incoming_support_complete": true
+    },
+    {
+      "id": "bowl1",
+      "categories": [
+        "bowl"
+      ],
+      "roles": [
+        "movable",
+        "surface",
+        "container"
+      ],
+      "observed": true,
+      "inventory_provenance": "oracle_inventory",
+      "roles_complete": true,
+      "incoming_support_complete": true
+    },
+    {
+      "id": "red_plate",
+      "categories": [
+        "plate"
+      ],
+      "roles": [
+        "movable",
+        "surface"
+      ],
+      "observed": true,
+      "inventory_provenance": "oracle_inventory",
+      "roles_complete": true,
+      "incoming_support_complete": true
+    },
+    {
+      "id": "orange_plate",
+      "categories": [
+        "plate"
+      ],
+      "roles": [
+        "movable",
+        "surface"
+      ],
+      "observed": true,
+      "inventory_provenance": "oracle_inventory",
+      "roles_complete": true,
+      "incoming_support_complete": true
+    },
+    {
+      "id": "jujube1",
+      "categories": [
+        "jujube"
+      ],
+      "roles": [
+        "movable"
+      ],
+      "observed": true,
+      "inventory_provenance": "oracle_inventory",
+      "roles_complete": true,
+      "incoming_support_complete": true
+    },
+    {
+      "id": "walnut1",
+      "categories": [
+        "walnut"
+      ],
+      "roles": [
+        "movable"
+      ],
+      "observed": true,
+      "inventory_provenance": "oracle_inventory",
+      "roles_complete": true,
+      "incoming_support_complete": true
+    }
+  ],
+  "relations": [
+    {
+      "kind": "direct_support",
+      "subject": "rack1",
+      "target": "table1",
+      "truth": "true",
+      "provenance": "oracle_visual",
+      "planning_relevant": false
+    },
+    {
+      "kind": "direct_support",
+      "subject": "bowl1",
+      "target": "table1",
+      "truth": "true",
+      "provenance": "oracle_visual",
+      "planning_relevant": true
+    },
+    {
+      "kind": "direct_support",
+      "subject": "red_plate",
+      "target": "rack1",
+      "truth": "true",
+      "provenance": "oracle_visual",
+      "planning_relevant": true
+    },
+    {
+      "kind": "direct_support",
+      "subject": "orange_plate",
+      "target": "rack1",
+      "truth": "true",
+      "provenance": "oracle_visual",
+      "planning_relevant": true
+    },
+    {
+      "kind": "inside",
+      "subject": "jujube1",
+      "target": "bowl1",
+      "truth": "true",
+      "provenance": "oracle_visual",
+      "planning_relevant": true
+    },
+    {
+      "kind": "inside",
+      "subject": "walnut1",
+      "target": "bowl1",
+      "truth": "true",
+      "provenance": "oracle_visual",
+      "planning_relevant": true
+    },
+    {
+      "kind": "direct_support",
+      "subject": "red_plate",
+      "target": "table1",
+      "truth": "false",
+      "provenance": "oracle_visual",
+      "planning_relevant": true
+    },
+    {
+      "kind": "direct_support",
+      "subject": "orange_plate",
+      "target": "table1",
+      "truth": "false",
+      "provenance": "oracle_visual",
+      "planning_relevant": true
+    },
+    {
+      "kind": "direct_support",
+      "subject": "jujube1",
+      "target": "table1",
+      "truth": "false",
+      "provenance": "oracle_visual",
+      "planning_relevant": true
+    },
+    {
+      "kind": "direct_support",
+      "subject": "walnut1",
+      "target": "table1",
+      "truth": "false",
+      "provenance": "oracle_visual",
+      "planning_relevant": true
+    }
+  ],
+  "properties": [],
+  "goal": "(and (on_plate jujube1 red_plate) (on_plate walnut1 orange_plate))"
+}

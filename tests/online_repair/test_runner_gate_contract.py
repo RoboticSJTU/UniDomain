@@ -24,6 +24,8 @@ from unidomain.online_repair.sexpr import parse_plan_text, parse_problem_text
 from unidomain.pddl.generator import domain2file, problem2file
 from unidomain.pddl.io import save_problem
 
+pytestmark = pytest.mark.dataset
+
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
 
 

@@ -37,8 +37,8 @@ jobs:
 
     - name: Test PhyGraph compiler (planner-free)
       run: |
-        pytest -q -m "not planner and not frozen" tests/phygraph
+        pytest -q -m "not planner and not frozen and not dataset" tests/phygraph
 
     - name: Test verification-gated online repair
       run: |
-        pytest -q tests/online_repair
+        pytest -q -m "not dataset" tests/online_repair

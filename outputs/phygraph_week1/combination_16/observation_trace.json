@@ -1,0 +1,522 @@
+[
+  {
+    "source": "entity:robot1:category:robot",
+    "truth": "true",
+    "atom": null,
+    "rule": "category_not_declared_by_observation_spec",
+    "provenance": "benchmark_protocol",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:table1:category:table",
+    "truth": "true",
+    "atom": "(table table1)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:rack_left:category:rack",
+    "truth": "true",
+    "atom": "(rack rack_left)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:rack_right:category:rack",
+    "truth": "true",
+    "atom": "(rack rack_right)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:book_bread:category:book",
+    "truth": "true",
+    "atom": null,
+    "rule": "category_not_declared_by_observation_spec",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:book_jam:category:book",
+    "truth": "true",
+    "atom": null,
+    "rule": "category_not_declared_by_observation_spec",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:book_yellow:category:book",
+    "truth": "true",
+    "atom": null,
+    "rule": "category_not_declared_by_observation_spec",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:bowl_blue:category:bowl",
+    "truth": "true",
+    "atom": "(bowl bowl_blue)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:plate_yellow:category:plate",
+    "truth": "true",
+    "atom": "(plate plate_yellow)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:plate_red:category:plate",
+    "truth": "true",
+    "atom": "(plate plate_red)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:egg1:category:egg",
+    "truth": "true",
+    "atom": null,
+    "rule": "category_not_declared_by_observation_spec",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:robot1:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target robot1)",
+    "rule": "static_physical_affordance",
+    "provenance": "benchmark_protocol",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:table1:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target table1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:rack_left:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target rack_left)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:rack_right:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target rack_right)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:book_bread:role:intrinsic_stack_target",
+    "truth": "true",
+    "atom": "(intrinsic_stack_target book_bread)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:book_jam:role:intrinsic_stack_target",
+    "truth": "true",
+    "atom": "(intrinsic_stack_target book_jam)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:book_yellow:role:intrinsic_stack_target",
+    "truth": "true",
+    "atom": "(intrinsic_stack_target book_yellow)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:bowl_blue:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target bowl_blue)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:plate_yellow:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target plate_yellow)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:plate_red:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target plate_red)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:egg1:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target egg1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:robot1:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root robot1)",
+    "rule": "static_physical_affordance",
+    "provenance": "benchmark_protocol",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:table1:role:stable_support_root",
+    "truth": "true",
+    "atom": "(stable_support_root table1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:rack_left:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root rack_left)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:rack_right:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root rack_right)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:book_bread:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root book_bread)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:book_jam:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root book_jam)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:book_yellow:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root book_yellow)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:bowl_blue:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root bowl_blue)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:plate_yellow:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root plate_yellow)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:plate_red:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root plate_red)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:egg1:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root egg1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:robot1",
+    "truth": "false",
+    "atom": "(valid_stack_context robot1)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:table1",
+    "truth": "false",
+    "atom": "(valid_stack_context table1)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:rack_left",
+    "truth": "true",
+    "atom": "(valid_stack_context rack_left)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:stack_context:rack_right",
+    "truth": "true",
+    "atom": "(valid_stack_context rack_right)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:stack_context:book_bread",
+    "truth": "false",
+    "atom": "(valid_stack_context book_bread)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:book_jam",
+    "truth": "false",
+    "atom": "(valid_stack_context book_jam)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:book_yellow",
+    "truth": "true",
+    "atom": "(valid_stack_context book_yellow)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:stack_context:bowl_blue",
+    "truth": "true",
+    "atom": "(valid_stack_context bowl_blue)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:stack_context:plate_yellow",
+    "truth": "false",
+    "atom": "(valid_stack_context plate_yellow)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:plate_red",
+    "truth": "false",
+    "atom": "(valid_stack_context plate_red)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:egg1",
+    "truth": "false",
+    "atom": "(valid_stack_context egg1)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:0:direct_support(rack_left,table1)",
+    "truth": "true",
+    "atom": null,
+    "rule": "no_domain_observation_rule",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:1:direct_support(rack_right,table1)",
+    "truth": "true",
+    "atom": null,
+    "rule": "no_domain_observation_rule",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:2:direct_support(book_bread,rack_left)",
+    "truth": "true",
+    "atom": "(on_rack book_bread rack_left)",
+    "rule": "direct_support.target_category=rack",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:3:direct_support(book_jam,rack_left)",
+    "truth": "true",
+    "atom": "(on_rack book_jam rack_left)",
+    "rule": "direct_support.target_category=rack",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:4:direct_support(book_yellow,table1)",
+    "truth": "true",
+    "atom": "(on_table book_yellow table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:5:direct_support(bowl_blue,table1)",
+    "truth": "true",
+    "atom": "(on_table bowl_blue table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:6:direct_support(plate_yellow,rack_right)",
+    "truth": "true",
+    "atom": "(on_rack plate_yellow rack_right)",
+    "rule": "direct_support.target_category=rack",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:7:direct_support(plate_red,rack_right)",
+    "truth": "true",
+    "atom": "(on_rack plate_red rack_right)",
+    "rule": "direct_support.target_category=rack",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:8:inside(egg1,bowl_blue)",
+    "truth": "true",
+    "atom": "(in_bowl egg1 bowl_blue)",
+    "rule": "inside.target_category=bowl",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:9:direct_support(book_bread,table1)",
+    "truth": "false",
+    "atom": "(on_table book_bread table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:10:direct_support(book_jam,table1)",
+    "truth": "false",
+    "atom": "(on_table book_jam table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:11:direct_support(plate_yellow,table1)",
+    "truth": "false",
+    "atom": "(on_table plate_yellow table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:12:direct_support(plate_red,table1)",
+    "truth": "false",
+    "atom": "(on_table plate_red table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:hand_state:robot1",
+    "truth": "true",
+    "atom": "(hand_free robot1)",
+    "rule": "hand_free_iff_held_candidates_are_complete_and_none_is_true",
+    "provenance": "benchmark_protocol",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:book_bread",
+    "truth": "true",
+    "atom": "(clear book_bread)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:book_jam",
+    "truth": "true",
+    "atom": "(clear book_jam)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:book_yellow",
+    "truth": "true",
+    "atom": "(clear book_yellow)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:bowl_blue",
+    "truth": "true",
+    "atom": "(clear bowl_blue)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:plate_yellow",
+    "truth": "true",
+    "atom": "(clear plate_yellow)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:plate_red",
+    "truth": "true",
+    "atom": "(clear plate_red)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:egg1",
+    "truth": "true",
+    "atom": "(clear egg1)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  }
+]

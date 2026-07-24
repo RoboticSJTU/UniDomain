@@ -36,21 +36,23 @@ unidomain download tasks
 unidomain download results
 ```
 
-公开分支只跟踪最终汇总结果，不跟踪包含基准图片副本、完整 VLM 请求/响应或本机绝对路径的原始运行目录。完整实验可以由上述代码、数据定义和本地 API/规划器环境重新运行。
+公开分支跟踪最终汇总结果和第一周用于确定性重放的无图片 fixture；不跟踪包含基准图片副本、完整 VLM 请求/响应或本机绝对路径的其余原始运行目录。完整实验可以由上述代码、数据定义和本地 API/规划器环境重新运行。
 
 ## 验证
 
 无需本地 Fast Downward 的测试：
 
 ```bash
-pytest -q -m "not planner and not frozen" tests/phygraph
-pytest -q tests/online_repair
+pytest -q -m "not planner and not frozen and not dataset" tests/phygraph
+pytest -q -m "not dataset" tests/online_repair
 ```
 
 带 Fast Downward 的完整 PhyGraph 测试：
 
 ```bash
-pytest -q -m "not frozen" tests/phygraph
+pytest -q -m "not frozen and not dataset" tests/phygraph
 ```
 
 第三周的 `frozen` 测试绑定了 2026 年 7 月 22 日实验快照的文件哈希。当前分支继续加入了第四至第六周代码、打包配置和规划器修复，因此冻结验证应当拒绝当前工作树；CI 不把这种预期的历史环境漂移误报成当前代码回归，也不会改写旧哈希来掩盖漂移。
+
+下载 `tasks` 和 `results` 后，可额外运行 `dataset` 测试；它们不会被误算为干净 clone 立即具备的离线测试。

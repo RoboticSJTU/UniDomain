@@ -1,0 +1,386 @@
+[
+  {
+    "source": "entity:robot:category:robot",
+    "truth": "true",
+    "atom": null,
+    "rule": "category_not_declared_by_observation_spec",
+    "provenance": "benchmark_protocol",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:table1:category:table",
+    "truth": "true",
+    "atom": "(table table1)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:rack1:category:rack",
+    "truth": "true",
+    "atom": "(rack rack1)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:bowl1:category:bowl",
+    "truth": "true",
+    "atom": "(bowl bowl1)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:red_plate:category:plate",
+    "truth": "true",
+    "atom": "(plate red_plate)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:orange_plate:category:plate",
+    "truth": "true",
+    "atom": "(plate orange_plate)",
+    "rule": "domain_unary_category",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:jujube1:category:jujube",
+    "truth": "true",
+    "atom": null,
+    "rule": "category_not_declared_by_observation_spec",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:walnut1:category:walnut",
+    "truth": "true",
+    "atom": null,
+    "rule": "category_not_declared_by_observation_spec",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:robot:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target robot)",
+    "rule": "static_physical_affordance",
+    "provenance": "benchmark_protocol",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:table1:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target table1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:rack1:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target rack1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:bowl1:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target bowl1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:red_plate:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target red_plate)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:orange_plate:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target orange_plate)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:jujube1:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target jujube1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:walnut1:role:intrinsic_stack_target",
+    "truth": "false",
+    "atom": "(intrinsic_stack_target walnut1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:robot:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root robot)",
+    "rule": "static_physical_affordance",
+    "provenance": "benchmark_protocol",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:table1:role:stable_support_root",
+    "truth": "true",
+    "atom": "(stable_support_root table1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": true
+  },
+  {
+    "source": "entity:rack1:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root rack1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:bowl1:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root bowl1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:red_plate:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root red_plate)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:orange_plate:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root orange_plate)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:jujube1:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root jujube1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "entity:walnut1:role:stable_support_root",
+    "truth": "false",
+    "atom": "(stable_support_root walnut1)",
+    "rule": "static_physical_affordance",
+    "provenance": "oracle_inventory",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:robot",
+    "truth": "false",
+    "atom": "(valid_stack_context robot)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:table1",
+    "truth": "false",
+    "atom": "(valid_stack_context table1)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:rack1",
+    "truth": "true",
+    "atom": "(valid_stack_context rack1)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:stack_context:bowl1",
+    "truth": "true",
+    "atom": "(valid_stack_context bowl1)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:stack_context:red_plate",
+    "truth": "false",
+    "atom": "(valid_stack_context red_plate)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:orange_plate",
+    "truth": "false",
+    "atom": "(valid_stack_context orange_plate)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:jujube1",
+    "truth": "false",
+    "atom": "(valid_stack_context jujube1)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:stack_context:walnut1",
+    "truth": "false",
+    "atom": "(valid_stack_context walnut1)",
+    "rule": "valid_stack_context_iff_support_chain_reaches_stable_root",
+    "provenance": "observation_spec",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:0:direct_support(rack1,table1)",
+    "truth": "true",
+    "atom": null,
+    "rule": "no_domain_observation_rule",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:1:direct_support(bowl1,table1)",
+    "truth": "true",
+    "atom": "(on_table bowl1 table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:2:direct_support(red_plate,rack1)",
+    "truth": "true",
+    "atom": "(on_rack red_plate rack1)",
+    "rule": "direct_support.target_category=rack",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:3:direct_support(orange_plate,rack1)",
+    "truth": "true",
+    "atom": "(on_rack orange_plate rack1)",
+    "rule": "direct_support.target_category=rack",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:4:inside(jujube1,bowl1)",
+    "truth": "true",
+    "atom": "(in_bowl jujube1 bowl1)",
+    "rule": "inside.target_category=bowl",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:5:inside(walnut1,bowl1)",
+    "truth": "true",
+    "atom": "(in_bowl walnut1 bowl1)",
+    "rule": "inside.target_category=bowl",
+    "provenance": "oracle_visual",
+    "emitted_to_init": true
+  },
+  {
+    "source": "relation:6:direct_support(red_plate,table1)",
+    "truth": "false",
+    "atom": "(on_table red_plate table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:7:direct_support(orange_plate,table1)",
+    "truth": "false",
+    "atom": "(on_table orange_plate table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:8:direct_support(jujube1,table1)",
+    "truth": "false",
+    "atom": "(on_table jujube1 table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "relation:9:direct_support(walnut1,table1)",
+    "truth": "false",
+    "atom": "(on_table walnut1 table1)",
+    "rule": "direct_support.target_category=table",
+    "provenance": "oracle_visual",
+    "emitted_to_init": false
+  },
+  {
+    "source": "derived:hand_state:robot",
+    "truth": "true",
+    "atom": "(hand_free robot)",
+    "rule": "hand_free_iff_held_candidates_are_complete_and_none_is_true",
+    "provenance": "benchmark_protocol",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:bowl1",
+    "truth": "true",
+    "atom": "(clear bowl1)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:red_plate",
+    "truth": "true",
+    "atom": "(clear red_plate)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:orange_plate",
+    "truth": "true",
+    "atom": "(clear orange_plate)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:jujube1",
+    "truth": "true",
+    "atom": "(clear jujube1)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  },
+  {
+    "source": "derived:clear:walnut1",
+    "truth": "true",
+    "atom": "(clear walnut1)",
+    "rule": "clear_iff_top_free_and_not_held",
+    "provenance": "observation_spec",
+    "emitted_to_init": true
+  }
+]

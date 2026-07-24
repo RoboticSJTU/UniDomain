@@ -1,0 +1,33 @@
+{
+    "objects": [
+        "book_pink",
+        "book_white",
+        "drawer_pink",
+        "drawer_yellow",
+        "rack1",
+        "robot1",
+        "table1",
+        "tissue1"
+    ],
+    "init": [
+        "(clear book_pink)",
+        "(clear book_white)",
+        "(clear tissue1)",
+        "(drawer drawer_pink)",
+        "(drawer drawer_yellow)",
+        "(hand_free robot1)",
+        "(in_drawer tissue1 drawer_yellow)",
+        "(intrinsic_stack_target book_pink)",
+        "(intrinsic_stack_target book_white)",
+        "(not (is_open drawer_pink))",
+        "(not (is_open drawer_yellow))",
+        "(on_rack book_pink rack1)",
+        "(on_rack book_white rack1)",
+        "(rack rack1)",
+        "(stable_support_root table1)",
+        "(table table1)",
+        "(valid_stack_context drawer_pink)",
+        "(valid_stack_context rack1)"
+    ],
+    "goal": "(and (on_table tissue1 table1) (on book_white book_pink))"
+}

@@ -1,6 +1,8 @@
 from copy import deepcopy
 from pathlib import Path
 
+import pytest
+
 from unidomain.phygraph.belief_schemas import (
     ProjectionStatus,
     ResolutionStatus,
@@ -15,6 +17,8 @@ from unidomain.phygraph.consistency import (
 from unidomain.phygraph.release import load_week2_release
 from unidomain.phygraph.schemas import RelationKind
 from unidomain.phygraph.vlm_schemas import RawVLMCandidateScene
+
+pytestmark = pytest.mark.frozen
 
 ROOT = Path(__file__).resolve().parents[2]
 WEEK2_ROOT = ROOT / "outputs" / "phygraph_week2" / "gpt-4.1" / "closed_inventory"

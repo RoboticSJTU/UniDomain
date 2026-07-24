@@ -123,6 +123,7 @@ section-order = ["future", "standard-library", "third-party", "first-party", "lo
 testpaths = ["tests"]
 addopts = ["-ra", "--strict-config", "--strict-markers"]
 markers = [
+    "dataset: requires UniDomain tasks/results downloaded from the upstream dataset",
     "frozen: validates an immutable historical experiment snapshot",
     "planner: requires a local Fast Downward installation",
 ]

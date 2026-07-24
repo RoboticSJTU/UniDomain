@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from unidomain.online_repair.affordance_guard import (
     compile_stack_affordance_guard,
 )
@@ -13,6 +15,8 @@ from unidomain.online_repair.sexpr import (
 from unidomain.online_repair.symbolic_validation import (
     validate_symbolic_plan,
 )
+
+pytestmark = pytest.mark.dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 META_DOMAIN = json.loads(

@@ -12,9 +12,12 @@ from unidomain.online_repair.schemas import Atom, ProblemView
 from unidomain.online_repair.sexpr import parse_problem_text
 
 ROOT = Path(__file__).resolve().parents[2]
+pytestmark = pytest.mark.dataset
 CONTRACT = load_physical_contract(
     ROOT / "data/online_repair/physical_semantic_contract_v1.json"
 )
+if not (ROOT / "data/tasks/tasks.json").is_file():
+    pytest.skip("requires `unidomain download tasks`", allow_module_level=True)
 TASKS = json.loads(
     (ROOT / "data/tasks/tasks.json").read_text(encoding="utf-8")
 )

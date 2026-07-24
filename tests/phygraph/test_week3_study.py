@@ -8,6 +8,8 @@ from unidomain.phygraph.study import (
     verify_week3_study,
 )
 
+pytestmark = pytest.mark.frozen
+
 ROOT = Path(__file__).resolve().parents[2]
 INFERENCE_STUDY_PATH = (
     ROOT / "data/phygraph/week3/inference_study_v1.json"

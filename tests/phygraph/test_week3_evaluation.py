@@ -17,6 +17,8 @@ from unidomain.phygraph.vlm_schemas import RawVLMCandidateScene
 from unidomain.phygraph.week2_manifest import load_week2_manifest
 from unidomain.phygraph.week3_evaluation import evaluate_belief_against_oracle
 
+pytestmark = pytest.mark.frozen
+
 ROOT = Path(__file__).resolve().parents[2]
 WEEK2_ROOT = ROOT / "outputs/phygraph_week2/gpt-4.1/closed_inventory"
 RELEASE = ROOT / "data/phygraph/week2_gpt41_closed_v1_inference_release.json"

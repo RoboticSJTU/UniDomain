@@ -108,6 +108,7 @@ def test_closed_inventory_helper_exposes_only_visible_ids_and_categories():
     assert all(set(hint) == {"id", "category"} for hint in hints)
 
 
+@pytest.mark.dataset
 def test_verify_week2_cli():
     exit_code = cli_main(
         [
@@ -175,6 +176,7 @@ def test_observe_replay_and_evaluate_cli(tmp_path):
     assert report["samples"][0]["direct_parent"]["top1_accuracy"] == 1.0
 
 
+@pytest.mark.dataset
 def test_strict_evaluate_binds_manifest_image_candidate_and_oracle(tmp_path):
     run = _strict_combination_run(tmp_path, "strict_source")
     evaluation_path = tmp_path / "strict_evaluation.json"
@@ -188,6 +190,7 @@ def test_strict_evaluate_binds_manifest_image_candidate_and_oracle(tmp_path):
     assert report["strict_input_binding"]["scored_relation_count"] == 13
 
 
+@pytest.mark.dataset
 def test_strict_evaluate_rejects_wrong_image_even_with_matching_task_name(tmp_path):
     wrong_image = tmp_path / "wrong.jpg"
     wrong_image.write_bytes(b"a different image")
@@ -197,6 +200,7 @@ def test_strict_evaluate_rejects_wrong_image_even_with_matching_task_name(tmp_pa
         cli_main(_strict_evaluate_args(run, tmp_path / "wrong_image_eval.json"))
 
 
+@pytest.mark.dataset
 def test_strict_evaluate_rejects_tampered_candidate(tmp_path):
     run = _strict_combination_run(tmp_path, "tampered_source")
     run.candidate_scene_path.write_text(
@@ -208,6 +212,7 @@ def test_strict_evaluate_rejects_tampered_candidate(tmp_path):
         cli_main(_strict_evaluate_args(run, tmp_path / "tampered_eval.json"))
 
 
+@pytest.mark.dataset
 def test_strict_evaluate_rejects_failed_run_manifest(tmp_path):
     run = _strict_combination_run(tmp_path, "failed_manifest_source")
     manifest = json.loads(run.manifest_path.read_text(encoding="utf-8"))

@@ -13,6 +13,8 @@ from unidomain.online_repair.graph_certificate import (
 )
 from unidomain.online_repair.sexpr import parse_plan_text, parse_problem_text
 
+pytestmark = pytest.mark.dataset
+
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = load_physical_contract(
     ROOT / "data/online_repair/physical_semantic_contract_v1.json"

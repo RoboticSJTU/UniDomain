@@ -1,11 +1,15 @@
 from pathlib import Path
 
+import pytest
+
 from unidomain.online_repair.affordance_guard import infer_stackable_objects
 from unidomain.online_repair.audit import audit_released_failure_cohort
 from unidomain.online_repair.cohort import load_and_verify_cohort
 from unidomain.online_repair.contract import load_physical_contract
 from unidomain.online_repair.diagnosis import diagnose_problem
 from unidomain.online_repair.sexpr import parse_plan_text, parse_problem_text
+
+pytestmark = pytest.mark.dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 

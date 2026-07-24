@@ -2,6 +2,8 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
+import pytest
+
 from unidomain.online_repair.affordance_guard import (
     STACK_SUPPORTED_PREDICATE,
     compile_stack_affordance_guard,
@@ -13,6 +15,8 @@ from unidomain.online_repair.sexpr import (
     parse_plan_text,
     parse_problem_text,
 )
+
+pytestmark = pytest.mark.dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = load_physical_contract(
