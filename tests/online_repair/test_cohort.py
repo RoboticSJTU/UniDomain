@@ -1,6 +1,10 @@
 from pathlib import Path
 
+import pytest
+
 from unidomain.online_repair.cohort import load_and_verify_cohort
+
+pytestmark = pytest.mark.dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 COHORT = ROOT / "data/online_repair/week4_failure15_v1.json"

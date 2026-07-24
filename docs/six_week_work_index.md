@@ -44,7 +44,7 @@ unidomain download results
 
 ```bash
 pytest -q -m "not planner and not frozen and not dataset" tests/phygraph
-pytest -q -m "not dataset" tests/online_repair
+pytest -q -m "not dataset and not frozen" tests/online_repair
 ```
 
 带 Fast Downward 的完整 PhyGraph 测试：

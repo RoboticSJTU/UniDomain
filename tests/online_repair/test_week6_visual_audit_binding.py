@@ -29,6 +29,8 @@ from unidomain.online_repair.contract import (  # noqa: E402
 )
 from unidomain.online_repair.schemas import EvaluationBinding  # noqa: E402
 
+pytestmark = pytest.mark.frozen
+
 LIVE_ROOT = ROOT / LIVE_ROOT_RELATIVE
 CONTRACT = load_physical_contract(
     ROOT / "data/online_repair/physical_semantic_contract_v1.json"

@@ -41,4 +41,4 @@ jobs:
 
     - name: Test verification-gated online repair
       run: |
-        pytest -q -m "not dataset" tests/online_repair
+        pytest -q -m "not dataset and not frozen" tests/online_repair
