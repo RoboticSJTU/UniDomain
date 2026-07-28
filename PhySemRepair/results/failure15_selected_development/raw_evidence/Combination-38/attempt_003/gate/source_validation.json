@@ -1,0 +1,531 @@
+{
+  "graph_certificate": {
+    "checked_goal_edge_count": 10,
+    "checked_step_count": 0,
+    "final_graph": {
+      "edges": [
+        {
+          "child": "block_orange",
+          "mode": "direct_support",
+          "parent": "block_blue",
+          "predicate": "on"
+        },
+        {
+          "child": "block_purple",
+          "mode": "direct_support",
+          "parent": "block_green",
+          "predicate": "on"
+        },
+        {
+          "child": "bowl_green",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_orange",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_white",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_yellow",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "drawer_green",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "rack1",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block_blue": [],
+        "block_green": [],
+        "block_orange": [],
+        "block_purple": [],
+        "block_red": [],
+        "block_yellow": [],
+        "bowl_green": [
+          "bowl"
+        ],
+        "bowl_orange": [
+          "bowl"
+        ],
+        "bowl_white": [
+          "bowl"
+        ],
+        "bowl_yellow": [
+          "bowl"
+        ],
+        "drawer_green": [
+          "drawer"
+        ],
+        "rack1": [
+          "rack"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ]
+      },
+      "objects": [
+        "robot",
+        "table",
+        "drawer_green",
+        "rack1",
+        "block_yellow",
+        "block_purple",
+        "block_green",
+        "block_red",
+        "block_orange",
+        "block_blue",
+        "bowl_orange",
+        "bowl_yellow",
+        "bowl_white",
+        "bowl_green"
+      ],
+      "unknown_locations": [
+        "block_blue",
+        "block_green",
+        "block_red",
+        "block_yellow"
+      ]
+    },
+    "goal": {
+      "issues": [
+        {
+          "action": null,
+          "code": "goal_edge_unknown",
+          "evidence": [
+            "(in_drawer block_yellow drawer_green)"
+          ],
+          "explanation": "The final parent of a goal object is not known.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_yellow",
+            "drawer_green"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "final_goal_edge_mismatch",
+          "evidence": [
+            "(in_drawer block_purple drawer_green)",
+            "(on block_purple block_green)"
+          ],
+          "explanation": "The replayed final graph does not contain the required goal edge.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_purple",
+            "drawer_green"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "goal_edge_unknown",
+          "evidence": [
+            "(in_drawer block_green drawer_green)"
+          ],
+          "explanation": "The final parent of a goal object is not known.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_green",
+            "drawer_green"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "goal_edge_unknown",
+          "evidence": [
+            "(in_drawer block_red drawer_green)"
+          ],
+          "explanation": "The final parent of a goal object is not known.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_red",
+            "drawer_green"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "final_goal_edge_mismatch",
+          "evidence": [
+            "(in_drawer block_orange drawer_green)",
+            "(on block_orange block_blue)"
+          ],
+          "explanation": "The replayed final graph does not contain the required goal edge.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_orange",
+            "drawer_green"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "goal_edge_unknown",
+          "evidence": [
+            "(in_drawer block_blue drawer_green)"
+          ],
+          "explanation": "The final parent of a goal object is not known.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_blue",
+            "drawer_green"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "final_goal_edge_mismatch",
+          "evidence": [
+            "(on_table bowl_green table)",
+            "(on_rack bowl_green rack1)"
+          ],
+          "explanation": "The replayed final graph does not contain the required goal edge.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "bowl_green",
+            "table"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "final_goal_edge_mismatch",
+          "evidence": [
+            "(on bowl_white bowl_green)",
+            "(on_rack bowl_white rack1)"
+          ],
+          "explanation": "The replayed final graph does not contain the required goal edge.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "bowl_white",
+            "bowl_green"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "final_goal_edge_mismatch",
+          "evidence": [
+            "(on bowl_yellow bowl_white)",
+            "(on_rack bowl_yellow rack1)"
+          ],
+          "explanation": "The replayed final graph does not contain the required goal edge.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "bowl_yellow",
+            "bowl_white"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "final_goal_edge_mismatch",
+          "evidence": [
+            "(on bowl_orange bowl_yellow)",
+            "(on_rack bowl_orange rack1)"
+          ],
+          "explanation": "The replayed final graph does not contain the required goal edge.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "bowl_orange",
+            "bowl_yellow"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "status": "FAIL"
+    },
+    "ignored_nonphysical_goal_count": 0,
+    "initial": {
+      "issues": [
+        {
+          "action": null,
+          "code": "multiple_physical_parents",
+          "evidence": [
+            "(on_table block_yellow table)",
+            "(on block_yellow block_purple)"
+          ],
+          "explanation": "One child has more than one distinct direct physical parent.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_yellow",
+            "block_purple",
+            "table"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "multiple_physical_parents",
+          "evidence": [
+            "(on_table block_red table)",
+            "(on block_red block_orange)"
+          ],
+          "explanation": "One child has more than one distinct direct physical parent.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_red",
+            "block_orange",
+            "table"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "unverified_physical_root",
+          "evidence": [],
+          "explanation": "The support chain does not reach a floor, hand, or stable root.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_purple",
+            "block_green"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "unverified_physical_root",
+          "evidence": [],
+          "explanation": "The support chain does not reach a floor, hand, or stable root.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_orange",
+            "block_blue"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "missing_relevant_location",
+          "evidence": [],
+          "explanation": "A plan- or goal-relevant object has no physical parent edge.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_blue"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "missing_relevant_location",
+          "evidence": [],
+          "explanation": "A plan- or goal-relevant object has no physical parent edge.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_green"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "status": "FAIL"
+    },
+    "initial_graph": {
+      "edges": [
+        {
+          "child": "drawer_green",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "rack1",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_yellow",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_yellow",
+          "mode": "direct_support",
+          "parent": "block_purple",
+          "predicate": "on"
+        },
+        {
+          "child": "block_purple",
+          "mode": "direct_support",
+          "parent": "block_green",
+          "predicate": "on"
+        },
+        {
+          "child": "block_red",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_red",
+          "mode": "direct_support",
+          "parent": "block_orange",
+          "predicate": "on"
+        },
+        {
+          "child": "block_orange",
+          "mode": "direct_support",
+          "parent": "block_blue",
+          "predicate": "on"
+        },
+        {
+          "child": "bowl_orange",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_yellow",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_white",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_green",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block_blue": [],
+        "block_green": [],
+        "block_orange": [],
+        "block_purple": [],
+        "block_red": [],
+        "block_yellow": [],
+        "bowl_green": [
+          "bowl"
+        ],
+        "bowl_orange": [
+          "bowl"
+        ],
+        "bowl_white": [
+          "bowl"
+        ],
+        "bowl_yellow": [
+          "bowl"
+        ],
+        "drawer_green": [
+          "drawer"
+        ],
+        "rack1": [
+          "rack"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ]
+      },
+      "objects": [
+        "robot",
+        "table",
+        "drawer_green",
+        "rack1",
+        "block_yellow",
+        "block_purple",
+        "block_green",
+        "block_red",
+        "block_orange",
+        "block_blue",
+        "bowl_orange",
+        "bowl_yellow",
+        "bowl_white",
+        "bowl_green"
+      ],
+      "unknown_locations": [
+        "block_blue",
+        "block_green",
+        "block_red",
+        "block_yellow"
+      ]
+    },
+    "replay": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "schema_version": "unidomain-graph-plan-certificate-v1",
+    "status": "FAIL"
+  },
+  "physical_invariant_validation": {
+    "checked_step_count": 0,
+    "issues": [],
+    "schema_version": "unidomain-plan-invariant-validation-v1",
+    "valid": true
+  },
+  "symbolic_plan_validation": {
+    "executed_step_count": 0,
+    "final_state_atom_count": 26,
+    "goal_checked": true,
+    "issues": [
+      {
+        "action": null,
+        "code": "unsatisfied_goal",
+        "explanation": "the exact final state does not satisfy every goal literal",
+        "literals": [
+          "(in_drawer block_yellow drawer_green)",
+          "(in_drawer block_purple drawer_green)",
+          "(in_drawer block_green drawer_green)",
+          "(in_drawer block_red drawer_green)",
+          "(in_drawer block_orange drawer_green)",
+          "(in_drawer block_blue drawer_green)",
+          "(on_table bowl_green table)",
+          "(on bowl_white bowl_green)",
+          "(on bowl_yellow bowl_white)",
+          "(on bowl_orange bowl_yellow)"
+        ],
+        "step_index": null
+      }
+    ],
+    "plan_step_count": 0,
+    "schema_version": "unidomain-symbolic-plan-validation-v1",
+    "valid": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+    "objects": [
+        "robot",
+        "tissue",
+        "book_jam",
+        "book_patisserie",
+        "drawer_yellow",
+        "drawer_orange",
+        "drawer_teal",
+        "drawer_blue",
+        "table"
+    ],
+    "init": [
+        "(drawer drawer_yellow)",
+        "(drawer drawer_orange)",
+        "(drawer drawer_teal)",
+        "(drawer drawer_blue)",
+        "(table table)",
+        "(in_drawer tissue drawer_yellow)",
+        "(hand_free robot)",
+        "(clear book_jam)",
+        "(clear book_patisserie)",
+        "(clear tissue)",
+        "(on_table book_jam table)",
+        "(on_table book_patisserie table)",
+        "(on_table drawer_yellow table)",
+        "(on_table drawer_orange table)",
+        "(on_table drawer_teal table)",
+        "(on_table drawer_blue table)"
+    ],
+    "goal": "(and\n    (on_table tissue table)\n    (on book_jam book_patisserie)\n)"
+}

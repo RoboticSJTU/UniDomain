@@ -1,0 +1,147 @@
+{
+  "applicability": "REQUIRED",
+  "checked_claim_count": 11,
+  "claim_ids": [
+    "identity:corn",
+    "identity:green_bowl",
+    "identity:left_rack",
+    "identity:plate_rack",
+    "identity:table",
+    "identity:white_book",
+    "identity:yellow_plate",
+    "relation:in_bowl:corn:green_bowl",
+    "relation:on_table:green_bowl:table",
+    "relation:on_table:white_book:table",
+    "relation:on_rack:yellow_plate:plate_rack"
+  ],
+  "claim_results": [
+    {
+      "claim_id": "identity:corn",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:green_bowl",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:left_rack",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:plate_rack",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:table",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:white_book",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:yellow_plate",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:in_bowl:corn:green_bowl",
+      "issues": [
+        {
+          "claim_id": "relation:in_bowl:corn:green_bowl",
+          "code": "containment_depth_unverified",
+          "explanation": "2D bounding-box containment cannot distinguish an object inside the container from one projected in front of it.",
+          "measurements": {
+            "child_center_gravity": 825.0,
+            "child_center_perpendicular": -725.0,
+            "inside_subject_overlap": 1.0
+          },
+          "subjects": [
+            "corn",
+            "green_bowl"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {
+        "child_center_gravity": 825.0,
+        "child_center_perpendicular": -725.0,
+        "inside_subject_overlap": 1.0
+      },
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:on_table:green_bowl:table",
+      "issues": [
+        {
+          "claim_id": "relation:on_table:green_bowl:table",
+          "code": "fixture_support_surface_missing",
+          "explanation": "A broad fixture bbox does not identify the table top or rack shelf that directly supports the object.",
+          "measurements": {},
+          "subjects": [
+            "green_bowl",
+            "table"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {},
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:on_table:white_book:table",
+      "issues": [
+        {
+          "claim_id": "relation:on_table:white_book:table",
+          "code": "fixture_support_surface_missing",
+          "explanation": "A broad fixture bbox does not identify the table top or rack shelf that directly supports the object.",
+          "measurements": {},
+          "subjects": [
+            "white_book",
+            "table"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {},
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:on_rack:yellow_plate:plate_rack",
+      "issues": [],
+      "measurements": {
+        "rack_contact_coverage": 0.5454545454545454,
+        "rack_contact_gap": 30.0,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 0.7272727272727273
+      },
+      "status": "PASS"
+    }
+  ],
+  "image_receipt": {
+    "height": 1440,
+    "sha256": "a477ddd24d0ba4a342e9da2fa741022d8bd444a3e00fa85e5904390db9cd731d",
+    "width": 1920
+  },
+  "issues": [],
+  "policy_id": "unidomain_visual_2d_support_v1",
+  "policy_sha256": "d650c30eb3473c66cc771867ee06f6a345cce71873ba731513a52c1acd011e70",
+  "relation_observation_semantic_sha256": null,
+  "relation_upgraded_claim_ids": [],
+  "request_sha256": "952266397adf4b3b37db43f183eda590de03d8185fb556acb1534bea1f29f6f5",
+  "schema_version": "unidomain-visual-grounding-certificate-v1",
+  "status": "UNKNOWN"
+}

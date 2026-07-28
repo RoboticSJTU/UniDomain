@@ -1,0 +1,259 @@
+{
+  "deterministic_goal": null,
+  "deterministic_initial": null,
+  "extra_vlm_stages": [
+    "physical_review"
+  ],
+  "graph_certificate": {
+    "checked_goal_edge_count": 2,
+    "checked_step_count": 0,
+    "final_graph": {
+      "edges": [
+        {
+          "child": "corn",
+          "mode": "inside",
+          "parent": "green_bowl",
+          "predicate": "in_bowl"
+        },
+        {
+          "child": "green_bowl",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "left_rack",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "red_plate",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "white_book",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "corn": [],
+        "green_bowl": [
+          "bowl"
+        ],
+        "left_rack": [
+          "rack"
+        ],
+        "red_plate": [
+          "plate"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ],
+        "white_book": []
+      },
+      "objects": [
+        "robot",
+        "corn",
+        "green_bowl",
+        "red_plate",
+        "white_book",
+        "left_rack",
+        "table"
+      ],
+      "unknown_locations": []
+    },
+    "goal": {
+      "issues": [
+        {
+          "action": null,
+          "code": "final_goal_edge_mismatch",
+          "evidence": [
+            "(on_plate corn red_plate)",
+            "(in_bowl corn green_bowl)"
+          ],
+          "explanation": "The replayed final graph does not contain the required goal edge.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "corn",
+            "red_plate"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "final_goal_edge_mismatch",
+          "evidence": [
+            "(on_rack white_book left_rack)",
+            "(on_table white_book table)"
+          ],
+          "explanation": "The replayed final graph does not contain the required goal edge.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "white_book",
+            "left_rack"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "status": "FAIL"
+    },
+    "ignored_nonphysical_goal_count": 0,
+    "initial": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "initial_graph": {
+      "edges": [
+        {
+          "child": "white_book",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "green_bowl",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "left_rack",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "red_plate",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "corn",
+          "mode": "inside",
+          "parent": "green_bowl",
+          "predicate": "in_bowl"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "corn": [],
+        "green_bowl": [
+          "bowl"
+        ],
+        "left_rack": [
+          "rack"
+        ],
+        "red_plate": [
+          "plate"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ],
+        "white_book": []
+      },
+      "objects": [
+        "robot",
+        "corn",
+        "green_bowl",
+        "red_plate",
+        "white_book",
+        "left_rack",
+        "table"
+      ],
+      "unknown_locations": []
+    },
+    "replay": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "schema_version": "unidomain-graph-plan-certificate-v1",
+    "status": "FAIL"
+  },
+  "instruction_goal_certificate": {
+    "expected_location_goal": [
+      {
+        "arguments": [
+          "corn",
+          "red_plate"
+        ],
+        "negated": false,
+        "predicate": "on_plate"
+      },
+      {
+        "arguments": [
+          "white_book",
+          "left_rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      }
+    ],
+    "missing_location_goal": [],
+    "reasons": [
+      "every deterministically grounded final placement directive matches the PDDL goal"
+    ],
+    "status": "PASS",
+    "unexpected_location_goal": []
+  },
+  "locked_components": [
+    "unreviewed_initial_state",
+    "goal_state"
+  ],
+  "ordered_goal_certificate": {
+    "conflicting_goal_edges": [],
+    "expected_goal_edges": [],
+    "failure_kind": null,
+    "missing_goal_edges": [],
+    "parse_status": "no_explicit_order",
+    "reasons": [
+      "instruction has no supported explicit stack-order cue"
+    ],
+    "reversed_stack_labels": [],
+    "stacks": [],
+    "verdict": "UNKNOWN"
+  },
+  "perception_agreement": {
+    "agreed_subjects": [
+      "corn",
+      "white_book"
+    ],
+    "critical_subjects": [
+      "corn",
+      "red_plate",
+      "white_book"
+    ],
+    "disagreement_subjects": [
+      "red_plate"
+    ],
+    "missing_subjects": [],
+    "reasons": [
+      "the two normal UniDomain passes disagree on direct parents: red_plate"
+    ],
+    "status": "DISAGREE"
+  },
+  "physical_subjects": [
+    "red_plate"
+  ],
+  "projected_graph_certificate": null,
+  "reasons": [
+    "source graph certificate: FAIL",
+    "ordered goal certificate: no_explicit_order/UNKNOWN",
+    "instruction-goal certificate: PASS",
+    "perception agreement: DISAGREE",
+    "physical review is limited to: red_plate"
+  ],
+  "route": "targeted_physical_review",
+  "schema_version": "unidomain-selective-repair-gate-v1",
+  "support_projection_changes": []
+}

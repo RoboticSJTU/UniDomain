@@ -1,0 +1,61 @@
+{
+  "allowed_new_fixture_types": [
+    "drawer"
+  ],
+  "entity_roster": [
+    {
+      "object_id": "robot",
+      "type_predicates": []
+    },
+    {
+      "object_id": "walnut",
+      "type_predicates": []
+    },
+    {
+      "object_id": "jujube",
+      "type_predicates": []
+    },
+    {
+      "object_id": "bowl",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "red_plate",
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "object_id": "orange_plate",
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "object_id": "rack",
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "object_id": "table",
+      "type_predicates": [
+        "table"
+      ]
+    }
+  ],
+  "physical_parent_kinds": [
+    "direct_support",
+    "inside",
+    "held",
+    "floor_support"
+  ],
+  "schema_version": "unidomain-physical-review-input-v1",
+  "subjects_to_review": [
+    "bowl",
+    "jujube",
+    "walnut"
+  ]
+}

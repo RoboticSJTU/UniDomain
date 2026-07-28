@@ -1,0 +1,213 @@
+{
+  "$defs": {
+    "AddedFixture": {
+      "additionalProperties": false,
+      "description": "A high-confidence fixed support visibly present but absent from the roster.",
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "type_predicate": {
+          "type": "string"
+        },
+        "visible_evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_id",
+        "type_predicate",
+        "confidence",
+        "visible_evidence"
+      ],
+      "type": "object"
+    },
+    "DirectLocationDecision": {
+      "additionalProperties": false,
+      "description": "One complete direct-parent decision for a requested source entity.",
+      "properties": {
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/LocationAlternative"
+          },
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "direct_support",
+                "inside",
+                "held",
+                "floor_support"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "ambiguous",
+            "not_visible"
+          ],
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "visible_evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "status",
+        "confidence",
+        "visible_evidence"
+      ],
+      "type": "object"
+    },
+    "LocationAlternative": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "direct_support",
+            "inside",
+            "held",
+            "floor_support"
+          ],
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "visible_evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "confidence",
+        "visible_evidence"
+      ],
+      "type": "object"
+    },
+    "OrderedSupportChain": {
+      "additionalProperties": false,
+      "description": "A visually read support path, listed in canonical top-to-bottom order.",
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "root_kind": {
+          "enum": [
+            "direct_support",
+            "floor_support"
+          ],
+          "type": "string"
+        },
+        "root_target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "top_to_bottom": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "type": "array"
+        },
+        "visible_evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "top_to_bottom",
+        "root_kind",
+        "confidence",
+        "visible_evidence"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Full direct-location reconstruction for every requested subject.",
+  "properties": {
+    "added_fixtures": {
+      "items": {
+        "$ref": "#/$defs/AddedFixture"
+      },
+      "type": "array"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/DirectLocationDecision"
+      },
+      "type": "array"
+    },
+    "ordered_support_chains": {
+      "items": {
+        "$ref": "#/$defs/OrderedSupportChain"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "unidomain-physical-state-review-v1",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "decisions"
+  ],
+  "type": "object"
+}

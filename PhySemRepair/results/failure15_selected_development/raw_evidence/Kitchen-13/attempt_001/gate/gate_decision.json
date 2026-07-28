@@ -1,0 +1,264 @@
+{
+  "deterministic_goal": null,
+  "deterministic_initial": null,
+  "extra_vlm_stages": [],
+  "graph_certificate": {
+    "checked_goal_edge_count": 2,
+    "checked_step_count": 8,
+    "final_graph": {
+      "edges": [
+        {
+          "child": "blue_plate",
+          "mode": "direct_support",
+          "parent": "table1",
+          "predicate": "on_table"
+        },
+        {
+          "child": "bowl1",
+          "mode": "direct_support",
+          "parent": "table1",
+          "predicate": "on_table"
+        },
+        {
+          "child": "corn",
+          "mode": "direct_support",
+          "parent": "blue_plate",
+          "predicate": "on_plate"
+        },
+        {
+          "child": "jujube",
+          "mode": "direct_support",
+          "parent": "red_plate",
+          "predicate": "on_plate"
+        },
+        {
+          "child": "rack1",
+          "mode": "direct_support",
+          "parent": "table1",
+          "predicate": "on_table"
+        },
+        {
+          "child": "red_plate",
+          "mode": "direct_support",
+          "parent": "table1",
+          "predicate": "on_table"
+        },
+        {
+          "child": "yellow_plate",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "blue_plate": [
+          "plate"
+        ],
+        "bowl1": [
+          "bowl"
+        ],
+        "corn": [],
+        "jujube": [],
+        "rack1": [
+          "rack"
+        ],
+        "red_plate": [
+          "plate"
+        ],
+        "robot": [],
+        "table1": [
+          "table"
+        ],
+        "yellow_plate": [
+          "plate"
+        ]
+      },
+      "objects": [
+        "robot",
+        "jujube",
+        "corn",
+        "bowl1",
+        "red_plate",
+        "blue_plate",
+        "yellow_plate",
+        "rack1",
+        "table1"
+      ],
+      "unknown_locations": []
+    },
+    "goal": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "ignored_nonphysical_goal_count": 0,
+    "initial": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "initial_graph": {
+      "edges": [
+        {
+          "child": "jujube",
+          "mode": "inside",
+          "parent": "bowl1",
+          "predicate": "in_bowl"
+        },
+        {
+          "child": "corn",
+          "mode": "inside",
+          "parent": "bowl1",
+          "predicate": "in_bowl"
+        },
+        {
+          "child": "red_plate",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "blue_plate",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "yellow_plate",
+          "mode": "direct_support",
+          "parent": "rack1",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "rack1",
+          "mode": "direct_support",
+          "parent": "table1",
+          "predicate": "on_table"
+        },
+        {
+          "child": "bowl1",
+          "mode": "direct_support",
+          "parent": "table1",
+          "predicate": "on_table"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "blue_plate": [
+          "plate"
+        ],
+        "bowl1": [
+          "bowl"
+        ],
+        "corn": [],
+        "jujube": [],
+        "rack1": [
+          "rack"
+        ],
+        "red_plate": [
+          "plate"
+        ],
+        "robot": [],
+        "table1": [
+          "table"
+        ],
+        "yellow_plate": [
+          "plate"
+        ]
+      },
+      "objects": [
+        "robot",
+        "jujube",
+        "corn",
+        "bowl1",
+        "red_plate",
+        "blue_plate",
+        "yellow_plate",
+        "rack1",
+        "table1"
+      ],
+      "unknown_locations": []
+    },
+    "replay": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "schema_version": "unidomain-graph-plan-certificate-v1",
+    "status": "PASS"
+  },
+  "instruction_goal_certificate": {
+    "expected_location_goal": [
+      {
+        "arguments": [
+          "corn",
+          "blue_plate"
+        ],
+        "negated": false,
+        "predicate": "on_plate"
+      },
+      {
+        "arguments": [
+          "jujube",
+          "red_plate"
+        ],
+        "negated": false,
+        "predicate": "on_plate"
+      }
+    ],
+    "missing_location_goal": [],
+    "reasons": [
+      "every deterministically grounded final placement directive matches the PDDL goal"
+    ],
+    "status": "PASS",
+    "unexpected_location_goal": []
+  },
+  "locked_components": [
+    "initial_state",
+    "goal_state",
+    "released_plan"
+  ],
+  "ordered_goal_certificate": {
+    "conflicting_goal_edges": [],
+    "expected_goal_edges": [],
+    "failure_kind": null,
+    "missing_goal_edges": [],
+    "parse_status": "no_explicit_order",
+    "reasons": [
+      "instruction has no supported explicit stack-order cue"
+    ],
+    "reversed_stack_labels": [],
+    "stacks": [],
+    "verdict": "UNKNOWN"
+  },
+  "perception_agreement": {
+    "agreed_subjects": [
+      "blue_plate",
+      "corn",
+      "jujube",
+      "red_plate"
+    ],
+    "critical_subjects": [
+      "blue_plate",
+      "corn",
+      "jujube",
+      "red_plate"
+    ],
+    "disagreement_subjects": [],
+    "missing_subjects": [],
+    "reasons": [
+      "uniquely aligned transparent object aliases: bowl -> bowl1, rack -> rack1, table -> table1",
+      "both normal UniDomain passes agree on every critical edge"
+    ],
+    "status": "AGREE"
+  },
+  "physical_subjects": [],
+  "projected_graph_certificate": null,
+  "reasons": [
+    "source graph certificate: PASS",
+    "ordered goal certificate: no_explicit_order/UNKNOWN",
+    "instruction-goal certificate: PASS",
+    "perception agreement: AGREE"
+  ],
+  "route": "passthrough",
+  "schema_version": "unidomain-selective-repair-gate-v1",
+  "support_projection_changes": []
+}

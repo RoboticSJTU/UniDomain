@@ -1,0 +1,126 @@
+{
+  "added_fixtures": [],
+  "decisions": [
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "floor_support",
+          "target": null,
+          "visible_evidence": "Yellow block is not in direct contact with the floor; it is above other blocks."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_yellow",
+      "target": "block_purple",
+      "visible_evidence": "The yellow block is directly on top of and in contact with the purple block in a vertical stack."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "floor_support",
+          "target": null,
+          "visible_evidence": "Purple block is not in direct contact with the floor; it is above another block."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_purple",
+      "target": "block_green",
+      "visible_evidence": "The purple block is directly on top of and in contact with the green block in a vertical stack."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "direct_support",
+          "target": "block_purple",
+          "visible_evidence": "Green block is not above another block; it is at the bottom."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "floor_support",
+      "status": "resolved",
+      "subject": "block_green",
+      "target": null,
+      "visible_evidence": "The green block is at the bottom of its stack and is in direct contact with the floor."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "floor_support",
+          "target": null,
+          "visible_evidence": "Red block is not in direct contact with the floor; it is above another block."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_red",
+      "target": "block_orange",
+      "visible_evidence": "The red block is directly on top of and in contact with the orange block in a vertical stack."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "floor_support",
+          "target": null,
+          "visible_evidence": "Orange block is not in direct contact with the floor; it is above another block."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_orange",
+      "target": "block_blue",
+      "visible_evidence": "The orange block is directly on top of and in contact with the blue block in a vertical stack."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "direct_support",
+          "target": "block_orange",
+          "visible_evidence": "Blue block is not above another block; it is at the bottom."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "floor_support",
+      "status": "resolved",
+      "subject": "block_blue",
+      "target": null,
+      "visible_evidence": "The blue block is at the bottom of its stack and is in direct contact with the floor."
+    }
+  ],
+  "ordered_support_chains": [
+    {
+      "confidence": 0.98,
+      "root_kind": "floor_support",
+      "root_target": null,
+      "top_to_bottom": [
+        "block_yellow",
+        "block_purple",
+        "block_green"
+      ],
+      "visible_evidence": "The yellow block is visibly stacked on top of the purple block, which is stacked on the green block, all in direct vertical contact. The green block is at the bottom and rests on the floor."
+    },
+    {
+      "confidence": 0.98,
+      "root_kind": "floor_support",
+      "root_target": null,
+      "top_to_bottom": [
+        "block_red",
+        "block_orange",
+        "block_blue"
+      ],
+      "visible_evidence": "The red block is visibly stacked on top of the orange block, which is stacked on the blue block, all in direct vertical contact. The blue block is at the bottom and rests on the floor."
+    }
+  ],
+  "schema_version": "unidomain-physical-state-review-v1"
+}

@@ -1,0 +1,25 @@
+{
+  "actual_vlm_calls": 1,
+  "artifacts": {
+    "observation": {
+      "path": "observation.json",
+      "sha256": "e14457b3c1590d941f7e6190deebbdf647911f9ab07e3335c1f887bb03d00430"
+    },
+    "request": {
+      "path": "request.json",
+      "sha256": "410ecc5eae2a660f51f7dac0a723f08efb262dd0e287ea8f4be0720310cac846"
+    },
+    "stage_manifest": {
+      "path": "review_stage/stage_manifest.json",
+      "sha256": "1789a835844644ec22769325fa569eca533ee6a17ddd3582d93d5c7c87671112"
+    }
+  },
+  "image": {
+    "height": 1440,
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920
+  },
+  "model": "gpt-4.1",
+  "schema_version": "unidomain-relation-graph-accounting-v1",
+  "status": "COMPLETE"
+}

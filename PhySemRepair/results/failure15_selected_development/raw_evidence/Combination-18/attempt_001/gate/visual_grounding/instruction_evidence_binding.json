@@ -1,0 +1,31 @@
+{
+  "compilation_semantic_sha256": "acffafc42abeb0cb30a2fd4eba8c16c69e5fb184e92662959fd8d15ffcbbcbf6",
+  "deferred_identity_claim_ids": [
+    "identity:corn"
+  ],
+  "full_request_semantic_sha256": "a1140e9d3ed474a1009929f6e85e8a9adda6e9802e58d4cf3dd6d4194588c627",
+  "records": {
+    "identity:corn": {
+      "artifact_semantic_sha256": "acffafc42abeb0cb30a2fd4eba8c16c69e5fb184e92662959fd8d15ffcbbcbf6",
+      "derived_from_claim_ids": [],
+      "evidence_scope": "symbolic_entity_binding",
+      "explanation": "The language uniquely binds the hidden symbolic subject. Its initial pixel identity is deferred until the stated container is opened; this is not a claim of visible pixel localization.",
+      "source": "instruction_asserted",
+      "source_span": "There is a corn in the green bowl",
+      "verdict": "SUPPORTED"
+    },
+    "relation:in_bowl:corn:green_bowl": {
+      "artifact_semantic_sha256": "acffafc42abeb0cb30a2fd4eba8c16c69e5fb184e92662959fd8d15ffcbbcbf6",
+      "derived_from_claim_ids": [],
+      "evidence_scope": "direct_physical_relation",
+      "explanation": "The declarative instruction uniquely grounds this exact positive initial containment atom, which is also present unchanged in the candidate init.",
+      "source": "instruction_asserted",
+      "source_span": "There is a corn in the green bowl",
+      "verdict": "SUPPORTED"
+    }
+  },
+  "schema_version": "unidomain-instruction-evidence-binding-v1",
+  "supported_relation_claim_ids": [
+    "relation:in_bowl:corn:green_bowl"
+  ]
+}

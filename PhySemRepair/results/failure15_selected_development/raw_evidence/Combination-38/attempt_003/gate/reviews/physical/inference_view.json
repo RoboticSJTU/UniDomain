@@ -1,0 +1,94 @@
+{
+  "allowed_new_fixture_types": [],
+  "entity_roster": [
+    {
+      "object_id": "robot",
+      "type_predicates": []
+    },
+    {
+      "object_id": "table",
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "object_id": "drawer_green",
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "object_id": "rack1",
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "object_id": "block_yellow",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_purple",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_green",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_red",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_orange",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_blue",
+      "type_predicates": []
+    },
+    {
+      "object_id": "bowl_orange",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "bowl_yellow",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "bowl_white",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "bowl_green",
+      "type_predicates": [
+        "bowl"
+      ]
+    }
+  ],
+  "physical_parent_kinds": [
+    "direct_support",
+    "inside",
+    "held",
+    "floor_support"
+  ],
+  "schema_version": "unidomain-physical-review-input-v1",
+  "subjects_to_review": [
+    "block_blue",
+    "block_green",
+    "block_orange",
+    "block_purple",
+    "block_red",
+    "block_yellow",
+    "bowl_green",
+    "bowl_orange",
+    "bowl_white",
+    "bowl_yellow"
+  ]
+}

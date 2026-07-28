@@ -1,0 +1,21 @@
+{
+  "discharged_claim_ids": [
+    "relation:in_bowl:corn:green_bowl"
+  ],
+  "full_geometry_certificate_semantic_sha256": "4dbcd10059250f78593b0d38bcbc0d39ccbb2155a4c3190ce5622933aab38359",
+  "full_request_semantic_sha256": "a1140e9d3ed474a1009929f6e85e8a9adda6e9802e58d4cf3dd6d4194588c627",
+  "retained_claim_ids": [
+    "identity:corn",
+    "identity:green_bowl",
+    "identity:left_rack",
+    "identity:red_plate",
+    "identity:table",
+    "identity:white_book",
+    "relation:on_table:green_bowl:table",
+    "relation:on_rack:red_plate:left_rack",
+    "relation:on_table:white_book:table"
+  ],
+  "schema_version": "unidomain-evidence-projection-v1",
+  "visual_certificate_semantic_sha256": "da398b4c17b8d43ed32eff7ac303c834ff98761ce4b89131132ee4025b955ba9",
+  "visual_request_semantic_sha256": "73afd104f5b51b21af393754c9cf8f177b7bc0568744d8f87d66c5ded0483cac"
+}

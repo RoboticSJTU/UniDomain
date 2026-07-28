@@ -1,0 +1,23 @@
+{
+  "added_fixtures": [],
+  "decisions": [
+    {
+      "alternatives": [
+        {
+          "confidence": 0.5,
+          "kind": "direct_support",
+          "target": "table",
+          "visible_evidence": "The rack itself is on the table, but the plate is not in direct contact with the table; it is supported by the rack."
+        }
+      ],
+      "confidence": 0.9,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "red_plate",
+      "target": "right_rack",
+      "visible_evidence": "The red plate is visibly standing upright in a slot of the black rack on the right side of the image. The lower edge of the plate is in direct contact with the rack's slot, which is supporting it from below."
+    }
+  ],
+  "ordered_support_chains": [],
+  "schema_version": "unidomain-physical-state-review-v1"
+}

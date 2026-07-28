@@ -1,0 +1,9 @@
+{
+  "eligible_claim_ids": [
+    "relation:on_table:green_bowl:table",
+    "relation:on_table:white_book:table"
+  ],
+  "reason": "eligible",
+  "schema_version": "unidomain-visual-relation-eligibility-v1",
+  "should_run_relation_review": true
+}

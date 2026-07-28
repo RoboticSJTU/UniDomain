@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "ArgumentGroundingEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "argument_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "basis": {
+          "enum": [
+            "instruction_identifier",
+            "visible_attribute",
+            "symbolic_type",
+            "scene_reference"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "referring_expression": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "argument_index",
+        "object_id",
+        "referring_expression",
+        "basis",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Atom": {
+      "additionalProperties": false,
+      "properties": {
+        "arguments": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "negated": {
+          "default": false,
+          "type": "boolean"
+        },
+        "predicate": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "predicate"
+      ],
+      "type": "object"
+    },
+    "GoalLiteralEvidence": {
+      "additionalProperties": false,
+      "description": "Observable language/image evidence for one complete goal literal.",
+      "properties": {
+        "argument_groundings": {
+          "items": {
+            "$ref": "#/$defs/ArgumentGroundingEvidence"
+          },
+          "type": "array"
+        },
+        "instruction_span": {
+          "type": "string"
+        },
+        "literal": {
+          "$ref": "#/$defs/Atom"
+        }
+      },
+      "required": [
+        "literal",
+        "instruction_span",
+        "argument_groundings"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Independent full-goal reconstruction; never an atom-level patch.",
+  "properties": {
+    "ambiguity_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "type": "number"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/GoalLiteralEvidence"
+      },
+      "type": "array"
+    },
+    "goal": {
+      "items": {
+        "$ref": "#/$defs/Atom"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "unidomain-goal-state-review-v1",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "resolved",
+        "ambiguous"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "confidence"
+  ],
+  "type": "object"
+}

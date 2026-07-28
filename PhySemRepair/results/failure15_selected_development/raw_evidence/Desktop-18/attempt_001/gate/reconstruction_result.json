@@ -1,0 +1,119 @@
+{
+  "blockers": [],
+  "change_log": [],
+  "problem": {
+    "goal": [
+      {
+        "arguments": [
+          "tissue",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      },
+      {
+        "arguments": [
+          "white_book",
+          "pink_book"
+        ],
+        "negated": false,
+        "predicate": "on"
+      }
+    ],
+    "init": [
+      {
+        "arguments": [
+          "tissue",
+          "green_drawer"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "green_drawer"
+        ],
+        "negated": false,
+        "predicate": "drawer"
+      },
+      {
+        "arguments": [
+          "orange_drawer"
+        ],
+        "negated": false,
+        "predicate": "drawer"
+      },
+      {
+        "arguments": [
+          "yellow_drawer"
+        ],
+        "negated": false,
+        "predicate": "drawer"
+      },
+      {
+        "arguments": [
+          "table"
+        ],
+        "negated": false,
+        "predicate": "table"
+      },
+      {
+        "arguments": [
+          "white_book",
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      },
+      {
+        "arguments": [
+          "pink_book",
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      },
+      {
+        "arguments": [
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "rack"
+      },
+      {
+        "arguments": [
+          "robot"
+        ],
+        "negated": false,
+        "predicate": "hand_free"
+      },
+      {
+        "arguments": [
+          "white_book"
+        ],
+        "negated": false,
+        "predicate": "clear"
+      },
+      {
+        "arguments": [
+          "pink_book"
+        ],
+        "negated": false,
+        "predicate": "clear"
+      }
+    ],
+    "objects": [
+      "robot",
+      "tissue",
+      "green_drawer",
+      "orange_drawer",
+      "yellow_drawer",
+      "table",
+      "white_book",
+      "pink_book",
+      "rack"
+    ]
+  },
+  "schema_version": "unidomain-reconstruction-result-v1",
+  "status": "unchanged"
+}

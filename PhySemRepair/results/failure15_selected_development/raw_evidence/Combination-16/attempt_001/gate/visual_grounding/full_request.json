@@ -1,0 +1,169 @@
+{
+  "applicability": "REQUIRED",
+  "claims": [
+    {
+      "claim_id": "identity:blue_bowl",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "blue_bowl",
+      "target": null
+    },
+    {
+      "claim_id": "identity:egg",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "egg",
+      "target": null
+    },
+    {
+      "claim_id": "identity:left_rack",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "left_rack",
+      "target": null
+    },
+    {
+      "claim_id": "identity:red_plate",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "red_plate",
+      "target": null
+    },
+    {
+      "claim_id": "identity:right_rack",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "right_rack",
+      "target": null
+    },
+    {
+      "claim_id": "identity:table",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "table",
+      "target": null
+    },
+    {
+      "claim_id": "identity:yellow_book",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "yellow_book",
+      "target": null
+    },
+    {
+      "claim_id": "relation:on_table:blue_bowl:table",
+      "kind": "direct_support",
+      "predicate": "on_table",
+      "provenance": "candidate_initial",
+      "subject": "blue_bowl",
+      "target": "table"
+    },
+    {
+      "claim_id": "relation:in_bowl:egg:blue_bowl",
+      "kind": "inside",
+      "predicate": "in_bowl",
+      "provenance": "candidate_initial",
+      "subject": "egg",
+      "target": "blue_bowl"
+    },
+    {
+      "claim_id": "relation:on_rack:red_plate:right_rack",
+      "kind": "direct_support",
+      "predicate": "on_rack",
+      "provenance": "candidate_initial",
+      "subject": "red_plate",
+      "target": "right_rack"
+    },
+    {
+      "claim_id": "relation:on_table:yellow_book:table",
+      "kind": "direct_support",
+      "predicate": "on_table",
+      "provenance": "candidate_initial",
+      "subject": "yellow_book",
+      "target": "table"
+    }
+  ],
+  "entities": [
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "blue_bowl",
+      "required_identity": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "egg",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "left_rack",
+      "required_identity": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "red_plate",
+      "required_identity": true,
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "right_rack",
+      "required_identity": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "table",
+      "required_identity": true,
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "yellow_book",
+      "required_identity": true,
+      "type_predicates": []
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "f85c9a482f807aed58eff1c0b0439c8364927278c1b80a890415c028f5cb4d6e",
+    "width": 1920
+  },
+  "reason": "non-passthrough candidate requires pixel evidence for action-critical initial relations",
+  "schema_version": "unidomain-visual-grounding-request-v1"
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": "unidomain-physical-state-review-v1",
+  "added_fixtures": [],
+  "ordered_support_chains": [
+    {
+      "top_to_bottom": [
+        "block_yellow",
+        "block_purple",
+        "block_green"
+      ],
+      "root_kind": "direct_support",
+      "root_target": "drawer_green",
+      "confidence": 0.98,
+      "visible_evidence": "The yellow block is stacked directly on the purple block, which is stacked directly on the green block. The green block is at the bottom of the stack and is resting on the green drawer."
+    },
+    {
+      "top_to_bottom": [
+        "block_red",
+        "block_orange",
+        "block_blue"
+      ],
+      "root_kind": "direct_support",
+      "root_target": "drawer_green",
+      "confidence": 0.98,
+      "visible_evidence": "The red block is stacked directly on the orange block, which is stacked directly on the blue block. The blue block is at the bottom of the stack and is resting on the green drawer."
+    }
+  ],
+  "decisions": [
+    {
+      "subject": "block_yellow",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "block_purple",
+      "confidence": 0.98,
+      "visible_evidence": "The yellow block is visibly stacked directly on top of the purple block in the left stack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "drawer_green",
+          "confidence": 0.3,
+          "visible_evidence": "The yellow block is above the drawer, but the purple block is clearly between them."
+        }
+      ]
+    },
+    {
+      "subject": "block_purple",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "block_green",
+      "confidence": 0.98,
+      "visible_evidence": "The purple block is visibly stacked directly on top of the green block in the left stack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "drawer_green",
+          "confidence": 0.3,
+          "visible_evidence": "The purple block is above the drawer, but the green block is clearly between them."
+        }
+      ]
+    },
+    {
+      "subject": "block_green",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "drawer_green",
+      "confidence": 0.98,
+      "visible_evidence": "The green block is at the bottom of the left stack and is resting directly on the green drawer.",
+      "alternatives": [
+        {
+          "kind": "floor_support",
+          "target": null,
+          "confidence": 0.2,
+          "visible_evidence": "The green block is not in direct contact with the floor; the drawer is between them."
+        }
+      ]
+    },
+    {
+      "subject": "block_red",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "block_orange",
+      "confidence": 0.98,
+      "visible_evidence": "The red block is visibly stacked directly on top of the orange block in the right stack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "drawer_green",
+          "confidence": 0.3,
+          "visible_evidence": "The red block is above the drawer, but the orange and blue blocks are clearly between them."
+        }
+      ]
+    },
+    {
+      "subject": "block_orange",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "block_blue",
+      "confidence": 0.98,
+      "visible_evidence": "The orange block is visibly stacked directly on top of the blue block in the right stack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "drawer_green",
+          "confidence": 0.3,
+          "visible_evidence": "The orange block is above the drawer, but the blue block is clearly between them."
+        }
+      ]
+    },
+    {
+      "subject": "block_blue",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "drawer_green",
+      "confidence": 0.98,
+      "visible_evidence": "The blue block is at the bottom of the right stack and is resting directly on the green drawer.",
+      "alternatives": [
+        {
+          "kind": "floor_support",
+          "target": null,
+          "confidence": 0.2,
+          "visible_evidence": "The blue block is not in direct contact with the floor; the drawer is between them."
+        }
+      ]
+    },
+    {
+      "subject": "bowl_orange",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "rack1",
+      "confidence": 0.97,
+      "visible_evidence": "The orange bowl is visibly supported by the leftmost slot of the rack, with its base in contact with the rack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.3,
+          "visible_evidence": "The bowl is above the table, but the rack is clearly between them."
+        }
+      ]
+    },
+    {
+      "subject": "bowl_yellow",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "rack1",
+      "confidence": 0.97,
+      "visible_evidence": "The yellow bowl is visibly supported by the second slot from the left in the rack, with its base in contact with the rack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.3,
+          "visible_evidence": "The bowl is above the table, but the rack is clearly between them."
+        }
+      ]
+    },
+    {
+      "subject": "bowl_white",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "rack1",
+      "confidence": 0.97,
+      "visible_evidence": "The white bowl is visibly supported by the third slot from the left in the rack, with its base in contact with the rack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.3,
+          "visible_evidence": "The bowl is above the table, but the rack is clearly between them."
+        }
+      ]
+    },
+    {
+      "subject": "bowl_green",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "rack1",
+      "confidence": 0.97,
+      "visible_evidence": "The green bowl is visibly supported by the rightmost slot in the rack, with its base in contact with the rack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.3,
+          "visible_evidence": "The bowl is above the table, but the rack is clearly between them."
+        }
+      ]
+    }
+  ]
+}

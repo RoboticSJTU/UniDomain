@@ -1,0 +1,33 @@
+{
+  "facts": [
+    {
+      "argument_groundings": [
+        {
+          "argument_index": 0,
+          "basis": "symbolic_identifier_or_type_exact",
+          "object_id": "corn",
+          "phrase": "a corn"
+        },
+        {
+          "argument_index": 1,
+          "basis": "symbolic_identifier_or_type_exact",
+          "object_id": "green_bowl",
+          "phrase": "the green bowl"
+        }
+      ],
+      "atom": {
+        "arguments": [
+          "corn",
+          "green_bowl"
+        ],
+        "negated": false,
+        "predicate": "in_bowl"
+      },
+      "source_span": "There is a corn in the green bowl"
+    }
+  ],
+  "instruction": "There is a corn in the green bowl. Put the corn on the red plate and put the white book on the left rack.",
+  "instruction_sha256": "e4613db7773ca7453eb76ab8a90f7f1f3f6dfdc24fa4c2fd7f102f5a629e3918",
+  "schema_version": "unidomain-instruction-initial-compilation-v1",
+  "unresolved_spans": []
+}

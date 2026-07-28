@@ -1,0 +1,116 @@
+{
+  "schema_version": "unidomain-visual-grounding-observation-draft-v1",
+  "image": {
+    "sha256": "16812825d1ea35e175057184706b19008ecb538c40941dbd4b0c97327a94b538",
+    "width": 1920,
+    "height": 1440
+  },
+  "gravity_axis": "positive_y",
+  "entities": [
+    {
+      "object_id": "corn",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 713,
+        "y_min": 765,
+        "x_max": 782,
+        "y_max": 841
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["yellow corn-shaped object in bowl"]
+    },
+    {
+      "object_id": "green_bowl",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 670,
+        "y_min": 747,
+        "x_max": 822,
+        "y_max": 872
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 690, "y": 872 },
+          "end": { "x": 802, "y": 872 }
+        }
+      ],
+      "visible_cues": ["round bowl with green rim"]
+    },
+    {
+      "object_id": "left_rack",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 110,
+        "y_min": 234,
+        "x_max": 410,
+        "y_max": 420
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 120, "y": 420 },
+          "end": { "x": 400, "y": 420 }
+        }
+      ],
+      "visible_cues": ["white metal rack holding books"]
+    },
+    {
+      "object_id": "red_plate",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 835,
+        "y_min": 320,
+        "x_max": 920,
+        "y_max": 480
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 870, "y": 480 },
+          "end": { "x": 900, "y": 480 }
+        }
+      ],
+      "visible_cues": ["red plate in black rack"]
+    },
+    {
+      "object_id": "table",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 0,
+        "y_min": 0,
+        "x_max": 1000,
+        "y_max": 1000
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 0, "y": 1000 },
+          "end": { "x": 1000, "y": 1000 }
+        }
+      ],
+      "visible_cues": ["green tablecloth covering flat surface"]
+    },
+    {
+      "object_id": "white_book",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 246,
+        "y_min": 635,
+        "x_max": 570,
+        "y_max": 800
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["white book with blue and red text"]
+    }
+  ],
+  "floor_surfaces": []
+}

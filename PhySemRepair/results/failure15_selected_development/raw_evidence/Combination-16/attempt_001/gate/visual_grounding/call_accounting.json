@@ -1,0 +1,59 @@
+{
+  "actual_vlm_calls": 2,
+  "certificate_status": "PASS",
+  "coordinate_grid_used": true,
+  "evidence_certificate_status": "PASS",
+  "full_geometry_certificate_status": "FAIL",
+  "geometry_certificate_status": "FAIL",
+  "image_derivation": {
+    "coordinate_grid_source_normalized_sha256": "f85c9a482f807aed58eff1c0b0439c8364927278c1b80a890415c028f5cb4d6e",
+    "inference_image": {
+      "height": 1440,
+      "sha256": "fc56ddb1ea63139c60ca5b8090a7f0fdcd7bc687b458966767f3770216ae2ee4",
+      "width": 1920
+    },
+    "normalized_image": {
+      "height": 1440,
+      "sha256": "f85c9a482f807aed58eff1c0b0439c8364927278c1b80a890415c028f5cb4d6e",
+      "width": 1920
+    },
+    "source_image_sha256": "5976d336106a45d669c18873988e2a13d6f4dfb0db85aea5bcc0e5cb651d002d"
+  },
+  "instruction_deferred_identity_claim_count": 1,
+  "instruction_supported_relation_claim_count": 1,
+  "region_stage_artifacts": {
+    "inference_view": {
+      "path": "region_stage/inference_view.json",
+      "sha256": "f850abe031e1aa075288768a205bdae9abd2291a54f48f177cfe199e9512c030"
+    },
+    "prompt": {
+      "path": "region_stage/prompt.txt",
+      "sha256": "1fcf7f9242a9b5af23288248198fb1872d1bc1f04fb46257fbffc60862037dff"
+    },
+    "schema": {
+      "path": "region_stage/schema.json",
+      "sha256": "8b3e79bb203f57b62c6296909a121a9d7e3095209c0a313b11081f0f62c38a1b"
+    },
+    "stage_manifest": {
+      "path": "region_stage/stage_manifest.json",
+      "sha256": "81f10599fbef496d71373a385606cd0c6d70d800f1f5df224efa43587a62866d"
+    }
+  },
+  "region_vlm_calls": 1,
+  "relation_fusion_applied": true,
+  "relation_graph_vlm_calls": 1,
+  "relation_review_eligibility": {
+    "eligible_claim_ids": [
+      "relation:on_table:blue_bowl:table",
+      "relation:on_rack:red_plate:right_rack",
+      "relation:on_table:yellow_book:table"
+    ],
+    "reason": "eligible",
+    "schema_version": "unidomain-visual-relation-eligibility-v1",
+    "should_run_relation_review": true
+  },
+  "relation_review_quality_bound": true,
+  "schema_version": "unidomain-visual-grounding-accounting-v1",
+  "semantic_review_vlm_calls_included": false,
+  "visual_certificate_status": "PASS"
+}

@@ -1,0 +1,9 @@
+{
+  "applicability": "NOT_APPLICABLE",
+  "claims": [],
+  "entities": [],
+  "gravity_axis": null,
+  "image": null,
+  "reason": "verified byte-exact passthrough",
+  "schema_version": "unidomain-visual-grounding-request-v1"
+}

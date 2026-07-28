@@ -1,0 +1,60 @@
+{
+  "blockers": [
+    "left_rack: No long, thin, locally contrasted horizontal rack rail survived the global proposal policy.",
+    "plate_rack: Multiple disjoint or excessive horizontal dark-band interpretations remain; rail assignment abstained."
+  ],
+  "config_sha256": "14741c94bdd7dcb29ca1282f70bba6aa33cf2ad6da0e2dc9fb3b794c37549717",
+  "diagnostics": [
+    {
+      "accepted_segment_count": 0,
+      "candidate_band_count": 3,
+      "dark_pixel_fraction": 0.37388084447883274,
+      "explanation": "No long, thin, locally contrasted horizontal rack rail survived the global proposal policy.",
+      "gray_dynamic_range": 0.5411764705882354,
+      "object_id": "left_rack",
+      "otsu_threshold": 0.439453125,
+      "rejected_band_counts": {
+        "insufficient_dark_fill": 0,
+        "insufficient_local_contrast": 0,
+        "too_thick": 3
+      },
+      "status": "NO_EVIDENCE"
+    },
+    {
+      "accepted_segment_count": 0,
+      "candidate_band_count": 10,
+      "dark_pixel_fraction": 0.4314650059311981,
+      "explanation": "Multiple disjoint or excessive horizontal dark-band interpretations remain; rail assignment abstained.",
+      "gray_dynamic_range": 0.4196078431372549,
+      "object_id": "plate_rack",
+      "otsu_threshold": 0.259765625,
+      "rejected_band_counts": {
+        "insufficient_dark_fill": 0,
+        "insufficient_local_contrast": 4,
+        "too_thick": 0
+      },
+      "status": "AMBIGUOUS"
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "a477ddd24d0ba4a342e9da2fa741022d8bd444a3e00fa85e5904390db9cd731d",
+    "width": 1920
+  },
+  "producer": "numpy-pillow-adaptive-fixture-surfaces-v1",
+  "proposals": [
+    {
+      "object_id": "left_rack",
+      "status": "NO_EVIDENCE",
+      "support_surfaces": []
+    },
+    {
+      "object_id": "plate_rack",
+      "status": "AMBIGUOUS",
+      "support_surfaces": []
+    }
+  ],
+  "schema_version": "unidomain-adaptive-fixture-surfaces-v1",
+  "status": "ABSTAINED"
+}

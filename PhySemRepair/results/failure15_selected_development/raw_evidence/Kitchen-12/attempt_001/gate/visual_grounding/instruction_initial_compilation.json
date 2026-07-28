@@ -1,0 +1,58 @@
+{
+  "facts": [
+    {
+      "argument_groundings": [
+        {
+          "argument_index": 0,
+          "basis": "symbolic_identifier_or_type_exact",
+          "object_id": "walnut",
+          "phrase": "a walnut"
+        },
+        {
+          "argument_index": 1,
+          "basis": "symbolic_identifier_or_type_exact",
+          "object_id": "bowl",
+          "phrase": "the bowl"
+        }
+      ],
+      "atom": {
+        "arguments": [
+          "walnut",
+          "bowl"
+        ],
+        "negated": false,
+        "predicate": "in_bowl"
+      },
+      "source_span": "There are a walnut and a jujube in the bowl"
+    },
+    {
+      "argument_groundings": [
+        {
+          "argument_index": 0,
+          "basis": "symbolic_identifier_or_type_exact",
+          "object_id": "jujube",
+          "phrase": "a jujube"
+        },
+        {
+          "argument_index": 1,
+          "basis": "symbolic_identifier_or_type_exact",
+          "object_id": "bowl",
+          "phrase": "the bowl"
+        }
+      ],
+      "atom": {
+        "arguments": [
+          "jujube",
+          "bowl"
+        ],
+        "negated": false,
+        "predicate": "in_bowl"
+      },
+      "source_span": "There are a walnut and a jujube in the bowl"
+    }
+  ],
+  "instruction": "There are a walnut and a jujube in the bowl. Put the jujube on the red plate and put the walnut on the orange plate.",
+  "instruction_sha256": "5a7ec6770c27e157a704a61e4048a13f2ad1efeb8afe4eb37ef28bc1e56cd33c",
+  "schema_version": "unidomain-instruction-initial-compilation-v1",
+  "unresolved_spans": []
+}

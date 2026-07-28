@@ -1,0 +1,126 @@
+{
+  "added_fixtures": [],
+  "decisions": [
+    {
+      "alternatives": [
+        {
+          "confidence": 0.2,
+          "kind": "direct_support",
+          "target": "table",
+          "visible_evidence": "The yellow block is above the table but is separated by the purple block."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_yellow",
+      "target": "block_purple",
+      "visible_evidence": "The yellow block is visibly resting directly on top of the purple block in a vertical stack."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.2,
+          "kind": "direct_support",
+          "target": "table",
+          "visible_evidence": "The purple block is above the table but is separated by the green block."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_purple",
+      "target": "block_green",
+      "visible_evidence": "The purple block is visibly resting directly on top of the green block in a vertical stack."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "floor_support",
+          "target": null,
+          "visible_evidence": "The green block is not in contact with the floor but with the table."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_green",
+      "target": "table",
+      "visible_evidence": "The green block is at the bottom of the left stack and is in direct contact with the table surface."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.2,
+          "kind": "direct_support",
+          "target": "table",
+          "visible_evidence": "The red block is above the table but is separated by the orange block."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_red",
+      "target": "block_orange",
+      "visible_evidence": "The red block is visibly resting directly on top of the orange block in a vertical stack."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.2,
+          "kind": "direct_support",
+          "target": "table",
+          "visible_evidence": "The orange block is above the table but is separated by the blue block."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_orange",
+      "target": "block_blue",
+      "visible_evidence": "The orange block is visibly resting directly on top of the blue block in a vertical stack."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "floor_support",
+          "target": null,
+          "visible_evidence": "The blue block is not in contact with the floor but with the table."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "block_blue",
+      "target": "table",
+      "visible_evidence": "The blue block is at the bottom of the right stack and is in direct contact with the table surface."
+    }
+  ],
+  "ordered_support_chains": [
+    {
+      "confidence": 0.98,
+      "root_kind": "direct_support",
+      "root_target": "table",
+      "top_to_bottom": [
+        "block_yellow",
+        "block_purple",
+        "block_green"
+      ],
+      "visible_evidence": "The yellow block is stacked directly on the purple block, which is stacked directly on the green block, all forming a vertical stack on the table surface."
+    },
+    {
+      "confidence": 0.98,
+      "root_kind": "direct_support",
+      "root_target": "table",
+      "top_to_bottom": [
+        "block_red",
+        "block_orange",
+        "block_blue"
+      ],
+      "visible_evidence": "The red block is stacked directly on the orange block, which is stacked directly on the blue block, all forming a vertical stack on the table surface."
+    }
+  ],
+  "schema_version": "unidomain-physical-state-review-v1"
+}

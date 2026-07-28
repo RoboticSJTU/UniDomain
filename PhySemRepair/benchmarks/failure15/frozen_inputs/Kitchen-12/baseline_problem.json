@@ -1,0 +1,25 @@
+{
+    "objects": [
+        "robot",
+        "walnut",
+        "jujube",
+        "bowl",
+        "red_plate",
+        "orange_plate",
+        "rack",
+        "table"
+    ],
+    "init": [
+        "(table table)",
+        "(bowl bowl)",
+        "(rack rack)",
+        "(plate red_plate)",
+        "(plate orange_plate)",
+        "(in_bowl walnut bowl)",
+        "(in_bowl jujube bowl)",
+        "(on_rack red_plate rack)",
+        "(on_rack orange_plate rack)",
+        "(hand_free robot)"
+    ],
+    "goal": "(and \n (on_plate jujube red_plate) \n (on_plate walnut orange_plate))"
+}

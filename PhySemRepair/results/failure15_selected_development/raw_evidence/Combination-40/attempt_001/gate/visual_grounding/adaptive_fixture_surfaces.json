@@ -1,0 +1,68 @@
+{
+  "blockers": [],
+  "config_sha256": "14741c94bdd7dcb29ca1282f70bba6aa33cf2ad6da0e2dc9fb3b794c37549717",
+  "diagnostics": [
+    {
+      "accepted_segment_count": 3,
+      "candidate_band_count": 4,
+      "dark_pixel_fraction": 0.3422330097087379,
+      "explanation": "Long, thin horizontal dark bands are uniquely supported by Otsu separation and relative local contrast inside the rack.",
+      "gray_dynamic_range": 0.7647058823529412,
+      "object_id": "rack",
+      "otsu_threshold": 0.455078125,
+      "rejected_band_counts": {
+        "insufficient_dark_fill": 0,
+        "insufficient_local_contrast": 0,
+        "too_thick": 1
+      },
+      "status": "RESOLVED"
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "38c304fd97f9913dca2bd70adff0618a4376740bc4ec06a4c329cfe3223d5916",
+    "width": 1920
+  },
+  "producer": "numpy-pillow-adaptive-fixture-surfaces-v1",
+  "proposals": [
+    {
+      "object_id": "rack",
+      "status": "RESOLVED",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 875.0,
+            "y": 416.6666666666667
+          },
+          "start": {
+            "x": 787.5,
+            "y": 416.6666666666667
+          }
+        },
+        {
+          "end": {
+            "x": 687.5,
+            "y": 425.0
+          },
+          "start": {
+            "x": 570.0,
+            "y": 425.0
+          }
+        },
+        {
+          "end": {
+            "x": 930.0,
+            "y": 526.8518518518518
+          },
+          "start": {
+            "x": 570.0,
+            "y": 526.8518518518518
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": "unidomain-adaptive-fixture-surfaces-v1",
+  "status": "RESOLVED"
+}

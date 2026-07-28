@@ -1,0 +1,12 @@
+{
+  "accepted": false,
+  "arm": "physical_graph_with_gate",
+  "attempt": 1,
+  "error_message": "GoalStateReview failed after 3 attempts",
+  "error_type": "StructuredReviewValidationError",
+  "finished_at_utc": "2026-07-27T08:02:28.137663+00:00",
+  "schema_version": "unidomain-failure15-paired-result-v1",
+  "started_at_utc": "2026-07-27T08:01:46.785519+00:00",
+  "state": "error",
+  "task_id": "Desktop-20"
+}

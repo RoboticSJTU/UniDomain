@@ -1,0 +1,8 @@
+{
+  "guarded_actions": [
+    "stack",
+    "unstack"
+  ],
+  "schema_version": "unidomain-week5-guard-report-v1",
+  "stackable_objects": []
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "unidomain-relation-graph-observation-draft-v1",
+  "image": {
+    "sha256": "16812825d1ea35e175057184706b19008ecb538c40941dbd4b0c97327a94b538",
+    "width": 1920,
+    "height": 1440
+  },
+  "gravity_axis": "positive_y",
+  "assignments": [
+    {
+      "child_id": "corn",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "green_bowl",
+      "relation_kind": "inside",
+      "evidence_kind": "enclosure",
+      "evidence_cues": ["corn is visibly enclosed within the green bowl"]
+    },
+    {
+      "child_id": "green_bowl",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "evidence_kind": "visible_contact",
+      "evidence_cues": ["green bowl is in direct contact with the table surface in gravity direction"]
+    },
+    {
+      "child_id": "left_rack",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "evidence_kind": "visible_contact",
+      "evidence_cues": ["left rack is in direct contact with the table surface in gravity direction"]
+    },
+    {
+      "child_id": "red_plate",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "left_rack",
+      "relation_kind": "rack_membership",
+      "evidence_kind": "rack_slot",
+      "evidence_cues": ["red plate is physically occupying a slot in the left rack"]
+    },
+    {
+      "child_id": "table",
+      "status": "UNOBSERVED",
+      "confidence": 1.0,
+      "parent_id": null,
+      "relation_kind": null,
+      "evidence_kind": null,
+      "evidence_cues": ["table is the root surface, no direct parent visible"]
+    },
+    {
+      "child_id": "white_book",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "evidence_kind": "visible_contact",
+      "evidence_cues": ["white book is in direct contact with the table surface in gravity direction"]
+    }
+  ]
+}

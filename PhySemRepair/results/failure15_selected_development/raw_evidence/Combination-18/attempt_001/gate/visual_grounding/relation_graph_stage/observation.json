@@ -1,0 +1,84 @@
+{
+  "assignments": [
+    {
+      "child_id": "corn",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "corn is visibly enclosed within the green bowl"
+      ],
+      "evidence_kind": "enclosure",
+      "parent_id": "green_bowl",
+      "relation_kind": "inside",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "green_bowl",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "green bowl is in direct contact with the table surface in gravity direction"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "left_rack",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "left rack is in direct contact with the table surface in gravity direction"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "red_plate",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "red plate is physically occupying a slot in the left rack"
+      ],
+      "evidence_kind": "rack_slot",
+      "parent_id": "left_rack",
+      "relation_kind": "rack_membership",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "table",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "table is the root surface, no direct parent visible"
+      ],
+      "evidence_kind": null,
+      "parent_id": null,
+      "relation_kind": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "child_id": "white_book",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "white book is in direct contact with the table surface in gravity direction"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "16812825d1ea35e175057184706b19008ecb538c40941dbd4b0c97327a94b538",
+    "width": 1920
+  },
+  "producer": "gpt-4.1",
+  "schema_version": "unidomain-relation-graph-observation-v1"
+}

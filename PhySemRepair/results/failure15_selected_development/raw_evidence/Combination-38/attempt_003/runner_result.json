@@ -1,0 +1,46 @@
+{
+  "accepted": true,
+  "arm": "physical_graph_with_gate",
+  "attempt": 3,
+  "call_accounting": {
+    "semantic_review_vlm_calls": 1,
+    "total_extra_vlm_calls": 2,
+    "visual_grounding_vlm_calls": 1
+  },
+  "disposition": "verified_guarded_replan",
+  "finished_at_utc": "2026-07-27T08:22:15.696945+00:00",
+  "gate_result": {
+    "path": "outputs/failure15_repro_20260727/gate_v2_gpt41/tasks/Combination-38/attempt_003/gate/result.json",
+    "sha256": "443100f5d91fcec5ce75b7652a807efa48ab2c71d69e788ae0f3d6fd6ef67c58",
+    "size_bytes": 881
+  },
+  "gate_route": "targeted_physical_review",
+  "published_solution": {
+    "path": "outputs/failure15_repro_20260727/gate_v2_gpt41/tasks/Combination-38/attempt_003/solution.txt",
+    "sha256": "047cba435e3fe3636af8c8ca9a4490cd235ce51cc721642e11010ad0ff2b09a4",
+    "size_bytes": 907
+  },
+  "release_mode": "four_certificate",
+  "schema_version": "unidomain-failure15-paired-result-v1",
+  "solution_found": true,
+  "source_artifacts": {
+    "first_pass": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Combination-38/attempt_001/perception_passes/filter_00.json",
+      "sha256": "cc9de763603b0478a06a6b38fc4f2af0988c821b74da6d71a31df897dfdfc241",
+      "size_bytes": 1999
+    },
+    "problem": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Combination-38/attempt_001/results-0/problem.json",
+      "sha256": "f70936ec9d9183997222ab40d92f6665fa536cf32c6d61e50758aeed96ebde5a",
+      "size_bytes": 1678
+    },
+    "solution": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Combination-38/attempt_001/solution.txt",
+      "sha256": "ef33735cc64087fa09fc2ab8850a4ab6574696f1c24d6c894d439a501c0cc086",
+      "size_bytes": 18
+    }
+  },
+  "started_at_utc": "2026-07-27T08:20:39.329772+00:00",
+  "state": "completed",
+  "task_id": "Combination-38"
+}

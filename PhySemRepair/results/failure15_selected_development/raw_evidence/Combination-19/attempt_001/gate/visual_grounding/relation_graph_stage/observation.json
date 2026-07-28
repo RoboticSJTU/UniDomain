@@ -1,0 +1,94 @@
+{
+  "assignments": [
+    {
+      "child_id": "corn",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "corn is visibly inside the green bowl"
+      ],
+      "evidence_kind": "enclosure",
+      "parent_id": "green_bowl",
+      "relation_kind": "inside",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "green_bowl",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "bowl base visibly in contact with table surface"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "left_rack",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "rack feet visibly in contact with table surface"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "plate_rack",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "rack base visibly in contact with table surface"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "table",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [],
+      "evidence_kind": null,
+      "parent_id": null,
+      "relation_kind": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "child_id": "white_book",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "book base visibly in contact with table surface"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "yellow_plate",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "yellow plate visibly slotted in plate rack"
+      ],
+      "evidence_kind": "rack_slot",
+      "parent_id": "plate_rack",
+      "relation_kind": "rack_membership",
+      "status": "RESOLVED"
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "a477ddd24d0ba4a342e9da2fa741022d8bd444a3e00fa85e5904390db9cd731d",
+    "width": 1920
+  },
+  "producer": "gpt-4.1",
+  "schema_version": "unidomain-relation-graph-observation-v1"
+}

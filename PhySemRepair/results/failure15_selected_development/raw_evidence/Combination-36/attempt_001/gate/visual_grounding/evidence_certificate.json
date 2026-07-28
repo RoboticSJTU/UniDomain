@@ -1,0 +1,430 @@
+{
+  "claim_ids": [
+    "identity:block_blue",
+    "identity:block_green",
+    "identity:block_orange",
+    "identity:block_purple",
+    "identity:block_red",
+    "identity:block_yellow",
+    "identity:bowl_green",
+    "identity:bowl_orange",
+    "identity:bowl_white",
+    "identity:bowl_yellow",
+    "identity:rack",
+    "identity:table",
+    "identity:yellow_drawer",
+    "relation:on_table:block_blue:table",
+    "relation:on_table:block_green:table",
+    "relation:on:block_orange:block_blue",
+    "relation:on:block_purple:block_green",
+    "relation:on:block_red:block_orange",
+    "relation:on:block_yellow:block_purple",
+    "relation:on_rack:bowl_green:rack",
+    "relation:on_rack:bowl_orange:rack",
+    "relation:on_rack:bowl_white:rack",
+    "relation:on_rack:bowl_yellow:rack"
+  ],
+  "decisions": [
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:block_blue",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:block_green",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:block_orange",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:block_purple",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:block_red",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:block_yellow",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:bowl_green",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:bowl_orange",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": null,
+      "claim_id": "identity:bowl_white",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "unverified",
+          "source_span": null,
+          "verdict": "UNVERIFIED"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:bowl_yellow",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:rack",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:table",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "identity:yellow_drawer",
+      "evidence_scope": "pixel_entity_binding",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "pixel_entity_binding",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "relation:on_table:block_blue:table",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "relation:on_table:block_green:table",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "relation:on:block_orange:block_blue",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": "visual_observed",
+      "claim_id": "relation:on:block_purple:block_green",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "visual_observed",
+          "source_span": null,
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "accepted_source": null,
+      "claim_id": "relation:on:block_red:block_orange",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "unverified",
+          "source_span": null,
+          "verdict": "UNVERIFIED"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "accepted_source": null,
+      "claim_id": "relation:on:block_yellow:block_purple",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "unverified",
+          "source_span": null,
+          "verdict": "UNVERIFIED"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "accepted_source": null,
+      "claim_id": "relation:on_rack:bowl_green:rack",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The bbox/surface contradiction is calibrated to UNKNOWN because its frozen provenance is weak; an exact independent relation review is required before acceptance.",
+          "source": "unverified",
+          "source_span": null,
+          "verdict": "UNVERIFIED"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "accepted_source": null,
+      "claim_id": "relation:on_rack:bowl_orange:rack",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The bbox/surface contradiction is calibrated to UNKNOWN because its frozen provenance is weak; an exact independent relation review is required before acceptance.",
+          "source": "unverified",
+          "source_span": null,
+          "verdict": "UNVERIFIED"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "accepted_source": null,
+      "claim_id": "relation:on_rack:bowl_white:rack",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The retained claim follows the final bound visual certificate after deterministic geometry and any eligible independent relation review.",
+          "source": "unverified",
+          "source_span": null,
+          "verdict": "UNVERIFIED"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "accepted_source": null,
+      "claim_id": "relation:on_rack:bowl_yellow:rack",
+      "evidence_scope": "direct_physical_relation",
+      "records": [
+        {
+          "artifact_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+          "derived_from_claim_ids": [],
+          "evidence_scope": "direct_physical_relation",
+          "explanation": "The bbox/surface contradiction is calibrated to UNKNOWN because its frozen provenance is weak; an exact independent relation review is required before acceptance.",
+          "source": "unverified",
+          "source_span": null,
+          "verdict": "UNVERIFIED"
+        }
+      ],
+      "status": "UNKNOWN"
+    }
+  ],
+  "full_geometry_certificate_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+  "full_request_semantic_sha256": "ba6e8b60f59f3547bab091cfdc61afe86743d307878b826b885dadc8ac197fc9",
+  "instruction_binding_semantic_sha256": "7fe401ee5631575676e14e08e30f3e6e634dbcce9efdcac4e4829ed8b4eb745f",
+  "instruction_compilation_semantic_sha256": "14af10dbd2c6b31365fb3da3017005ef8a94ed930b2a315a4c085892b45f854c",
+  "issues": [],
+  "relation_review_quality_semantic_sha256": "39db9d7546603ab14e24b80c8a07fea32145c6c76f339d78f2d854e59e2ac84c",
+  "schema_version": "unidomain-evidence-grounding-certificate-v1",
+  "status": "UNKNOWN",
+  "visual_certificate_semantic_sha256": "9af274d4f051c241ee8c03e79faf1184c6046505bd39b863c24c9a9254252c5f",
+  "visual_request_semantic_sha256": "ba6e8b60f59f3547bab091cfdc61afe86743d307878b826b885dadc8ac197fc9"
+}

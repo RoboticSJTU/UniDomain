@@ -1,0 +1,177 @@
+{
+  "assignments": [
+    {
+      "child_id": "block_blue",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "block_blue is directly beneath block_orange in the gravity direction"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "block_orange",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "block_green",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "block_green is at the bottom of its stack, in contact with the table"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "block_orange",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "block_orange is directly beneath block_red in the gravity direction"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "block_red",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "block_purple",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "block_purple is directly beneath block_green in the gravity direction"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "block_green",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "block_red",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "block_red is at the bottom of its stack, in contact with the table"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "block_yellow",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "block_yellow is directly beneath block_purple in the gravity direction"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "block_purple",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "bowl_green",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "bowl_green is visibly occupying a slot in the rack"
+      ],
+      "evidence_kind": "rack_slot",
+      "parent_id": "rack",
+      "relation_kind": "rack_membership",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "bowl_orange",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "bowl_orange is visibly occupying a slot in the rack"
+      ],
+      "evidence_kind": "rack_slot",
+      "parent_id": "rack",
+      "relation_kind": "rack_membership",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "bowl_white",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "bowl_white is visibly occupying a slot in the rack"
+      ],
+      "evidence_kind": "rack_slot",
+      "parent_id": "rack",
+      "relation_kind": "rack_membership",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "bowl_yellow",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "bowl_yellow is visibly occupying a slot in the rack"
+      ],
+      "evidence_kind": "rack_slot",
+      "parent_id": "rack",
+      "relation_kind": "rack_membership",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "green_drawer",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "green_drawer is directly supported by the table"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "rack",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "rack is directly supported by the table"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "table",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [],
+      "evidence_kind": null,
+      "parent_id": null,
+      "relation_kind": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "child_id": "yellow_drawer",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [
+        "yellow_drawer is directly supported by green_drawer"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "green_drawer",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "38c304fd97f9913dca2bd70adff0618a4376740bc4ec06a4c329cfe3223d5916",
+    "width": 1920
+  },
+  "schema_version": "unidomain-relation-graph-observation-draft-v1"
+}

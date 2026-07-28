@@ -1,0 +1,47 @@
+{
+  "ambiguity_reasons": [
+    "The instruction refers to 'the white book' and 'the pink book', but the visible books are yellow, white, and blue. There is no book with a clearly pink cover or spine, and two books (Book of Jam and A Table in Paris) have white spines. It is ambiguous which book is meant by 'the white book' and which by 'the pink book'."
+  ],
+  "confidence": 0.7,
+  "evidence": [
+    {
+      "argument_groundings": [
+        {
+          "argument_index": 0,
+          "basis": "instruction_identifier",
+          "evidence": "The instruction refers to 'a tissue in the yellow drawer' and then 'Put it on the table', so 'it' refers to 'tissue'.",
+          "object_id": "tissue",
+          "referring_expression": "it"
+        },
+        {
+          "argument_index": 1,
+          "basis": "symbolic_type",
+          "evidence": "The entity roster contains 'table' with type 'table'.",
+          "object_id": "table",
+          "referring_expression": "the table"
+        }
+      ],
+      "instruction_span": "Put it on the table",
+      "literal": {
+        "arguments": [
+          "tissue",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      }
+    }
+  ],
+  "goal": [
+    {
+      "arguments": [
+        "tissue",
+        "table"
+      ],
+      "negated": false,
+      "predicate": "on_table"
+    }
+  ],
+  "schema_version": "unidomain-goal-state-review-v1",
+  "status": "ambiguous"
+}

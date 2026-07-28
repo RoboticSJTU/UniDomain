@@ -1,0 +1,18 @@
+{
+  "blockers": [
+    "No entity matched the canonical (block|bowl|drawer)_<basic-color> roster under config cbf30764743b09ca8eccc9506523681b8d2b00bb4e4de149afc0e479fd851ffa."
+  ],
+  "config_sha256": "cbf30764743b09ca8eccc9506523681b8d2b00bb4e4de149afc0e479fd851ffa",
+  "diagnostics": [],
+  "entities": [],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920
+  },
+  "producer": "numpy-pillow-adaptive-color-v1",
+  "schema_version": "unidomain-adaptive-color-regions-v1",
+  "status": "ABSTAINED",
+  "workspace_support": null
+}

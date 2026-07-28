@@ -1,0 +1,46 @@
+{
+  "accepted": true,
+  "arm": "physical_graph_with_gate",
+  "attempt": 1,
+  "call_accounting": {
+    "semantic_review_vlm_calls": 0,
+    "total_extra_vlm_calls": 0,
+    "visual_grounding_vlm_calls": 0
+  },
+  "disposition": "verified_exact_passthrough",
+  "finished_at_utc": "2026-07-27T08:01:48.053015+00:00",
+  "gate_result": {
+    "path": "outputs/failure15_repro_20260727/gate_v2_gpt41/tasks/Kitchen-13/attempt_001/gate/result.json",
+    "sha256": "53abd52e329a8db25ee0c5914c8d87b6491daf6d22b9303e22e0563042e75216",
+    "size_bytes": 813
+  },
+  "gate_route": "passthrough",
+  "published_solution": {
+    "path": "outputs/failure15_repro_20260727/gate_v2_gpt41/tasks/Kitchen-13/attempt_001/solution.txt",
+    "sha256": "0f88ba37478d45e40117b3c834352b1ea89f3cf79906a8457f9f823aafd83c72",
+    "size_bytes": 342
+  },
+  "release_mode": "byte_exact_passthrough",
+  "schema_version": "unidomain-failure15-paired-result-v1",
+  "solution_found": true,
+  "source_artifacts": {
+    "first_pass": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Kitchen-13/attempt_001/perception_passes/filter_00.json",
+      "sha256": "b4af02bfc56d99b9295cd29895a8b9bacb01a650145aae76254c407df7a09bb8",
+      "size_bytes": 728
+    },
+    "problem": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Kitchen-13/attempt_001/results-0/problem.json",
+      "sha256": "5b69ea00d5b565bee6c3c72ab3393521f0bff1471b99798c79fd40a6437898d2",
+      "size_bytes": 743
+    },
+    "solution": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Kitchen-13/attempt_001/solution.txt",
+      "sha256": "0f88ba37478d45e40117b3c834352b1ea89f3cf79906a8457f9f823aafd83c72",
+      "size_bytes": 342
+    }
+  },
+  "started_at_utc": "2026-07-27T08:01:47.774486+00:00",
+  "state": "completed",
+  "task_id": "Kitchen-13"
+}

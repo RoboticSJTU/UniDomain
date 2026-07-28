@@ -1,0 +1,35 @@
+{
+  "attempts": [
+    {
+      "path": "attempt_01_record.json",
+      "sha256": "44149a81c58afb3a4a7564bdbb4169d071c40009862880b3b5d51b97983e18e9"
+    },
+    {
+      "path": "attempt_02_record.json",
+      "sha256": "b394833cf18cf575b2e0813f9317bed08d5f38955089a78eef31e71bd048cc86"
+    },
+    {
+      "path": "attempt_03_record.json",
+      "sha256": "8dbc3a0e33d1020b47a363fe98ec4d0f73fa5fdeda3fab6a73a6d7b6974410e0"
+    }
+  ],
+  "failure": "semantic_validation_exhausted",
+  "input": {
+    "path": "inference_view.json",
+    "sha256": "38595c8629648e04e7959d61bbef5233ad8ccde96f11a121a9fc0e9a312859f1"
+  },
+  "latency_seconds": 41.001573165,
+  "model": "gpt-4.1",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "b2f05ae986a403e7a4931c9224c2b1f6be33d339a47a6d153a43eacbbb1dfdbd"
+  },
+  "sampling": {
+    "temperature": 0.0
+  },
+  "schema": {
+    "path": "schema.json",
+    "sha256": "42ce9ff32f8cd134a240305248b24de7e3dba9b437f49d6fa1d5be1773e63fc1"
+  },
+  "schema_version": "unidomain-structured-stage-failure-v1"
+}

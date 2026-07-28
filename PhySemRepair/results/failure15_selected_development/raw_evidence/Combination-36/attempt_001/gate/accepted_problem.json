@@ -1,0 +1,41 @@
+{
+    "objects": [
+        "robot",
+        "yellow_drawer",
+        "table",
+        "rack",
+        "bowl_orange",
+        "bowl_yellow",
+        "bowl_white",
+        "bowl_green",
+        "block_yellow",
+        "block_purple",
+        "block_green",
+        "block_red",
+        "block_orange",
+        "block_blue"
+    ],
+    "init": [
+        "(bowl bowl_green)",
+        "(bowl bowl_orange)",
+        "(bowl bowl_white)",
+        "(bowl bowl_yellow)",
+        "(clear block_red)",
+        "(clear block_yellow)",
+        "(drawer yellow_drawer)",
+        "(hand_free robot)",
+        "(on block_orange block_blue)",
+        "(on block_purple block_green)",
+        "(on block_red block_orange)",
+        "(on block_yellow block_purple)",
+        "(on_rack bowl_green rack)",
+        "(on_rack bowl_orange rack)",
+        "(on_rack bowl_white rack)",
+        "(on_rack bowl_yellow rack)",
+        "(on_table block_blue table)",
+        "(on_table block_green table)",
+        "(rack rack)",
+        "(table table)"
+    ],
+    "goal": "(and (in_drawer block_yellow yellow_drawer) (in_drawer block_purple yellow_drawer) (in_drawer block_green yellow_drawer) (in_drawer block_red yellow_drawer) (in_drawer block_orange yellow_drawer) (in_drawer block_blue yellow_drawer) (on_table bowl_green table) (on bowl_white bowl_green) (on bowl_yellow bowl_white) (on bowl_orange bowl_yellow) (clear bowl_orange))"
+}

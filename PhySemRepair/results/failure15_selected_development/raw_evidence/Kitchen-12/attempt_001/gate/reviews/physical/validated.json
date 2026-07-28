@@ -1,0 +1,76 @@
+{
+  "added_fixtures": [],
+  "decisions": [
+    {
+      "alternatives": [
+        {
+          "confidence": 0.2,
+          "kind": "floor_support",
+          "target": null,
+          "visible_evidence": "The table is present and supports the bowl, so floor support is unlikely."
+        }
+      ],
+      "confidence": 0.95,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "bowl",
+      "target": "table",
+      "visible_evidence": "The bowl is resting directly on the table surface with no other object between them."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "direct_support",
+          "target": "table",
+          "visible_evidence": "The jujube is not in direct contact with the table; it is inside the bowl."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "inside",
+      "status": "resolved",
+      "subject": "jujube",
+      "target": "bowl",
+      "visible_evidence": "The jujube is clearly visible inside the bowl, in direct contact with the bowl's inner surface."
+    },
+    {
+      "alternatives": [
+        {
+          "confidence": 0.1,
+          "kind": "direct_support",
+          "target": "table",
+          "visible_evidence": "The walnut is not in direct contact with the table; it is inside the bowl."
+        }
+      ],
+      "confidence": 0.98,
+      "kind": "inside",
+      "status": "resolved",
+      "subject": "walnut",
+      "target": "bowl",
+      "visible_evidence": "The walnut is clearly visible inside the bowl, in direct contact with the bowl's inner surface."
+    }
+  ],
+  "ordered_support_chains": [
+    {
+      "confidence": 0.95,
+      "root_kind": "direct_support",
+      "root_target": "table",
+      "top_to_bottom": [
+        "jujube",
+        "bowl"
+      ],
+      "visible_evidence": "The jujube is visibly inside and resting at the bottom of the bowl, which is itself resting on the table surface."
+    },
+    {
+      "confidence": 0.95,
+      "root_kind": "direct_support",
+      "root_target": "table",
+      "top_to_bottom": [
+        "walnut",
+        "bowl"
+      ],
+      "visible_evidence": "The walnut is visibly inside and resting at the bottom of the bowl, which is itself resting on the table surface."
+    }
+  ],
+  "schema_version": "unidomain-physical-state-review-v1"
+}

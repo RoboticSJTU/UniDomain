@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physem-repair"
+version = "0.1.0"
+description = "Physical-semantic verification and selective repair for robot task plans"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = [
+    "python-dotenv",
+    "openai>=1.0.0",
+    "pydantic>=2.0.0",
+    "numpy>=1.23.0",
+    "Pillow",
+    "termcolor",
+    "tabulate",
+    "wcwidth",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["physemrepair*", "unidomain*"]
+
+[tool.setuptools.package-data]
+"physemrepair.resources" = ["*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

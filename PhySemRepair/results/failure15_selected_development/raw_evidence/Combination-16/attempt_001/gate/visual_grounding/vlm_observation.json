@@ -1,0 +1,171 @@
+{
+  "entities": [
+    {
+      "bbox": {
+        "x_max": 960.0,
+        "x_min": 820.0,
+        "y_max": 900.0,
+        "y_min": 760.0
+      },
+      "confidence": 0.98,
+      "object_id": "blue_bowl",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "white bowl with blue rim",
+        "round shape",
+        "interior visible"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 910.0,
+        "x_min": 870.0,
+        "y_max": 850.0,
+        "y_min": 810.0
+      },
+      "confidence": 0.97,
+      "object_id": "egg",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "egg shape",
+        "light brown color",
+        "inside bowl"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 370.0,
+        "x_min": 90.0,
+        "y_max": 520.0,
+        "y_min": 320.0
+      },
+      "confidence": 0.96,
+      "object_id": "left_rack",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 350.0,
+            "y": 500.0
+          },
+          "start": {
+            "x": 110.0,
+            "y": 500.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "metal rack",
+        "vertical dividers",
+        "holds books"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 900.0,
+        "x_min": 800.0,
+        "y_max": 400.0,
+        "y_min": 260.0
+      },
+      "confidence": 0.98,
+      "object_id": "red_plate",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "red plate",
+        "round shape",
+        "upright in rack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 950.0,
+        "x_min": 600.0,
+        "y_max": 470.0,
+        "y_min": 260.0
+      },
+      "confidence": 0.97,
+      "object_id": "right_rack",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 930.0,
+            "y": 450.0
+          },
+          "start": {
+            "x": 620.0,
+            "y": 450.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "metal rack",
+        "vertical dividers",
+        "holds plates"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 1000.0,
+        "x_min": 0.0,
+        "y_max": 1000.0,
+        "y_min": 600.0
+      },
+      "confidence": 0.95,
+      "object_id": "table",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 1000.0,
+            "y": 1000.0
+          },
+          "start": {
+            "x": 0.0,
+            "y": 1000.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "green cloth surface",
+        "horizontal",
+        "all objects resting on it"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 670.0,
+        "x_min": 340.0,
+        "y_max": 870.0,
+        "y_min": 730.0
+      },
+      "confidence": 0.98,
+      "object_id": "yellow_book",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "yellow rectangular book",
+        "text and image on cover"
+      ]
+    }
+  ],
+  "floor_surfaces": [],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "f85c9a482f807aed58eff1c0b0439c8364927278c1b80a890415c028f5cb4d6e",
+    "width": 1920
+  },
+  "producer": "gpt-4.1",
+  "schema_version": "unidomain-visual-grounding-observation-v1"
+}

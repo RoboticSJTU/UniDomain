@@ -1,0 +1,51 @@
+{
+  "compilation_semantic_sha256": "39a6194443aa3779acbb23698a95ee107d9702759a4795cf8ecb1e0db0a0dcb3",
+  "deferred_identity_claim_ids": [
+    "identity:walnut",
+    "identity:jujube"
+  ],
+  "full_request_semantic_sha256": "dfb5f5cbcd26b92005738bb81336aa241fa7321696b39e569673fa7cfa8d0fcc",
+  "records": {
+    "identity:jujube": {
+      "artifact_semantic_sha256": "39a6194443aa3779acbb23698a95ee107d9702759a4795cf8ecb1e0db0a0dcb3",
+      "derived_from_claim_ids": [],
+      "evidence_scope": "symbolic_entity_binding",
+      "explanation": "The language uniquely binds the hidden symbolic subject. Its initial pixel identity is deferred until the stated container is opened; this is not a claim of visible pixel localization.",
+      "source": "instruction_asserted",
+      "source_span": "There are a walnut and a jujube in the bowl",
+      "verdict": "SUPPORTED"
+    },
+    "identity:walnut": {
+      "artifact_semantic_sha256": "39a6194443aa3779acbb23698a95ee107d9702759a4795cf8ecb1e0db0a0dcb3",
+      "derived_from_claim_ids": [],
+      "evidence_scope": "symbolic_entity_binding",
+      "explanation": "The language uniquely binds the hidden symbolic subject. Its initial pixel identity is deferred until the stated container is opened; this is not a claim of visible pixel localization.",
+      "source": "instruction_asserted",
+      "source_span": "There are a walnut and a jujube in the bowl",
+      "verdict": "SUPPORTED"
+    },
+    "relation:in_bowl:jujube:bowl": {
+      "artifact_semantic_sha256": "39a6194443aa3779acbb23698a95ee107d9702759a4795cf8ecb1e0db0a0dcb3",
+      "derived_from_claim_ids": [],
+      "evidence_scope": "direct_physical_relation",
+      "explanation": "The declarative instruction uniquely grounds this exact positive initial containment atom, which is also present unchanged in the candidate init.",
+      "source": "instruction_asserted",
+      "source_span": "There are a walnut and a jujube in the bowl",
+      "verdict": "SUPPORTED"
+    },
+    "relation:in_bowl:walnut:bowl": {
+      "artifact_semantic_sha256": "39a6194443aa3779acbb23698a95ee107d9702759a4795cf8ecb1e0db0a0dcb3",
+      "derived_from_claim_ids": [],
+      "evidence_scope": "direct_physical_relation",
+      "explanation": "The declarative instruction uniquely grounds this exact positive initial containment atom, which is also present unchanged in the candidate init.",
+      "source": "instruction_asserted",
+      "source_span": "There are a walnut and a jujube in the bowl",
+      "verdict": "SUPPORTED"
+    }
+  },
+  "schema_version": "unidomain-instruction-evidence-binding-v1",
+  "supported_relation_claim_ids": [
+    "relation:in_bowl:walnut:bowl",
+    "relation:in_bowl:jujube:bowl"
+  ]
+}

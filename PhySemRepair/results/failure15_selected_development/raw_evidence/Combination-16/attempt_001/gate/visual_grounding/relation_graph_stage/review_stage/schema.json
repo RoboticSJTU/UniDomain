@@ -1,0 +1,146 @@
+{
+  "$defs": {
+    "PhysicalParentAssignment": {
+      "additionalProperties": false,
+      "description": "One entity's unique observed parent, or an explicit abstention.",
+      "properties": {
+        "child_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "competing_parent_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "evidence_cues": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "evidence_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "visible_contact",
+                "front_occlusion",
+                "enclosure",
+                "rack_slot",
+                "projection_only"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "relation_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "direct_support",
+                "inside",
+                "rack_membership"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "enum": [
+            "RESOLVED",
+            "AMBIGUOUS",
+            "UNOBSERVED"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "child_id",
+        "status",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "VisualImageReceipt": {
+      "additionalProperties": false,
+      "description": "Identity of the normalized image consumed by the region producer.",
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "width",
+        "height"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Strict untrusted reviewer output without a producer field.",
+  "properties": {
+    "assignments": {
+      "items": {
+        "$ref": "#/$defs/PhysicalParentAssignment"
+      },
+      "type": "array"
+    },
+    "gravity_axis": {
+      "enum": [
+        "positive_y",
+        "negative_y",
+        "positive_x",
+        "negative_x"
+      ],
+      "type": "string"
+    },
+    "image": {
+      "$ref": "#/$defs/VisualImageReceipt"
+    },
+    "schema_version": {
+      "const": "unidomain-relation-graph-observation-draft-v1",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "image",
+    "gravity_axis",
+    "assignments"
+  ],
+  "type": "object"
+}

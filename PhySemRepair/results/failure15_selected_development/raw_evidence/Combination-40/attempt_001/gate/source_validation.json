@@ -1,0 +1,549 @@
+{
+  "graph_certificate": {
+    "checked_goal_edge_count": 10,
+    "checked_step_count": 21,
+    "final_graph": {
+      "edges": [
+        {
+          "child": "block_blue",
+          "mode": "inside",
+          "parent": "yellow_drawer",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_green",
+          "mode": "inside",
+          "parent": "yellow_drawer",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "bowl_green",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "bowl_orange",
+          "mode": "direct_support",
+          "parent": "bowl_yellow",
+          "predicate": "on"
+        },
+        {
+          "child": "bowl_white",
+          "mode": "direct_support",
+          "parent": "bowl_green",
+          "predicate": "on"
+        },
+        {
+          "child": "bowl_yellow",
+          "mode": "direct_support",
+          "parent": "bowl_white",
+          "predicate": "on"
+        },
+        {
+          "child": "green_drawer",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "rack",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "yellow_drawer",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block_blue": [],
+        "block_green": [],
+        "block_orange": [],
+        "block_purple": [],
+        "block_red": [],
+        "block_yellow": [],
+        "bowl_green": [
+          "bowl"
+        ],
+        "bowl_orange": [
+          "bowl"
+        ],
+        "bowl_white": [
+          "bowl"
+        ],
+        "bowl_yellow": [
+          "bowl"
+        ],
+        "green_drawer": [
+          "drawer"
+        ],
+        "rack": [
+          "rack"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ],
+        "yellow_drawer": [
+          "drawer"
+        ]
+      },
+      "objects": [
+        "robot",
+        "table",
+        "yellow_drawer",
+        "green_drawer",
+        "rack",
+        "block_yellow",
+        "block_purple",
+        "block_green",
+        "block_red",
+        "block_orange",
+        "block_blue",
+        "bowl_orange",
+        "bowl_yellow",
+        "bowl_white",
+        "bowl_green"
+      ],
+      "unknown_locations": [
+        "block_orange",
+        "block_purple",
+        "block_red",
+        "block_yellow"
+      ]
+    },
+    "goal": {
+      "issues": [
+        {
+          "action": null,
+          "code": "goal_edge_unknown",
+          "evidence": [
+            "(in_drawer block_yellow yellow_drawer)"
+          ],
+          "explanation": "The final parent of a goal object is not known.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_yellow",
+            "yellow_drawer"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "goal_edge_unknown",
+          "evidence": [
+            "(in_drawer block_purple yellow_drawer)"
+          ],
+          "explanation": "The final parent of a goal object is not known.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_purple",
+            "yellow_drawer"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "goal_edge_unknown",
+          "evidence": [
+            "(in_drawer block_red yellow_drawer)"
+          ],
+          "explanation": "The final parent of a goal object is not known.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_red",
+            "yellow_drawer"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "goal_edge_unknown",
+          "evidence": [
+            "(in_drawer block_orange yellow_drawer)"
+          ],
+          "explanation": "The final parent of a goal object is not known.",
+          "phase": "goal_subgraph",
+          "step_index": null,
+          "subjects": [
+            "block_orange",
+            "yellow_drawer"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    "ignored_nonphysical_goal_count": 1,
+    "initial": {
+      "issues": [
+        {
+          "action": null,
+          "code": "multiple_physical_parents",
+          "evidence": [
+            "(on_table block_yellow table)",
+            "(on block_yellow block_purple)"
+          ],
+          "explanation": "One child has more than one distinct direct physical parent.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_yellow",
+            "block_purple",
+            "table"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "multiple_physical_parents",
+          "evidence": [
+            "(on_table block_purple table)",
+            "(on block_purple block_green)"
+          ],
+          "explanation": "One child has more than one distinct direct physical parent.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_purple",
+            "block_green",
+            "table"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "multiple_physical_parents",
+          "evidence": [
+            "(on_table block_red table)",
+            "(on block_red block_orange)"
+          ],
+          "explanation": "One child has more than one distinct direct physical parent.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_red",
+            "block_orange",
+            "table"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": null,
+          "code": "multiple_physical_parents",
+          "evidence": [
+            "(on_table block_orange table)",
+            "(on block_orange block_blue)"
+          ],
+          "explanation": "One child has more than one distinct direct physical parent.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "block_orange",
+            "block_blue",
+            "table"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "status": "FAIL"
+    },
+    "initial_graph": {
+      "edges": [
+        {
+          "child": "bowl_orange",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_yellow",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_white",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_green",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "yellow_drawer",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "green_drawer",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "rack",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_yellow",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_purple",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_green",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_red",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_orange",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_blue",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_yellow",
+          "mode": "direct_support",
+          "parent": "block_purple",
+          "predicate": "on"
+        },
+        {
+          "child": "block_purple",
+          "mode": "direct_support",
+          "parent": "block_green",
+          "predicate": "on"
+        },
+        {
+          "child": "block_red",
+          "mode": "direct_support",
+          "parent": "block_orange",
+          "predicate": "on"
+        },
+        {
+          "child": "block_orange",
+          "mode": "direct_support",
+          "parent": "block_blue",
+          "predicate": "on"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block_blue": [],
+        "block_green": [],
+        "block_orange": [],
+        "block_purple": [],
+        "block_red": [],
+        "block_yellow": [],
+        "bowl_green": [
+          "bowl"
+        ],
+        "bowl_orange": [
+          "bowl"
+        ],
+        "bowl_white": [
+          "bowl"
+        ],
+        "bowl_yellow": [
+          "bowl"
+        ],
+        "green_drawer": [
+          "drawer"
+        ],
+        "rack": [
+          "rack"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ],
+        "yellow_drawer": [
+          "drawer"
+        ]
+      },
+      "objects": [
+        "robot",
+        "table",
+        "yellow_drawer",
+        "green_drawer",
+        "rack",
+        "block_yellow",
+        "block_purple",
+        "block_green",
+        "block_red",
+        "block_orange",
+        "block_blue",
+        "bowl_orange",
+        "bowl_yellow",
+        "bowl_white",
+        "bowl_green"
+      ],
+      "unknown_locations": [
+        "block_orange",
+        "block_purple",
+        "block_red",
+        "block_yellow"
+      ]
+    },
+    "replay": {
+      "issues": [
+        {
+          "action": "(unstack robot block_red block_orange)",
+          "code": "pickup_source_unknown",
+          "evidence": [],
+          "explanation": "The pickup source cannot be checked because location evidence is incomplete.",
+          "phase": "plan_replay",
+          "step_index": 1,
+          "subjects": [
+            "block_red",
+            "block_orange"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": "(place_in_drawer robot block_red yellow_drawer)",
+          "code": "placement_source_unknown",
+          "evidence": [],
+          "explanation": "Whether the robot holds the placed object is unknown.",
+          "phase": "plan_replay",
+          "step_index": 2,
+          "subjects": [
+            "robot",
+            "block_red"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": "(unstack robot block_yellow block_purple)",
+          "code": "pickup_source_unknown",
+          "evidence": [],
+          "explanation": "The pickup source cannot be checked because location evidence is incomplete.",
+          "phase": "plan_replay",
+          "step_index": 3,
+          "subjects": [
+            "block_yellow",
+            "block_purple"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": "(place_in_drawer robot block_yellow yellow_drawer)",
+          "code": "placement_source_unknown",
+          "evidence": [],
+          "explanation": "Whether the robot holds the placed object is unknown.",
+          "phase": "plan_replay",
+          "step_index": 4,
+          "subjects": [
+            "robot",
+            "block_yellow"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": "(unstack robot block_orange block_blue)",
+          "code": "pickup_source_unknown",
+          "evidence": [],
+          "explanation": "The pickup source cannot be checked because location evidence is incomplete.",
+          "phase": "plan_replay",
+          "step_index": 13,
+          "subjects": [
+            "block_orange",
+            "block_blue"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": "(place_in_drawer robot block_orange yellow_drawer)",
+          "code": "placement_source_unknown",
+          "evidence": [],
+          "explanation": "Whether the robot holds the placed object is unknown.",
+          "phase": "plan_replay",
+          "step_index": 14,
+          "subjects": [
+            "robot",
+            "block_orange"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": "(unstack robot block_purple block_green)",
+          "code": "pickup_source_unknown",
+          "evidence": [],
+          "explanation": "The pickup source cannot be checked because location evidence is incomplete.",
+          "phase": "plan_replay",
+          "step_index": 15,
+          "subjects": [
+            "block_purple",
+            "block_green"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": "(place_in_drawer robot block_purple yellow_drawer)",
+          "code": "placement_source_unknown",
+          "evidence": [],
+          "explanation": "Whether the robot holds the placed object is unknown.",
+          "phase": "plan_replay",
+          "step_index": 16,
+          "subjects": [
+            "robot",
+            "block_purple"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    "schema_version": "unidomain-graph-plan-certificate-v1",
+    "status": "FAIL"
+  },
+  "physical_invariant_validation": {
+    "checked_step_count": 21,
+    "issues": [],
+    "schema_version": "unidomain-plan-invariant-validation-v1",
+    "valid": true
+  },
+  "symbolic_plan_validation": {
+    "executed_step_count": 21,
+    "final_state_atom_count": 28,
+    "goal_checked": true,
+    "issues": [],
+    "plan_step_count": 21,
+    "schema_version": "unidomain-symbolic-plan-validation-v1",
+    "valid": true
+  }
+}

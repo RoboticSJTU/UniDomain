@@ -1,0 +1,17 @@
+{
+  "agent_response": {
+    "path": "attempt_02_agent_response.txt",
+    "sha256": "3d58ac4da6aa824abdbb4e65bdb2b34f53f1148c15f40c183745243e49fdffb3"
+  },
+  "attempt": 2,
+  "attempt_prompt": {
+    "path": "attempt_02_prompt.txt",
+    "sha256": "b55043f5e2ff8fbec80b262183b78a2f05f45e9a4c878f8062b999f2ba7f2d95"
+  },
+  "latency_seconds": 21.735041794,
+  "status": "schema_error",
+  "validation_error_count": 1,
+  "validation_feedback": [
+    "ordered_support_chains.0.root_kind: Input should be 'direct_support' or 'floor_support'"
+  ]
+}

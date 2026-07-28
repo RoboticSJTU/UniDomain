@@ -1,0 +1,395 @@
+You are an independent image-only physical-state observer.
+
+Use only the attached image and the task-free symbolic roster below. You are not
+given an instruction, desired goal, previous location predicates, or plan. For
+every `subjects_to_review` entry, reconstruct its current immediate physical
+parent. Report direct contact or containment: do not skip a rack, tray, book,
+plate, or other intermediate support to report a macro ancestor such as a
+table.
+
+Choose only a physical parent kind: `direct_support`, `inside`, `held`, or
+`floor_support`. The first three require the immediate parent ID;
+`floor_support` has no parent. Do not choose PDDL predicates—the deterministic
+compiler will map physical parent kind and parent type into the domain. If pixels
+cannot decide between parents, return `ambiguous` with alternatives. If the
+source entity cannot be found, return `not_visible`; never infer its location
+from its name.
+
+For `direct_support`, the subject is the object above/resting on the target and
+the target is the immediately lower supporting object. In a vertical stack
+top/middle/bottom, report top->middle and middle->bottom, never the reverse.
+Before resolving a pair, verify visible contact and spatial adjacency; distant
+objects with similar colors or names cannot support one another. Object IDs are
+labels, not spatial assertions. State the relative/contact evidence in
+`visible_evidence`.
+
+The JSON `target` always names what is BELOW and supporting the `subject`.
+Generic example: if A is visibly above B, B is above C, and C rests on table T,
+the only correct decisions are A->B, B->C, and C->T. Never output B->A or C->B.
+The top object is not `floor_support` merely because nothing is above it; its
+support is the object immediately below it.
+
+Before writing any arrows, silently read each visible vertical stack from
+visually TOP to visually BOTTOM using object colors or other visible
+identifiers. Whenever a stack contains two or more reviewed subjects, include
+that canonical order in `ordered_support_chains`. Its `root_kind` and
+`root_target` describe what is directly below the bottom item. Then make the
+per-subject decisions agree exactly with that order. The deterministic compiler
+uses the ordered chain to prevent an accidental reversal while translating
+visual order into support arrows. Every `top_to_bottom` item must come from
+`subjects_to_review`: never put a rack, table, fixture, or unreviewed object in
+that list—use it as `root_target` instead. If fewer than two reviewed subjects
+belong to the same vertical stack, return no chain for that stack. Do not list a
+horizontal row as a stack. Containment is not a support stack: never put an
+object and the bowl, cup, pot, drawer, or other container that contains it in
+`ordered_support_chains`; report that relation only as `inside`.
+
+An upright rack supports each item through its own slot or contact bars.
+Side-by-side or front-to-back plates/books in different rack slots do not
+support one another, even when their silhouettes overlap in the 2-D image or
+one appears slightly higher. `in front of`, `behind`, projected overlap, and
+mere adjacency are not support evidence. A movable-on-movable stack requires a
+gravity-bearing contact: the upper object's lower face rests on the lower
+object's upper face.
+
+Map an unmodeled thin covering such as cloth or paper to the represented support
+beneath it. If the roster contains a table and objects rest on its horizontal
+working surface, select that table, not `floor_support`. Use `floor_support`
+only for clear contact with an actual room floor/ground plane, not as a fallback
+for an uncertain table.
+
+For a resolved decision, confidence must reflect the selected parent. Include
+every visually plausible competing parent in `alternatives`; the deterministic
+acceptance gate requires the selected confidence to exceed the best alternative
+by at least 0.20. Do not inflate confidence to pass the gate.
+
+The old symbolic roster may omit a visibly obvious fixed support/container. In
+that case, `added_fixtures` may introduce only a fixed entity whose type is in
+`allowed_new_fixture_types`, with a new collision-free lowercase ID and concrete
+visual evidence. Do not add movable task objects. A selected decision may use
+that new fixture as its target.
+First match every visible fixture to existing roster entries by type and scene
+role. You may add a fixture only when its fixture type is entirely absent from
+the roster; a color or descriptive-name difference never justifies duplicating
+an existing typed fixture. The `allowed_new_fixture_types` list has already had
+all represented fixture types removed: if a type is not literally in that list,
+`added_fixtures` must not contain it. The fixture itself must have visible,
+spatially bounded pixels. Never infer an invisible rack, shelf, or support from
+the neatness, stability, or alignment of a stack.
+
+Return exactly one decision for every requested subject and no other subject.
+Use visual evidence, not hidden reasoning or task usefulness.
+
+Input:
+{
+  "allowed_new_fixture_types": [],
+  "entity_roster": [
+    {
+      "object_id": "robot",
+      "type_predicates": []
+    },
+    {
+      "object_id": "table",
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "object_id": "drawer_green",
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "object_id": "drawer_orange",
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "object_id": "rack",
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "object_id": "bowl_orange",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "bowl_yellow",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "bowl_white",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "bowl_green",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "block_yellow",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_purple",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_green",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_red",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_orange",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_blue",
+      "type_predicates": []
+    }
+  ],
+  "physical_parent_kinds": [
+    "direct_support",
+    "inside",
+    "held",
+    "floor_support"
+  ],
+  "schema_version": "unidomain-physical-review-input-v1",
+  "subjects_to_review": [
+    "block_blue",
+    "block_green",
+    "block_orange",
+    "block_purple",
+    "block_red",
+    "block_yellow"
+  ]
+}
+
+Return exactly one JSON object matching this schema. Do not use Markdown and do
+not add fields:
+{
+  "$defs": {
+    "AddedFixture": {
+      "additionalProperties": false,
+      "description": "A high-confidence fixed support visibly present but absent from the roster.",
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "type_predicate": {
+          "type": "string"
+        },
+        "visible_evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_id",
+        "type_predicate",
+        "confidence",
+        "visible_evidence"
+      ],
+      "type": "object"
+    },
+    "DirectLocationDecision": {
+      "additionalProperties": false,
+      "description": "One complete direct-parent decision for a requested source entity.",
+      "properties": {
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/LocationAlternative"
+          },
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "direct_support",
+                "inside",
+                "held",
+                "floor_support"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "ambiguous",
+            "not_visible"
+          ],
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "visible_evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "status",
+        "confidence",
+        "visible_evidence"
+      ],
+      "type": "object"
+    },
+    "LocationAlternative": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "direct_support",
+            "inside",
+            "held",
+            "floor_support"
+          ],
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "visible_evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "confidence",
+        "visible_evidence"
+      ],
+      "type": "object"
+    },
+    "OrderedSupportChain": {
+      "additionalProperties": false,
+      "description": "A visually read support path, listed in canonical top-to-bottom order.",
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "root_kind": {
+          "enum": [
+            "direct_support",
+            "floor_support"
+          ],
+          "type": "string"
+        },
+        "root_target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "top_to_bottom": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "type": "array"
+        },
+        "visible_evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "top_to_bottom",
+        "root_kind",
+        "confidence",
+        "visible_evidence"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Full direct-location reconstruction for every requested subject.",
+  "properties": {
+    "added_fixtures": {
+      "items": {
+        "$ref": "#/$defs/AddedFixture"
+      },
+      "type": "array"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/DirectLocationDecision"
+      },
+      "type": "array"
+    },
+    "ordered_support_chains": {
+      "items": {
+        "$ref": "#/$defs/OrderedSupportChain"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "unidomain-physical-state-review-v1",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "decisions"
+  ],
+  "type": "object"
+}

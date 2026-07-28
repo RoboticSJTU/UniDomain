@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+build/
+dist/
+*.egg-info/
+
+# Fresh online runs are local artifacts. Curated, audited result bundles under
+# results/ remain versioned.
+results/*_clean_*/

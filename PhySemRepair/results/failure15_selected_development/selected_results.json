@@ -1,0 +1,169 @@
+{
+  "schema_version": "physemrepair-selected-development-results-v1",
+  "audit_date": "2026-07-27",
+  "aggregation_type": "selected_development_attempts",
+  "clean_run": false,
+  "claim_scope": "selected_development_acceptance_and_certificate_results_not_a_clean_single_run_and_not_robot_execution_success",
+  "aggregation_note": "This file aggregates the authoritative development attempt for each task. It must not be reported as a clean end-to-end rerun.",
+  "historical_gate_v1": {
+    "task_count": 15,
+    "accepted_count": 4,
+    "acceptance_rate": 0.26666666666666666,
+    "total_extra_vlm_calls": 27,
+    "source_note": "Legacy comparison only; its source run is intentionally not included in this standalone bundle."
+  },
+  "physemrepair_selected_development_results": {
+    "task_count": 15,
+    "accepted_count": 14,
+    "acceptance_rate": 0.9333333333333333,
+    "abstained_count": 1,
+    "total_extra_vlm_calls": 26,
+    "call_accounting_note": "Counts the authoritative selected attempt for each task and excludes development/debugging retries.",
+    "tasks": [
+      {
+        "task_id": "Desktop-16",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "replan_only",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 0
+      },
+      {
+        "task_id": "Desktop-17",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "replan_only",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 0
+      },
+      {
+        "task_id": "Desktop-18",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "replan_only",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 0
+      },
+      {
+        "task_id": "Desktop-19",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "replan_only",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 0
+      },
+      {
+        "task_id": "Desktop-20",
+        "attempt": 1,
+        "accepted": false,
+        "repair_route": "targeted_joint_review",
+        "disposition": "goal_review_abstained_after_three_attempts",
+        "extra_vlm_calls": 3
+      },
+      {
+        "task_id": "Kitchen-12",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "targeted_physical_review",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 5
+      },
+      {
+        "task_id": "Kitchen-13",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "passthrough",
+        "disposition": "verified_exact_passthrough",
+        "extra_vlm_calls": 0
+      },
+      {
+        "task_id": "Combination-8",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "passthrough",
+        "disposition": "verified_exact_passthrough",
+        "extra_vlm_calls": 0
+      },
+      {
+        "task_id": "Combination-16",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "targeted_physical_review",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 3
+      },
+      {
+        "task_id": "Combination-18",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "targeted_physical_review",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 4
+      },
+      {
+        "task_id": "Combination-19",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "targeted_physical_review",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 3
+      },
+      {
+        "task_id": "Combination-36",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "targeted_physical_review",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 2
+      },
+      {
+        "task_id": "Combination-38",
+        "attempt": 3,
+        "accepted": true,
+        "repair_route": "targeted_physical_review",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 2
+      },
+      {
+        "task_id": "Combination-39",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "targeted_physical_review",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 2
+      },
+      {
+        "task_id": "Combination-40",
+        "attempt": 1,
+        "accepted": true,
+        "repair_route": "replan_only",
+        "disposition": "verified_guarded_replan",
+        "extra_vlm_calls": 2
+      }
+    ]
+  },
+  "frozen_all100_route_audit": {
+    "scope": "routing_only_not_success_rate",
+    "all100": {
+      "passthrough": 72,
+      "deterministic_goal_repair": 3,
+      "targeted_physical_review": 13,
+      "targeted_joint_review": 3,
+      "replan_only": 9
+    },
+    "known_success85": {
+      "passthrough": 68,
+      "deterministic_goal_repair": 3,
+      "targeted_physical_review": 9,
+      "targeted_joint_review": 1,
+      "replan_only": 4
+    }
+  },
+  "source_workspace_verification": {
+    "scope": "verification_recorded when the selected development attempts were produced",
+    "tests_passed": 465,
+    "tests_skipped": 3,
+    "ruff": "PASS",
+    "git_diff_check": "PASS"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "agent_response": {
+    "path": "attempt_01_agent_response.txt",
+    "sha256": "9adae229395885e0cdf43ce8574ca36d508c6968449a1744cd90c499f060687b"
+  },
+  "attempt": 1,
+  "attempt_prompt": {
+    "path": "attempt_01_prompt.txt",
+    "sha256": "7691b1929cbebd4ea11a7e542f0050aac0f6d760a834da423633511f9f88ccc6"
+  },
+  "latency_seconds": 9.15827868,
+  "status": "semantic_error",
+  "validated_candidate": {
+    "path": "attempt_01_validated_candidate.json",
+    "sha256": "8df3d9c60ed205785afed03b5d74450f5cb47e4792e0fd996850694d5ac565e7"
+  },
+  "validation_error_count": 1,
+  "validation_feedback": [
+    "direct-support evidence places subject below its selected target: red_plate"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": "physemrepair-human-adjudication-v1",
+  "review_date": "2026-07-28",
+  "reviewer": "user",
+  "scope": "Human correction of selected gate-v2 outputs plus provenance-bound historical alternatives",
+  "selected_gate_v2_summary_after_review": {
+    "machine_published": 14,
+    "confirmed_false_positive": 3,
+    "no_published_plan": 1,
+    "remaining_not_overturned": 11,
+    "clean_run": false
+  },
+  "reporting_warning": "The historical alternatives below come from different protocols and must not be presented as one clean-run accuracy.",
+  "tasks": [
+    {
+      "task_id": "Combination-18",
+      "selected_output_verdict": "INCORRECT",
+      "reason": "The red plate is on the right rack, but the selected reconstruction binds it to left_rack.",
+      "human_truth": {
+        "remove": [
+          "(on_rack red_plate left_rack)"
+        ],
+        "add": [
+          "(rack right_rack)",
+          "(on_table right_rack table)",
+          "(on_rack red_plate right_rack)"
+        ]
+      },
+      "historical_correct_alternative": {
+        "protocol": "week5 live_failure15_v8 task_10",
+        "problem_source": "outputs/online_repair/week5_v1/live_failure15_v8/task_10/accepted_problem.pddl",
+        "problem_sha256": "75ffac810584069223e32bc0ead121f09ac4f9353002276aff657abfc39876bb",
+        "plan_source": "outputs/online_repair/week5_v1/live_failure15_v8/task_10/accepted_plan.txt",
+        "plan_sha256": "a006a829e4f3b5ddf8a552741fb8df4402ad0f70af516b33884b4064408f6aaa",
+        "packaged_problem": "Combination-18/correct_problem.pddl",
+        "packaged_plan": "Combination-18/correct_plan.txt",
+        "verdict": "CORRECT"
+      }
+    },
+    {
+      "task_id": "Combination-38",
+      "selected_output_verdict": "INCORRECT",
+      "reason": "The two block-tower bases are on the table, not on top of the green drawer.",
+      "human_truth": {
+        "remove": [
+          "(on block_green drawer_green)",
+          "(on block_blue drawer_green)"
+        ],
+        "add": [
+          "(on_table block_green table)",
+          "(on_table block_blue table)"
+        ]
+      },
+      "historical_correct_alternative": {
+        "protocol": "week5 live_failure15_v8 task_13",
+        "problem_source": "outputs/online_repair/week5_v1/live_failure15_v8/task_13/accepted_problem.pddl",
+        "problem_sha256": "9f7055aa0741a031c6124b213f310267570e6233fc8ed6a6a70ffbe98ff79554",
+        "plan_source": "outputs/online_repair/week5_v1/live_failure15_v8/task_13/accepted_plan.txt",
+        "plan_sha256": "dacb4da7282fe6fa6fea1ab03ba6ae32fb4ce2379061a3c654e33136a7ee1729",
+        "packaged_problem": "Combination-38/correct_problem.pddl",
+        "packaged_plan": "Combination-38/correct_plan.txt",
+        "verdict": "CORRECT"
+      }
+    },
+    {
+      "task_id": "Combination-39",
+      "selected_output_verdict": "INCORRECT",
+      "reason": "The two block-tower bases are on the table; the selected reconstruction incorrectly emits on_floor.",
+      "human_truth": {
+        "remove": [
+          "(on_floor block_green)",
+          "(on_floor block_blue)"
+        ],
+        "add": [
+          "(on_table block_green table)",
+          "(on_table block_blue table)"
+        ]
+      },
+      "historical_correct_alternative": {
+        "protocol": "week5 live_failure15_v8 task_14",
+        "problem_source": "outputs/online_repair/week5_v1/live_failure15_v8/task_14/accepted_problem.pddl",
+        "problem_sha256": "5dbafd3460e466d54b443d9a08619a7dd4dcba9f075d7906445316b9bf13fd43",
+        "plan_source": "outputs/online_repair/week5_v1/live_failure15_v8/task_14/accepted_plan.txt",
+        "plan_sha256": "77d2e1c68d29e8b27ee1db2cc86d82fcc456b0d014828958a15da1eacc453680",
+        "packaged_problem": "Combination-39/correct_problem.pddl",
+        "packaged_plan": "Combination-39/correct_plan.txt",
+        "verdict": "CORRECT"
+      }
+    },
+    {
+      "task_id": "Desktop-20",
+      "selected_output_verdict": "NO_PUBLISHED_PLAN",
+      "reason": "The selected gate-v2 attempt exhausted ambiguous title-ID goal grounding, but this was not the only historical result.",
+      "historical_correct_alternative": {
+        "protocol": "week10 full100_frozen_week4_gpt41_v2 full_week4",
+        "model": "gpt-4.1",
+        "problem_source": "outputs/online_repair/week10_v1/full100_frozen_week4_gpt41_v2/tasks/Desktop-20/attempt_001/full_week4/problem.json",
+        "problem_sha256": "111065014813a2ff9c64eafd4eaba597afeb07549fed42f7380d7bddb73c58ff",
+        "plan_source": "outputs/online_repair/week10_v1/full100_frozen_week4_gpt41_v2/tasks/Desktop-20/attempt_001/solution.txt",
+        "plan_sha256": "6831e524f2e3fc7c782441da91feb15b095f87825073776e7cf5515921c11c5f",
+        "packaged_problem": "Desktop-20/correct_problem.json",
+        "packaged_plan": "Desktop-20/correct_plan.txt",
+        "extra_vlm_calls": {
+          "goal_review": 1,
+          "physical_review": 1,
+          "total": 2
+        },
+        "verdict": "CORRECT",
+        "evidence_caveat": "The goal-review prose misnames one printed title, while the physical review and final color-ID plan agree with the human judgment."
+      }
+    }
+  ]
+}

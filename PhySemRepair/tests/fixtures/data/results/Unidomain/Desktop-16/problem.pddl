@@ -1,0 +1,27 @@
+(define (problem problem_name)
+       (:domain domain_name)
+       (:objects
+			robot1 drawer_yellow book_white rack1 drawer_pink table1 book_pink tissue1
+       )
+       (:init
+			(on_rack book_white rack1)
+			(not (is_open drawer_pink))
+			(hand_free robot1)
+			(clear tissue1)
+			(clear drawer_yellow)
+			(table table1)
+			(drawer drawer_pink)
+			(rack rack1)
+			(clear table1)
+			(not (is_open drawer_yellow))
+			(clear book_white)
+			(clear book_pink)
+			(drawer drawer_yellow)
+			(in_drawer tissue1 drawer_yellow)
+			(clear drawer_pink)
+			(on_rack book_pink rack1)
+       )
+       (:goal
+            (and (on_table tissue1 table1) (on book_white book_pink))
+       )
+)

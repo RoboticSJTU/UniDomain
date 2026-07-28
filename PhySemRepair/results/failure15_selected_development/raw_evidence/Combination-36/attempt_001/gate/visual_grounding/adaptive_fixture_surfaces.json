@@ -1,0 +1,39 @@
+{
+  "blockers": [
+    "rack: No long, thin, locally contrasted horizontal rack rail survived the global proposal policy."
+  ],
+  "config_sha256": "14741c94bdd7dcb29ca1282f70bba6aa33cf2ad6da0e2dc9fb3b794c37549717",
+  "diagnostics": [
+    {
+      "accepted_segment_count": 0,
+      "candidate_band_count": 2,
+      "dark_pixel_fraction": 0.2678672556348397,
+      "explanation": "No long, thin, locally contrasted horizontal rack rail survived the global proposal policy.",
+      "gray_dynamic_range": 0.7333333333333334,
+      "object_id": "rack",
+      "otsu_threshold": 0.470703125,
+      "rejected_band_counts": {
+        "insufficient_dark_fill": 0,
+        "insufficient_local_contrast": 0,
+        "too_thick": 2
+      },
+      "status": "NO_EVIDENCE"
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "65874fe759bcefb960844c55748cf1af37be21fc059dff98a92d41ddf6a54c86",
+    "width": 1920
+  },
+  "producer": "numpy-pillow-adaptive-fixture-surfaces-v1",
+  "proposals": [
+    {
+      "object_id": "rack",
+      "status": "NO_EVIDENCE",
+      "support_surfaces": []
+    }
+  ],
+  "schema_version": "unidomain-adaptive-fixture-surfaces-v1",
+  "status": "ABSTAINED"
+}

@@ -1,0 +1,402 @@
+{
+    "BlockWorld-1": {
+        "path": "BlockWorld/task_1.jpg",
+        "instruction": "Arrange all blocks in a single stack (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "BlockWorld-2": {
+        "path": "BlockWorld/task_2.jpg",
+        "instruction": "Arrange all blocks in a single stack (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "BlockWorld-3": {
+        "path": "BlockWorld/task_3.jpg",
+        "instruction": "Arrange all blocks in a single stack (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "BlockWorld-4": {
+        "path": "BlockWorld/task_4.jpg",
+        "instruction": "Arrange all blocks in a single stack (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "BlockWorld-5": {
+        "path": "BlockWorld/task_5.jpg",
+        "instruction": "Arrange all blocks in a single stack (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "BlockWorld-6": {
+        "path": "BlockWorld/task_6.jpg",
+        "instruction": "Arrange all blocks into two separate stacks on the table. The first stack should have blocks 1, 3, 5, and 7 in order from top to bottom. The second stack should have blocks 2, 4, 6, and 8 in order from top to bottom."
+    },
+    "BlockWorld-7": {
+        "path": "BlockWorld/task_7.jpg",
+        "instruction": "Arrange all blocks into two separate stacks on the table. The first stack should have blocks 1, 3, 5, and 7 in order from top to bottom. The second stack should have blocks 2, 4, 6, and 8 in order from top to bottom."
+    },
+    "BlockWorld-8": {
+        "path": "BlockWorld/task_8.jpg",
+        "instruction": "Arrange all blocks into two separate stacks on the table. The first stack should have blocks 1, 3, 5, and 7 in order from top to bottom. The second stack should have blocks 2, 4, 6, and 8 in order from top to bottom."
+    },
+    "BlockWorld-9": {
+        "path": "BlockWorld/task_9.jpg",
+        "instruction": "Arrange all blocks into two separate stacks on the table. The first stack should have blocks 1, 3, 5, and 7 in order from top to bottom. The second stack should have blocks 2, 4, 6, and 8 in order from top to bottom."
+    },
+    "BlockWorld-10": {
+        "path": "BlockWorld/task_10.jpg",
+        "instruction": "Arrange all blocks into two separate stacks on the table. The first stack should have blocks 1, 3, 5, and 7 in order from top to bottom. The second stack should have blocks 2, 4, 6, and 8 in order from top to bottom."
+    },
+    "BlockWorld-11": {
+        "path": "BlockWorld/task_11.jpg",
+        "instruction": "Arrange all blocks in a single stack (top to bottom): purple, orange, blue, green, yellow, red."
+    },
+    "BlockWorld-12": {
+        "path": "BlockWorld/task_12.jpg",
+        "instruction": "Arrange all blocks in a single stack (top to bottom): purple, orange, blue, green, yellow, red."
+    },
+    "BlockWorld-13": {
+        "path": "BlockWorld/task_13.jpg",
+        "instruction": "Arrange all blocks in a single stack (top to bottom): purple, orange, blue, green, yellow, red."
+    },
+    "BlockWorld-14": {
+        "path": "BlockWorld/task_14.jpg",
+        "instruction": "Arrange all blocks in a single stack (top to bottom): purple, orange, blue, green, yellow, red."
+    },
+    "BlockWorld-15": {
+        "path": "BlockWorld/task_15.jpg",
+        "instruction": "Arrange all blocks in a single stack (top to bottom): purple, orange, blue, green, yellow, red."
+    },
+    "BlockWorld-16": {
+        "path": "BlockWorld/task_16.jpg",
+        "instruction": "Arrange all blcoks into two separate stacks on the table. The first stack should have blocks green, red, blue, and yellow in order from top to bottom. The second stack should have blocks 1, 2, 3, and 4 in order from top to bottom."
+    },
+    "BlockWorld-17": {
+        "path": "BlockWorld/task_17.jpg",
+        "instruction": "Arrange all blcoks into two separate stacks on the table. The first stack should have blocks green, red, blue, and yellow in order from top to bottom. The second stack should have blocks 1, 2, 3, and 4 in order from top to bottom."
+    },
+    "BlockWorld-18": {
+        "path": "BlockWorld/task_18.jpg",
+        "instruction": "Arrange all blcoks into two separate stacks on the table. The first stack should have blocks green, red, blue, and yellow in order from top to bottom. The second stack should have blocks 1, 2, 3, and 4 in order from top to bottom."
+    },
+    "BlockWorld-19": {
+        "path": "BlockWorld/task_19.jpg",
+        "instruction": "Arrange all blcoks into two separate stacks on the table. The first stack should have blocks green, red, blue, and yellow in order from top to bottom. The second stack should have blocks 1, 2, 3, and 4 in order from top to bottom."
+    },
+    "BlockWorld-20": {
+        "path": "BlockWorld/task_20.jpg",
+        "instruction": "Arrange all blcoks into two separate stacks on the table. The first stack should have blocks green, red, blue, and yellow in order from top to bottom. The second stack should have blocks 1, 2, 3, and 4 in order from top to bottom."
+    },
+    "Desktop-1": {
+        "path": "Desktop/task_1.jpg",
+        "instruction": "There is a block in the green drawer. Please put it on the table, push it and put it in the yellow drawer."
+    },
+    "Desktop-2": {
+        "path": "Desktop/task_2.jpg",
+        "instruction": "There is a block in the green drawer. Please put it on the table, push it and put it in the orange drawer."
+    },
+    "Desktop-3": {
+        "path": "Desktop/task_3.jpg",
+        "instruction": "There is a block in the green drawer. Please put it on the table, push it and put it in the orange drawer."
+    },
+    "Desktop-4": {
+        "path": "Desktop/task_4.jpg",
+        "instruction": "There is a block in the green drawer. Please put it on the table, push it and put it in the orange drawer."
+    },
+    "Desktop-5": {
+        "path": "Desktop/task_5.jpg",
+        "instruction": "There is a block in the green drawer. Please put it on the table, push it and put it in the orange drawer."
+    },
+    "Desktop-6": {
+        "path": "Desktop/task_6.jpg",
+        "instruction": "There is an unfolded towel in the yellow drawer. Please use it to wipe the table and fold it on the table."
+    },
+    "Desktop-7": {
+        "path": "Desktop/task_7.jpg",
+        "instruction": "There is an unfolded towel in the green drawer. Please use it to wipe the table and fold it on the table."
+    },
+    "Desktop-8": {
+        "path": "Desktop/task_8.jpg",
+        "instruction": "There is an unfolded towel in the orange drawer. Please use it to wipe the table and fold it on the table."
+    },
+    "Desktop-9": {
+        "path": "Desktop/task_9.jpg",
+        "instruction": "There is an unfolded towel in the orange drawer. Please use it to wipe the table and fold it on the table."
+    },
+    "Desktop-10": {
+        "path": "Desktop/task_10.jpg",
+        "instruction": "There is an unfolded towel in the green drawer. Please use it to wipe the table and fold it on the table."
+    },
+    "Desktop-11": {
+        "path": "Desktop/task_11.jpg",
+        "instruction": "There is a paper in the orange drawer. There is a towel in the yellow drawer. Please scrunch the paper on the table and wipe the table."
+    },
+    "Desktop-12": {
+        "path": "Desktop/task_12.jpg",
+        "instruction": "There is a paper in the orange drawer. There is a towel in the yellow drawer. Please scrunch the paper on the table and wipe the table."
+    },
+    "Desktop-13": {
+        "path": "Desktop/task_13.jpg",
+        "instruction": "There is a paper in the orange drawer. There is a towel in the yellow drawer. Please scrunch the paper on the table and wipe the table."
+    },
+    "Desktop-14": {
+        "path": "Desktop/task_14.jpg",
+        "instruction": "There is a paper in the orange drawer. There is a towel in the green drawer. Please scrunch the paper on the table and wipe the table."
+    },
+    "Desktop-15": {
+        "path": "Desktop/task_15.jpg",
+        "instruction": "There is a paper in the yellow drawer. There is a towel in the green drawer. Please scrunch the paper on the table and wipe the table."
+    },
+    "Desktop-16": {
+        "path": "Desktop/task_16.jpg",
+        "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book."
+    },
+    "Desktop-17": {
+        "path": "Desktop/task_17.jpg",
+        "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book."
+    },
+    "Desktop-18": {
+        "path": "Desktop/task_18.jpg",
+        "instruction": "There is a tissue in the green drawer. Put it on the table and put the white book on the pink book."
+    },
+    "Desktop-19": {
+        "path": "Desktop/task_19.jpg",
+        "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book."
+    },
+    "Desktop-20": {
+        "path": "Desktop/task_20.jpg",
+        "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book."
+    },
+    "Kitchen-1": {
+        "path": "Kitchen/task_1.jpg",
+        "instruction": "Take the egg out of the pot and put it in the bowl. Take the corn out of the pot and put it on the table."
+    },
+    "Kitchen-2": {
+        "path": "Kitchen/task_2.jpg",
+        "instruction": "Take the lotus root out of the pot and put it in the bowl. Take the vegetable out of the pot and put it on the table."
+    },
+    "Kitchen-3": {
+        "path": "Kitchen/task_3.jpg",
+        "instruction": "Take the egg out of the pot and put it in the bowl. Take the vegetable out of the pot and put it on the table."
+    },
+    "Kitchen-4": {
+        "path": "Kitchen/task_4.jpg",
+        "instruction": "Take the egg out of the pot and put it in the bowl. Take the vegetable out of the pot and put it on the table."
+    },
+    "Kitchen-5": {
+        "path": "Kitchen/task_5.jpg",
+        "instruction": "Take the egg out of the pot and put it in the left bowl. Take the vegetable out of the pot and put it on the right bowl."
+    },
+    "Kitchen-6": {
+        "path": "Kitchen/task_6.jpg",
+        "instruction": "There is a spoon in the cup. Please stir the two bowls and then put the spoon back in the cup."
+    },
+    "Kitchen-7": {
+        "path": "Kitchen/task_7.jpg",
+        "instruction": "There is a spoon in the cup. Please stir the two bowls and then put the spoon back in the cup."
+    },
+    "Kitchen-8": {
+        "path": "Kitchen/task_8.jpg",
+        "instruction": "There is a spoon in the cup. Please stir the three bowls and then put the spoon back in the cup."
+    },
+    "Kitchen-9": {
+        "path": "Kitchen/task_9.jpg",
+        "instruction": "There is a spoon in the cup. Please stir the two bowls and then put the spoon in the right cup."
+    },
+    "Kitchen-10": {
+        "path": "Kitchen/task_10.jpg",
+        "instruction": "There is a spoon in the cup. Please stir the two bowls and then put the spoon in the left cup."
+    },
+    "Kitchen-11": {
+        "path": "Kitchen/task_11.jpg",
+        "instruction": "There are an egg and a corn in the bowl. Put the egg on the yellow plate and put the corn on the pink plate."
+    },
+    "Kitchen-12": {
+        "path": "Kitchen/task_12.jpg",
+        "instruction": "There are a walnut and a jujube in the bowl. Put the jujube on the red plate and put the walnut on the orange plate."
+    },
+    "Kitchen-13": {
+        "path": "Kitchen/task_13.jpg",
+        "instruction": "There are a jujube and a corn in the bowl. Put the jujube on the red plate and put the corn on the blue plate."
+    },
+    "Kitchen-14": {
+        "path": "Kitchen/task_14.jpg",
+        "instruction": "There is a jujube in the blue bowl. There is a corn in the pink bowl. Put the jujube on the red plate and put the corn on the orange plate."
+    },
+    "Kitchen-15": {
+        "path": "Kitchen/task_15.jpg",
+        "instruction": "There is a jujube in the blue bowl. There is a corn in the pink bowl. Put the jujube on the red plate and put the corn on the white plate."
+    },
+    "Kitchen-16": {
+        "path": "Kitchen/task_16.jpg",
+        "instruction": "Put the corn in the orange bowl. And put the red plate on the rack."
+    },
+    "Kitchen-17": {
+        "path": "Kitchen/task_17.jpg",
+        "instruction": "Put the jujube in the green bowl. And put the orange plate on the rack."
+    },
+    "Kitchen-18": {
+        "path": "Kitchen/task_18.jpg",
+        "instruction": "Put the jujube in the pink bowl. And put the orange plate on the rack."
+    },
+    "Kitchen-19": {
+        "path": "Kitchen/task_19.jpg",
+        "instruction": "Put the jujube in the green bowl. And put the white plate on the rack."
+    },
+    "Kitchen-20": {
+        "path": "Kitchen/task_20.jpg",
+        "instruction": "Put the jujube in the yellow bowl. And put the white plate on the rack."
+    },
+    "Combination-1": {
+        "path": "Combination/task_1.jpg",
+        "instruction": "Put block 8 in the drawer, and arrange other blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7."
+    },
+    "Combination-2": {
+        "path": "Combination/task_2.jpg",
+        "instruction": "Put block 8 in the drawer, and arrange other blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7."
+    },
+    "Combination-3": {
+        "path": "Combination/task_3.jpg",
+        "instruction": "Put block 8 in the drawer, and arrange other blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7."
+    },
+    "Combination-4": {
+        "path": "Combination/task_4.jpg",
+        "instruction": "Put block 8 in the drawer, and arrange other blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7."
+    },
+    "Combination-5": {
+        "path": "Combination/task_5.jpg",
+        "instruction": "Put block 8 in the drawer, and arrange other blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7."
+    },
+    "Combination-6": {
+        "path": "Combination/task_6.jpg",
+        "instruction": "Block 8 is in the drawer. Arrange all blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "Combination-7": {
+        "path": "Combination/task_7.jpg",
+        "instruction": "Block 8 is in the drawer. Arrange all blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "Combination-8": {
+        "path": "Combination/task_8.jpg",
+        "instruction": "Block 8 is in the drawer. Arrange all blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "Combination-9": {
+        "path": "Combination/task_9.jpg",
+        "instruction": "Block 8 is in the drawer. Arrange all blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "Combination-10": {
+        "path": "Combination/task_10.jpg",
+        "instruction": "Block 8 is in the drawer. Arrange all blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8."
+    },
+    "Combination-11": {
+        "path": "Combination/task_11.jpg",
+        "instruction": "There are a spoon, a tissue, an orange block in the green drawer. Stir the bowl and put the spoon in the cup, put the orange block into the orange drawer, wipe the bowl and scrunch the tissue on the table."
+    },
+    "Combination-12": {
+        "path": "Combination/task_12.jpg",
+        "instruction": "There are a spoon, a tissue, an orange block in the green drawer. Stir the bowl and put the spoon in the cup, put the orange block into the yellow drawer, wipe the bowl and scrunch the tissue on the table."
+    },
+    "Combination-13": {
+        "path": "Combination/task_13.jpg",
+        "instruction": "There are a spoon, a tissue, an orange block in the green drawer. Stir the bowl and put the spoon in the cup, put the orange block into the yellow drawer, wipe the bowl and scrunch the tissue on the table."
+    },
+    "Combination-14": {
+        "path": "Combination/task_14.jpg",
+        "instruction": "There are a spoon, a tissue, an orange block in the green drawer. Stir the bowl and put the spoon in the cup, put the orange block into the orange drawer, wipe the bowl and scrunch the tissue on the table."
+    },
+    "Combination-15": {
+        "path": "Combination/task_15.jpg",
+        "instruction": "There are a spoon, a tissue, an orange block in the green drawer. Stir the bowl and put the spoon in the cup, put the orange block into the orange drawer, wipe the bowl and scrunch the tissue on the table."
+    },
+    "Combination-16": {
+        "path": "Combination/task_16.jpg",
+        "instruction": "There is an egg in the blue bowl. Put the egg on the red plate and put the yellow book on the left rack."
+    },
+    "Combination-17": {
+        "path": "Combination/task_17.jpg",
+        "instruction": "There is a corn in the green bowl. Put the corn on the red plate and put the yellow book on the left rack."
+    },
+    "Combination-18": {
+        "path": "Combination/task_18.jpg",
+        "instruction": "There is a corn in the green bowl. Put the corn on the red plate and put the white book on the left rack."
+    },
+    "Combination-19": {
+        "path": "Combination/task_19.jpg",
+        "instruction": "There is a corn in the green bowl. Put the corn on the yellow plate and put the white book on the left rack."
+    },
+    "Combination-20": {
+        "path": "Combination/task_20.jpg",
+        "instruction": "There is a corn in the green bowl. Put the corn on the yellow plate and put the white book on the left rack."
+    },
+    "Combination-21": {
+        "path": "Combination/task_21.jpg",
+        "instruction": "There is an egg in the orange drawer. There is a corn in the green drawer. Put the egg on the orange plate and put the corn on the green plate."
+    },
+    "Combination-22": {
+        "path": "Combination/task_22.jpg",
+        "instruction": "There is an egg in the orange drawer. There is a corn in the green drawer. Put the egg on the orange plate and put the corn on the green plate."
+    },
+    "Combination-23": {
+        "path": "Combination/task_23.jpg",
+        "instruction": "There is an egg in the orange drawer. There is a corn in the green drawer. Put the egg on the red plate and put the corn on the green plate."
+    },
+    "Combination-24": {
+        "path": "Combination/task_24.jpg",
+        "instruction": "There is an egg in the orange drawer. There is a corn in the green drawer. Put the egg on the red plate and put the corn on the green plate."
+    },
+    "Combination-25": {
+        "path": "Combination/task_25.jpg",
+        "instruction": "There is an egg in the orange drawer. There is a corn in the green drawer. Put the egg on the red plate and put the corn on the white plate."
+    },
+    "Combination-26": {
+        "path": "Combination/task_26.jpg",
+        "instruction": "There are a walnut, a vegetable and a purple block in the green drawer. Put the block on the table, put the walnut in the bowl, put the vegetable on the plate and close the green drawer."
+    },
+    "Combination-27": {
+        "path": "Combination/task_27.jpg",
+        "instruction": "There are a walnut, a vegetable and a yellow block in the orange drawer. Put the block on the table, put the walnut in the bowl, put the vegetable on the plate and close the orange drawer."
+    },
+    "Combination-28": {
+        "path": "Combination/task_28.jpg",
+        "instruction": "There are a corn, a jujube and a yellow block in the orange drawer. Put the block on the table, put the jujube in the bowl, put the corn on the plate and close the orange drawer."
+    },
+    "Combination-29": {
+        "path": "Combination/task_29.jpg",
+        "instruction": "There are a jujube, a vegetable and a red block in the orange drawer. Put the block on the table, put the jujube in the bowl, put the vegetable on the plate and close the orange drawer."
+    },
+    "Combination-30": {
+        "path": "Combination/task_30.jpg",
+        "instruction": "There are a jujube, a vegetable and a blue block in the orange drawer. Put the block on the table, put the jujube in the bowl, put the vegetable on the plate and close the orange drawer."
+    },
+    "Combination-31": {
+        "path": "Combination/task_31.jpg",
+        "instruction": "There is an unfolded towel in the yellow drawer. Wipe the table, wipe the bowl, and fold the towel on the table. Push the purple block, silde the blue block and press the white remote."
+    },
+    "Combination-32": {
+        "path": "Combination/task_32.jpg",
+        "instruction": "There is an unfolded towel in the orange drawer. Wipe the table, wipe the bowl, and fold the towel on the table. Push the orange block, silde the yellow block and press the white remote."
+    },
+    "Combination-33": {
+        "path": "Combination/task_33.jpg",
+        "instruction": "There is an unfolded towel in the orange drawer. Wipe the table, wipe the bowl, and fold the towel on the table. Push the purple block, silde the yellow block and press the white remote."
+    },
+    "Combination-34": {
+        "path": "Combination/task_34.jpg",
+        "instruction": "There is an unfolded towel in the yellow drawer. Wipe the table, wipe the bowl, and fold the towel on the table. Push the yellow block, silde the orange block and press the white remote."
+    },
+    "Combination-35": {
+        "path": "Combination/task_35.jpg",
+        "instruction": "There is an unfolded towel in the yellow drawer. Wipe the table, wipe the bowl, and fold the towel on the table. Push the purple block, silde the yellow block and press the white remote."
+    },
+    "Combination-36": {
+        "path": "Combination/task_36.jpg",
+        "instruction": "Put all blocks in the yellow drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green."
+    },
+    "Combination-37": {
+        "path": "Combination/task_37.jpg",
+        "instruction": "Put all blocks in the orange drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green."
+    },
+    "Combination-38": {
+        "path": "Combination/task_38.jpg",
+        "instruction": "Put all blocks in the green drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green."
+    },
+    "Combination-39": {
+        "path": "Combination/task_39.jpg",
+        "instruction": "Put all blocks in the green drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green."
+    },
+    "Combination-40": {
+        "path": "Combination/task_40.jpg",
+        "instruction": "Put all blocks in the yellow drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green."
+    }
+}

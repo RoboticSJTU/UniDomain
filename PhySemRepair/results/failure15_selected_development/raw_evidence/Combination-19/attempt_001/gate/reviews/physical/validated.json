@@ -1,0 +1,16 @@
+{
+  "added_fixtures": [],
+  "decisions": [
+    {
+      "alternatives": [],
+      "confidence": 0.95,
+      "kind": "direct_support",
+      "status": "resolved",
+      "subject": "yellow_plate",
+      "target": "plate_rack",
+      "visible_evidence": "The yellow plate is vertically upright and visibly inserted into a slot of the black plate rack, with its lower edge resting in direct contact with the rack's support bars. No other object is immediately below or supporting the plate."
+    }
+  ],
+  "ordered_support_chains": [],
+  "schema_version": "unidomain-physical-state-review-v1"
+}

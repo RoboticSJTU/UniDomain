@@ -1,0 +1,7 @@
+{
+  "facts": [],
+  "instruction": "Put all blocks in the green drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green.",
+  "instruction_sha256": "b198ef9bb2af895a82e981cc1520388c35d39bd099b9d05a9d5380933ed280c8",
+  "schema_version": "unidomain-instruction-initial-compilation-v1",
+  "unresolved_spans": []
+}

@@ -1,0 +1,111 @@
+{
+  "entities": [
+    {
+      "evidence_role": "required",
+      "object_id": "block_blue",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "block_green",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "block_orange",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "block_purple",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "block_red",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "block_yellow",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "bowl_green",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "bowl_orange",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "bowl_white",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "bowl_yellow",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "evidence_role": "competitor_context",
+      "object_id": "green_drawer",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "rack",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "table",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "yellow_drawer",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "drawer"
+      ]
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "38c304fd97f9913dca2bd70adff0618a4376740bc4ec06a4c329cfe3223d5916",
+    "width": 1920
+  },
+  "schema_version": "unidomain-visual-region-request-v1"
+}

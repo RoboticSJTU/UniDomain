@@ -1,0 +1,353 @@
+{
+  "entities": [
+    {
+      "bbox": {
+        "x_max": 470.0,
+        "x_min": 420.0,
+        "y_max": 670.0,
+        "y_min": 610.0
+      },
+      "confidence": 0.98,
+      "object_id": "block_blue",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "blue color",
+        "rectangular block",
+        "bottom of right stack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 390.0,
+        "x_min": 340.0,
+        "y_max": 730.0,
+        "y_min": 670.0
+      },
+      "confidence": 0.98,
+      "object_id": "block_green",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "green color",
+        "rectangular block",
+        "bottom of left stack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 520.0,
+        "x_min": 470.0,
+        "y_max": 730.0,
+        "y_min": 670.0
+      },
+      "confidence": 0.98,
+      "object_id": "block_orange",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "orange color",
+        "rectangular block",
+        "middle of right stack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 390.0,
+        "x_min": 340.0,
+        "y_max": 670.0,
+        "y_min": 610.0
+      },
+      "confidence": 0.98,
+      "object_id": "block_purple",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "purple color",
+        "rectangular block",
+        "middle of left stack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 520.0,
+        "x_min": 470.0,
+        "y_max": 670.0,
+        "y_min": 610.0
+      },
+      "confidence": 0.98,
+      "object_id": "block_red",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "red color",
+        "rectangular block",
+        "top of right stack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 390.0,
+        "x_min": 340.0,
+        "y_max": 610.0,
+        "y_min": 550.0
+      },
+      "confidence": 0.98,
+      "object_id": "block_yellow",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "yellow color",
+        "rectangular block",
+        "top of left stack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 900.0,
+        "x_min": 820.0,
+        "y_max": 520.0,
+        "y_min": 420.0
+      },
+      "confidence": 0.98,
+      "object_id": "bowl_green",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 900.0,
+            "y": 520.0
+          },
+          "start": {
+            "x": 820.0,
+            "y": 520.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "green color",
+        "bowl shape",
+        "rightmost bowl in rack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 680.0,
+        "x_min": 600.0,
+        "y_max": 520.0,
+        "y_min": 420.0
+      },
+      "confidence": 0.98,
+      "object_id": "bowl_orange",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 680.0,
+            "y": 520.0
+          },
+          "start": {
+            "x": 600.0,
+            "y": 520.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "orange color",
+        "bowl shape",
+        "leftmost bowl in rack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 820.0,
+        "x_min": 740.0,
+        "y_max": 520.0,
+        "y_min": 420.0
+      },
+      "confidence": 0.98,
+      "object_id": "bowl_white",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 820.0,
+            "y": 520.0
+          },
+          "start": {
+            "x": 740.0,
+            "y": 520.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "white color",
+        "bowl shape",
+        "third bowl from left in rack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 740.0,
+        "x_min": 680.0,
+        "y_max": 520.0,
+        "y_min": 420.0
+      },
+      "confidence": 0.98,
+      "object_id": "bowl_yellow",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 740.0,
+            "y": 520.0
+          },
+          "start": {
+            "x": 680.0,
+            "y": 520.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "yellow color",
+        "bowl shape",
+        "second bowl from left in rack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 370.0,
+        "x_min": 70.0,
+        "y_max": 650.0,
+        "y_min": 500.0
+      },
+      "confidence": 0.98,
+      "object_id": "drawer_green",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 370.0,
+            "y": 650.0
+          },
+          "start": {
+            "x": 70.0,
+            "y": 650.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "green color",
+        "drawer shape",
+        "bottom drawer"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 370.0,
+        "x_min": 70.0,
+        "y_max": 500.0,
+        "y_min": 350.0
+      },
+      "confidence": 0.98,
+      "object_id": "drawer_orange",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 370.0,
+            "y": 500.0
+          },
+          "start": {
+            "x": 70.0,
+            "y": 500.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "orange color",
+        "drawer shape",
+        "top drawer"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 930.0,
+        "x_min": 570.0,
+        "y_max": 570.0,
+        "y_min": 400.0
+      },
+      "confidence": 0.98,
+      "object_id": "rack",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 910.0,
+            "y": 570.0
+          },
+          "start": {
+            "x": 590.0,
+            "y": 570.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "metal rack",
+        "holds bowls",
+        "horizontal bars"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 1000.0,
+        "x_min": 0.0,
+        "y_max": 1000.0,
+        "y_min": 570.0
+      },
+      "confidence": 0.98,
+      "object_id": "table",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 1000.0,
+            "y": 570.0
+          },
+          "start": {
+            "x": 0.0,
+            "y": 570.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "white table surface",
+        "horizontal",
+        "under all objects"
+      ]
+    }
+  ],
+  "floor_surfaces": [],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "1eec1e77aac43ec931fb34b4a3f3ad8c1dc4dac4563a69475f533ed32a149b0c",
+    "width": 1920
+  },
+  "producer": "gpt-4.1",
+  "schema_version": "unidomain-visual-grounding-observation-v1"
+}

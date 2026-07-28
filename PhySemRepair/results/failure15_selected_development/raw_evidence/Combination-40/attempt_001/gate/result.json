@@ -1,0 +1,25 @@
+{
+  "accepted": true,
+  "call_accounting": {
+    "semantic_review_vlm_calls": 0,
+    "total_extra_vlm_calls": 2,
+    "visual_grounding_vlm_calls": 2
+  },
+  "candidate_graph_status": "PASS",
+  "candidate_invariant_valid": true,
+  "candidate_symbolic_valid": true,
+  "disposition": "verified_guarded_replan",
+  "gate_route": "replan_only",
+  "physical_review_visual_abstention_proven": false,
+  "pixel_visual_certificate_status": "PASS",
+  "plan_only_replan_visual_exemption_proven": false,
+  "release_mode": "four_certificate",
+  "requested_visual_reviews": [],
+  "schema_version": "unidomain-week7-online-result-v1",
+  "source_graph_status": "FAIL",
+  "source_invariant_valid": true,
+  "source_plan_preserved_byte_for_byte": false,
+  "source_symbolic_valid": true,
+  "visual_grounding_required": true,
+  "visual_grounding_status": "PASS"
+}

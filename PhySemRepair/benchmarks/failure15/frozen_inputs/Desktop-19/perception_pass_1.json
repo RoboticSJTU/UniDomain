@@ -1,0 +1,23 @@
+{
+    "objects": [
+        "robot",
+        "tissue",
+        "yellow_drawer",
+        "table",
+        "white_book",
+        "pink_book",
+        "rack"
+    ],
+    "init": [
+        "(drawer yellow_drawer)",
+        "(in_drawer tissue yellow_drawer)",
+        "(rack rack)",
+        "(white_book white_book)",
+        "(pink_book pink_book)",
+        "(on_rack white_book rack)",
+        "(on_rack pink_book rack)",
+        "(table table)",
+        "(hand_free robot)"
+    ],
+    "goal": "(and \n    (on_table tissue table)\n    (on white_book pink_book)\n)"
+}

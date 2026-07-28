@@ -1,0 +1,63 @@
+{
+  "schema_version": "unidomain-physical-state-review-v1",
+  "added_fixtures": [],
+  "decisions": [
+    {
+      "subject": "bowl",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "table",
+      "confidence": 0.85,
+      "visible_evidence": "The bowl is resting directly on the green surface, which matches the table's roster entry. The bowl's bottom is visibly in contact with the table surface.",
+      "alternatives": [
+        {
+          "kind": "floor_support",
+          "target": null,
+          "confidence": 0.65,
+          "visible_evidence": "The green surface could be interpreted as a floor, but the roster includes a table and the surface is flat and elevated."
+        }
+      ]
+    },
+    {
+      "subject": "jujube",
+      "status": "resolved",
+      "kind": "inside",
+      "target": "bowl",
+      "confidence": 0.95,
+      "visible_evidence": "The jujube is clearly inside the bowl, surrounded by the bowl's walls and resting at its bottom.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.40,
+          "visible_evidence": "The jujube is not directly on the table; it is inside the bowl."
+        }
+      ]
+    },
+    {
+      "subject": "walnut",
+      "status": "resolved",
+      "kind": "inside",
+      "target": "bowl",
+      "confidence": 0.95,
+      "visible_evidence": "The walnut is clearly inside the bowl, surrounded by the bowl's walls and resting at its bottom.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.40,
+          "visible_evidence": "The walnut is not directly on the table; it is inside the bowl."
+        }
+      ]
+    }
+  ],
+  "ordered_support_chains": [
+    {
+      "top_to_bottom": ["jujube", "walnut"],
+      "root_kind": "inside",
+      "root_target": "bowl",
+      "confidence": 0.90,
+      "visible_evidence": "Both jujube and walnut are inside the same bowl, resting at the bottom. Their relative positions are side-by-side, not stacked, so no vertical support chain between them."
+    }
+  ]
+}

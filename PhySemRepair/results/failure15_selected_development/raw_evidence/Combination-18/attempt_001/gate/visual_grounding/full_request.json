@@ -1,0 +1,151 @@
+{
+  "applicability": "REQUIRED",
+  "claims": [
+    {
+      "claim_id": "identity:corn",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "corn",
+      "target": null
+    },
+    {
+      "claim_id": "identity:green_bowl",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "green_bowl",
+      "target": null
+    },
+    {
+      "claim_id": "identity:left_rack",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "left_rack",
+      "target": null
+    },
+    {
+      "claim_id": "identity:red_plate",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "red_plate",
+      "target": null
+    },
+    {
+      "claim_id": "identity:table",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "table",
+      "target": null
+    },
+    {
+      "claim_id": "identity:white_book",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "white_book",
+      "target": null
+    },
+    {
+      "claim_id": "relation:in_bowl:corn:green_bowl",
+      "kind": "inside",
+      "predicate": "in_bowl",
+      "provenance": "candidate_initial",
+      "subject": "corn",
+      "target": "green_bowl"
+    },
+    {
+      "claim_id": "relation:on_table:green_bowl:table",
+      "kind": "direct_support",
+      "predicate": "on_table",
+      "provenance": "candidate_initial",
+      "subject": "green_bowl",
+      "target": "table"
+    },
+    {
+      "claim_id": "relation:on_rack:red_plate:left_rack",
+      "kind": "direct_support",
+      "predicate": "on_rack",
+      "provenance": "candidate_initial",
+      "subject": "red_plate",
+      "target": "left_rack"
+    },
+    {
+      "claim_id": "relation:on_table:white_book:table",
+      "kind": "direct_support",
+      "predicate": "on_table",
+      "provenance": "candidate_initial",
+      "subject": "white_book",
+      "target": "table"
+    }
+  ],
+  "entities": [
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "corn",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "green_bowl",
+      "required_identity": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "left_rack",
+      "required_identity": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "red_plate",
+      "required_identity": true,
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "table",
+      "required_identity": true,
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "white_book",
+      "required_identity": true,
+      "type_predicates": []
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "16812825d1ea35e175057184706b19008ecb538c40941dbd4b0c97327a94b538",
+    "width": 1920
+  },
+  "reason": "non-passthrough candidate requires pixel evidence for action-critical initial relations",
+  "schema_version": "unidomain-visual-grounding-request-v1"
+}

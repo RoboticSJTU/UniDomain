@@ -1,0 +1,7 @@
+{
+  "actual_vlm_calls": 0,
+  "certificate_status": "NOT_APPLICABLE",
+  "exemption": "locked_state_goal_two_pass_agreement",
+  "schema_version": "unidomain-visual-grounding-accounting-v1",
+  "semantic_review_vlm_calls_included": false
+}

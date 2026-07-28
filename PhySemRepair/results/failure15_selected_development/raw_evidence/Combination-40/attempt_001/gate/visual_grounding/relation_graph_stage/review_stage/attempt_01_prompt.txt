@@ -1,0 +1,260 @@
+Inspect the current physical scene in the supplied image. Return exactly one JSON object and no markdown.
+
+EDGE-BLIND INDEPENDENCE CONTRACT:
+- You receive only an exact image receipt, gravity direction, and entity roster. You do not receive any candidate scene-graph edge.
+- Do not reason from a task plan, desired goal, PDDL, action preconditions, or what a candidate repair would need to be true.
+- Report only the current scene graph independently visible in pixels. Never invent an occluded relation to make a task feasible.
+
+For every requested entity return exactly one assignment. Use RESOLVED only when one unique direct physical parent and relation kind is supported. direct_support means contact in the gravity direction; inside means visible enclosure; rack_membership means slot, rail, or front-occlusion evidence that the object physically occupies the rack. Plain 2-D bbox overlap or relative vertical position is projection_only, never strong contact/depth evidence. Use AMBIGUOUS when multiple parents or relation interpretations remain plausible, and list any known competitors. Use UNOBSERVED when the child itself cannot be uniquely observed or when no direct parent relation is observable within the requested roster. Do not force a parent for a table, rack, or other scene root.
+
+Allowed evidence_kind values are visible_contact, front_occlusion, enclosure, rack_slot, and projection_only. Confidence is confidence in the complete child-parent-kind assignment. Copy image, gravity_axis, and every entity object_id exactly. Do not add a producer field: provenance is bound by the runtime.
+
+FROZEN EDGE-FREE ENTITY REQUEST:
+{
+  "schema_version": "unidomain-relation-graph-request-v1",
+  "image": {
+    "sha256": "38c304fd97f9913dca2bd70adff0618a4376740bc4ec06a4c329cfe3223d5916",
+    "width": 1920,
+    "height": 1440
+  },
+  "gravity_axis": "positive_y",
+  "entities": [
+    {
+      "object_id": "block_blue",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_green",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_orange",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_purple",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_red",
+      "type_predicates": []
+    },
+    {
+      "object_id": "block_yellow",
+      "type_predicates": []
+    },
+    {
+      "object_id": "bowl_green",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "bowl_orange",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "bowl_white",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "bowl_yellow",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "green_drawer",
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "object_id": "rack",
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "object_id": "table",
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "object_id": "yellow_drawer",
+      "type_predicates": [
+        "drawer"
+      ]
+    }
+  ]
+}
+
+OUTPUT JSON SCHEMA:
+{
+  "$defs": {
+    "PhysicalParentAssignment": {
+      "additionalProperties": false,
+      "description": "One entity's unique observed parent, or an explicit abstention.",
+      "properties": {
+        "child_id": {
+          "minLength": 1,
+          "title": "Child Id",
+          "type": "string"
+        },
+        "competing_parent_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Competing Parent Ids",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence_cues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Cues",
+          "type": "array"
+        },
+        "evidence_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "visible_contact",
+                "front_occlusion",
+                "enclosure",
+                "rack_slot",
+                "projection_only"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Kind"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "relation_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "direct_support",
+                "inside",
+                "rack_membership"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relation Kind"
+        },
+        "status": {
+          "enum": [
+            "RESOLVED",
+            "AMBIGUOUS",
+            "UNOBSERVED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "child_id",
+        "status",
+        "confidence"
+      ],
+      "title": "PhysicalParentAssignment",
+      "type": "object"
+    },
+    "VisualImageReceipt": {
+      "additionalProperties": false,
+      "description": "Identity of the normalized image consumed by the region producer.",
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "width",
+        "height"
+      ],
+      "title": "VisualImageReceipt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Strict untrusted reviewer output without a producer field.",
+  "properties": {
+    "assignments": {
+      "items": {
+        "$ref": "#/$defs/PhysicalParentAssignment"
+      },
+      "title": "Assignments",
+      "type": "array"
+    },
+    "gravity_axis": {
+      "enum": [
+        "positive_y",
+        "negative_y",
+        "positive_x",
+        "negative_x"
+      ],
+      "title": "Gravity Axis",
+      "type": "string"
+    },
+    "image": {
+      "$ref": "#/$defs/VisualImageReceipt"
+    },
+    "schema_version": {
+      "const": "unidomain-relation-graph-observation-draft-v1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "image",
+    "gravity_axis",
+    "assignments"
+  ],
+  "title": "RelationGraphObservationDraft",
+  "type": "object"
+}

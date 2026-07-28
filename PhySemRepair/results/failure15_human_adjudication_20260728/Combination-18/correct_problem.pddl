@@ -1,0 +1,32 @@
+(define (problem problem_name)
+       (:domain domain_name)
+       (:objects
+			table1 book_blue book_white corn1 rack_left rack_right green_bowl red_plate
+			robot1 yellow_plate book_pink
+       )
+       (:init
+			(rack rack_left)
+			(clear green_bowl)
+			(hand_free robot1)
+			(clear yellow_plate)
+			(plate yellow_plate)
+			(bowl green_bowl)
+			(stack_supported book_white)
+			(clear corn1)
+			(table table1)
+			(on_table book_white table1)
+			(on_table rack_right table1)
+			(on_table rack_left table1)
+			(rack rack_right)
+			(plate red_plate)
+			(on_table yellow_plate table1)
+			(clear book_white)
+			(on_table green_bowl table1)
+			(in_bowl corn1 green_bowl)
+			(on_rack red_plate rack_right)
+			(stack_supported green_bowl)
+       )
+       (:goal
+            (and (on_plate corn1 red_plate) (on_rack book_white rack_left))
+       )
+)
