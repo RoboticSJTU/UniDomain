@@ -27,6 +27,7 @@ from physemrepair.relation_graph_review import (
     CandidateRelationClaim,
     IndependentRelationEvidence,
     RelationGraphObservation,
+    RelationGraphRequest,
     evaluate_candidate_relation_evidence,
 )
 from physemrepair.visual_grounding_verifier import (
@@ -39,12 +40,20 @@ from physemrepair.visual_grounding_verifier import (
 )
 
 _RACK_DEPTH_ISSUE = "rack_depth_or_contact_unverified"
+_RACK_PARTIAL_EXTENT_ISSUE = "contact_extent_incomplete"
 _UNKNOWN_ISSUES = {
-    "rack_membership": {_RACK_DEPTH_ISSUE},
+    # A unique but partially occluded rack item has sufficient identity
+    # evidence to request an independent relation judgment.  Its incomplete
+    # bbox is never used to prove contact directly.
+    "rack_membership": {
+        _RACK_DEPTH_ISSUE,
+        _RACK_PARTIAL_EXTENT_ISSUE,
+    },
     "direct_support": {
         "fixture_support_surface_missing",
         "fixture_support_surface_unusable",
         "support_geometry_unavailable",
+        "competing_rack_membership_unresolved",
     },
     "inside": {"containment_depth_unverified"},
 }
@@ -157,11 +166,13 @@ class VisualRelationFusionResult(StrictModel):
     schema_version: Literal[
         "unidomain-visual-relation-fusion-v1",
         "unidomain-visual-relation-fusion-v2",
+        "unidomain-visual-relation-fusion-v3",
     ]
     request_sha256: str
     policy_sha256: str
     base_certificate_semantic_sha256: str
     relation_observation_semantic_sha256: str
+    relation_request_semantic_sha256: Optional[str] = None
     base_observation_semantic_sha256: Optional[str] = None
     quality_context_semantic_sha256: Optional[str] = None
     relation_context_valid: bool
@@ -189,6 +200,7 @@ class VisualRelationFusionResult(StrictModel):
     @field_validator(
         "base_observation_semantic_sha256",
         "quality_context_semantic_sha256",
+        "relation_request_semantic_sha256",
     )
     @classmethod
     def validate_optional_sha256(
@@ -225,6 +237,27 @@ class VisualRelationFusionResult(StrictModel):
             self.base_observation_semantic_sha256 is None or self.quality_context_semantic_sha256 is None
         ):
             raise ValueError("v2 fusion requires observation and quality-context bindings")
+        if self.schema_version.endswith("-v3") and (
+            self.relation_request_semantic_sha256 is None
+        ):
+            raise ValueError("v3 fusion requires a relation-request binding")
+        if self.schema_version.endswith("-v3") and (
+            (
+                self.base_observation_semantic_sha256 is None
+            )
+            != (
+                self.quality_context_semantic_sha256 is None
+            )
+        ):
+            raise ValueError(
+                "v3 fusion quality bindings must be supplied together"
+            )
+        if not self.schema_version.endswith("-v3") and (
+            self.relation_request_semantic_sha256 is not None
+        ):
+            raise ValueError(
+                "only v3 fusion may contain a relation-request binding"
+            )
         if self.relation_context_valid != (not self.relation_context_issues):
             raise ValueError("relation_context_valid disagrees with context issues")
         claim_ids = [item.candidate_claim.claim_id for item in self.eligible_claims]
@@ -255,11 +288,17 @@ class VisualRelationFusionResult(StrictModel):
         if self.upgraded_claim_ids:
             if (
                 self.final_certificate.relation_observation_semantic_sha256 != self.relation_observation_semantic_sha256
+                or self.final_certificate.relation_request_semantic_sha256
+                != self.relation_request_semantic_sha256
                 or self.final_certificate.relation_upgraded_claim_ids != self.upgraded_claim_ids
             ):
-                raise ValueError("final certificate lost its relation-observation binding")
+                raise ValueError(
+                    "final certificate lost its relation-evidence binding"
+                )
         elif (
             self.final_certificate.relation_observation_semantic_sha256 is not None
+            or self.final_certificate.relation_request_semantic_sha256
+            is not None
             or self.final_certificate.relation_upgraded_claim_ids
         ):
             raise ValueError("non-upgraded certificate cannot claim relation evidence")
@@ -280,6 +319,7 @@ def _relation_context_issues(
     *,
     request: VisualGroundingRequest,
     observation: RelationGraphObservation,
+    relation_request: Optional[RelationGraphRequest] = None,
 ) -> List[RelationFusionContextIssue]:
     issues: List[RelationFusionContextIssue] = []
     if request.applicability != "REQUIRED":
@@ -293,16 +333,54 @@ def _relation_context_issues(
     if observation.gravity_axis != request.gravity_axis:
         issues.append("gravity_axis_mismatch")
 
-    expected = {entity.object_id for entity in request.entities}
+    expected_by_id = {
+        entity.object_id: set(entity.type_predicates)
+        for entity in request.entities
+    }
+    expected = set(expected_by_id)
     observed = {assignment.child_id for assignment in observation.assignments}
-    if observed != expected:
-        issues.append("entity_roster_mismatch")
+    allowed_parents = expected
+    if relation_request is None:
+        if observed != expected:
+            issues.append("entity_roster_mismatch")
+    else:
+        relation_by_id = {
+            entity.object_id: set(entity.type_predicates)
+            for entity in relation_request.entities
+        }
+        relation_ids = set(relation_by_id)
+        if (
+            relation_request.image != request.image
+            or relation_request.image != observation.image
+        ):
+            issues.append("image_receipt_mismatch")
+        if (
+            relation_request.gravity_axis != request.gravity_axis
+            or relation_request.gravity_axis
+            != observation.gravity_axis
+        ):
+            issues.append("gravity_axis_mismatch")
+        if (
+            observed != relation_ids
+            or any(
+                relation_by_id[object_id]
+                != expected_by_id[object_id]
+                for object_id in relation_ids.intersection(expected)
+            )
+        ):
+            issues.append("entity_roster_mismatch")
+        allowed_parents = relation_ids
 
     parent_by_child = {
         assignment.child_id: assignment.parent_id for assignment in observation.assignments if assignment.status == "RESOLVED"
     }
-    if any(parent_id not in expected for parent_id in parent_by_child.values()) or any(
-        competitor not in expected for assignment in observation.assignments for competitor in assignment.competing_parent_ids
+    if any(
+        parent_id not in allowed_parents
+        for parent_id in parent_by_child.values()
+    ) or any(
+        competitor not in allowed_parents
+        for assignment in observation.assignments
+        for competitor in assignment.competing_parent_ids
     ):
         issues.append("unknown_parent_reference")
 
@@ -327,7 +405,7 @@ def _relation_context_issues(
             break
     if cycle_found:
         issues.append("physical_parent_cycle")
-    return issues
+    return list(dict.fromkeys(issues))
 
 
 def _identity_claims_pass(
@@ -515,11 +593,85 @@ def assess_visual_relation_fusion_eligibility(
     )
 
 
+def all_visual_relation_blockers_reviewable_except(
+    *,
+    request: VisualGroundingRequest,
+    base_certificate: VisualGroundingCertificate,
+    policy: VisualGroundingPolicy,
+    exempt_claim_ids: Set[str],
+    quality_context: Optional[
+        RelationReviewQualityContext
+    ] = None,
+) -> bool:
+    """Check a specialized review without weakening unrelated blockers.
+
+    Scene-root reconciliation can replace a small, explicit set of current
+    root claims rather than fuse them in place.  Those claims may therefore be
+    exempted from ordinary relation-fusion eligibility, but every other
+    non-PASS claim must still satisfy the same conservative eligibility rules.
+    This helper rejects identity exemptions; its caller is responsible for
+    deriving ``exempt_claim_ids`` from the reconciler's exact movable-root set.
+    """
+
+    if not base_certificate.is_bound_to(
+        request=request,
+        policy=policy,
+    ):
+        raise ValueError(
+            "base visual certificate is not bound to the request and policy"
+        )
+    if (
+        base_certificate.status not in {"UNKNOWN", "FAIL"}
+        or (
+            base_certificate.status == "FAIL"
+            and quality_context is None
+        )
+        or base_certificate.issues
+        or not exempt_claim_ids
+    ):
+        return False
+
+    result_by_id = {
+        result.claim_id: result
+        for result in base_certificate.claim_results
+    }
+    claim_by_id = {
+        claim.claim_id: claim for claim in request.claims
+    }
+    nonpass_claim_ids = {
+        claim_id
+        for claim_id, result in result_by_id.items()
+        if result.status != "PASS"
+    }
+    if not exempt_claim_ids.issubset(nonpass_claim_ids):
+        return False
+    if any(
+        claim_id not in claim_by_id
+        or claim_by_id[claim_id].kind
+        not in {"direct_support", "floor_support"}
+        for claim_id in exempt_claim_ids
+    ):
+        return False
+
+    return all(
+        _is_eligible_relation_claim(
+            claim_id=claim_id,
+            request=request,
+            result_by_id=result_by_id,
+            quality_context=quality_context,
+        )
+        for claim_id in (
+            nonpass_claim_ids.difference(exempt_claim_ids)
+        )
+    )
+
+
 def _certificate_with_fused_results(
     *,
     base: VisualGroundingCertificate,
     results: List[VisualClaimResult],
     relation_observation_semantic_sha256: str,
+    relation_request_semantic_sha256: Optional[str],
     upgraded_claim_ids: List[str],
 ) -> VisualGroundingCertificate:
     if base.applicability == "NOT_APPLICABLE":
@@ -534,7 +686,13 @@ def _certificate_with_fused_results(
         status = "UNKNOWN"
     return VisualGroundingCertificate(
         schema_version=(
-            "unidomain-visual-grounding-certificate-v2" if upgraded_claim_ids else "unidomain-visual-grounding-certificate-v1"
+            (
+                "unidomain-visual-grounding-certificate-v3"
+                if relation_request_semantic_sha256 is not None
+                else "unidomain-visual-grounding-certificate-v2"
+            )
+            if upgraded_claim_ids
+            else "unidomain-visual-grounding-certificate-v1"
         ),
         status=status,
         applicability=base.applicability,
@@ -547,6 +705,11 @@ def _certificate_with_fused_results(
         claim_results=results,
         issues=list(base.issues),
         relation_observation_semantic_sha256=(relation_observation_semantic_sha256 if upgraded_claim_ids else None),
+        relation_request_semantic_sha256=(
+            relation_request_semantic_sha256
+            if upgraded_claim_ids
+            else None
+        ),
         relation_upgraded_claim_ids=list(upgraded_claim_ids),
     )
 
@@ -557,6 +720,7 @@ def fuse_visual_relation_evidence(
     base_certificate: VisualGroundingCertificate,
     policy: VisualGroundingPolicy,
     relation_observation: RelationGraphObservation,
+    relation_request: Optional[RelationGraphRequest] = None,
     base_observation: Optional[VisualGroundingObservation] = None,
     quality_context: Optional[RelationReviewQualityContext] = None,
 ) -> VisualRelationFusionResult:
@@ -579,6 +743,7 @@ def fuse_visual_relation_evidence(
     context_issues = _relation_context_issues(
         request=request,
         observation=relation_observation,
+        relation_request=relation_request,
     )
     context_valid = not context_issues
     precall_eligibility = assess_visual_relation_fusion_eligibility(
@@ -652,10 +817,18 @@ def fuse_visual_relation_evidence(
             fused_results.append(VisualClaimResult.model_validate(base_result.model_dump(mode="json")))
 
     relation_observation_sha256 = _semantic_sha256(relation_observation)
+    relation_request_sha256 = (
+        None
+        if relation_request is None
+        else _semantic_sha256(relation_request)
+    )
     final_certificate = _certificate_with_fused_results(
         base=base_certificate,
         results=fused_results,
         relation_observation_semantic_sha256=(relation_observation_sha256),
+        relation_request_semantic_sha256=(
+            relation_request_sha256
+        ),
         upgraded_claim_ids=upgraded_ids,
     )
     if not final_certificate.is_bound_to(request=request, policy=policy):
@@ -663,12 +836,21 @@ def fuse_visual_relation_evidence(
 
     return VisualRelationFusionResult(
         schema_version=(
-            "unidomain-visual-relation-fusion-v2" if quality_context is not None else "unidomain-visual-relation-fusion-v1"
+            "unidomain-visual-relation-fusion-v3"
+            if relation_request is not None
+            else (
+                "unidomain-visual-relation-fusion-v2"
+                if quality_context is not None
+                else "unidomain-visual-relation-fusion-v1"
+            )
         ),
         request_sha256=base_certificate.request_sha256,
         policy_sha256=base_certificate.policy_sha256,
         base_certificate_semantic_sha256=_semantic_sha256(base_certificate),
         relation_observation_semantic_sha256=relation_observation_sha256,
+        relation_request_semantic_sha256=(
+            relation_request_sha256
+        ),
         base_observation_semantic_sha256=(None if base_observation is None else _semantic_sha256(base_observation)),
         quality_context_semantic_sha256=(None if quality_context is None else _semantic_sha256(quality_context)),
         relation_context_valid=context_valid,
@@ -693,6 +875,7 @@ __all__ = [
     "RelationReviewQualityContext",
     "VisualRelationFusionEligibility",
     "VisualRelationFusionResult",
+    "all_visual_relation_blockers_reviewable_except",
     "assess_visual_relation_fusion_eligibility",
     "fuse_visual_relation_evidence",
     "is_reviewable_weak_geometry_failure",

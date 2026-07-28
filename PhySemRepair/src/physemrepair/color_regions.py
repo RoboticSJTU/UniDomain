@@ -1040,8 +1040,14 @@ def infer_common_workspace_support(
     No candidate support edge or symbolic initial-state relation is consumed.
     """
 
+    # A partial region may uniquely establish object identity, but its
+    # gravity-facing boundary is not necessarily the physical bottom.  Common
+    # workspace inference needs the latter, so only complete regions
+    # participate in the baseline estimate.
     boxes = [
-        entity.bbox for entity in entities if entity.status in {"VISIBLE", "PARTIALLY_VISIBLE"} and entity.bbox is not None
+        entity.bbox
+        for entity in entities
+        if entity.status == "VISIBLE" and entity.bbox is not None
     ]
     if len(boxes) < config.min_tower_size * config.min_tower_count:
         return None
@@ -1573,6 +1579,60 @@ def propose_adaptive_color_regions(
             )
             blockers.append(reason)
             continue
+        incomplete_component = incomplete_family_components.get(spec.object_id)
+        if incomplete_component is not None:
+            reason, assignment_margin, best_score = failed_assignments[
+                spec.object_id
+            ]
+            assert assignment_margin is not None
+            assert best_score is not None
+            box = _normalized_box(
+                incomplete_component,
+                width=proposal.width,
+                height=proposal.height,
+            )
+            selected[spec.object_id] = (
+                incomplete_component,
+                box,
+                best_score,
+                assignment_margin,
+            )
+            observations.append(
+                VisualEntityObservation(
+                    object_id=spec.object_id,
+                    status="PARTIALLY_VISIBLE",
+                    region_source="mask_bbox",
+                    bbox=box,
+                    confidence=min(
+                        0.99,
+                        0.82 + 0.15 * math.tanh(assignment_margin),
+                    ),
+                    visible_cues=[
+                        (
+                            "A unique adaptive color component establishes "
+                            f"{spec.object_id}, but occlusion or clipping leaves "
+                            "its full gravity-axis extent unobserved."
+                        ),
+                        reason,
+                    ],
+                )
+            )
+            diagnostics.append(
+                AdaptiveRegionDiagnostic(
+                    object_id=spec.object_id,
+                    semantic_family=spec.family,
+                    semantic_color=spec.color,
+                    status="RESOLVED",
+                    candidate_count=len(spec_options),
+                    assignment_margin=assignment_margin,
+                    selected_score=best_score,
+                    explanation=(
+                        "Identity is uniquely bound, while physical extent "
+                        "remains partial and cannot directly certify contact."
+                    ),
+                )
+            )
+            continue
         failure = failed_assignments.get(spec.object_id)
         if failure is not None:
             reason, assignment_margin, best_score = failure
@@ -1752,10 +1812,15 @@ def merge_adaptive_color_observation(
             index = indexes[0]
             workspace = merged[index]
             if workspace.status in {"VISIBLE", "PARTIALLY_VISIBLE"}:
-                surfaces = list(workspace.support_surfaces)
-                if adaptive.workspace_support not in surfaces:
-                    surfaces.append(adaptive.workspace_support)
-                merged[index] = workspace.model_copy(update={"support_surfaces": surfaces})
+                # The common baseline is derived from independently anchored
+                # tower bottoms, so it cannot independently prove that the
+                # named table owns that surface.  It only invalidates
+                # free-form VLM table segments here.  Scene reconciliation
+                # receives the baseline separately as a hypothesis and needs
+                # an independent parent-relation observation before using it.
+                merged[index] = workspace.model_copy(
+                    update={"support_surfaces": []}
+                )
 
     return VisualGroundingObservation(
         schema_version="unidomain-visual-grounding-observation-v1",

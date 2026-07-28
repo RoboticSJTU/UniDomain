@@ -4,20 +4,27 @@ import json
 import re
 from pathlib import Path
 
+import pytest
 from physemrepair.color_regions import BASIC_COLOR_RGB
+from physemrepair.evidence_provenance import semantic_sha256
 from physemrepair.pddl_parsing import parse_plan_text, parse_problem_text
 from physemrepair.physical_contract import load_physical_contract
+from physemrepair.relation_fusion import RelationReviewQualityContext
 from physemrepair.visual_evidence_stage import (
     VisualGroundingObservationDraft,
     VisualRegionEntitySpec,
     VisualRegionRequest,
+    fuse_visual_recertification_relation,
     normalize_visual_image,
+    recertify_visual_grounding_observation,
     run_visual_grounding_stage,
     validate_visual_observation_context,
 )
 from physemrepair.visual_grounding_verifier import (
     NormalizedBox,
     VisualEntityObservation,
+    VisualGroundingObservation,
+    VisualImageReceipt,
     image_receipt,
     load_visual_grounding_policy,
 )
@@ -40,6 +47,40 @@ def _problem():
             (on a b)
             (on_table b table))
           (:goal (and (on b a) (on_table a table)))
+        )
+        """
+    )
+
+
+def _floor_root_problem():
+    return parse_problem_text(
+        """
+        (define (problem stale-root)
+          (:domain d)
+          (:objects robot table a b)
+          (:init
+            (table table)
+            (hand_free robot)
+            (on a b)
+            (on_floor b))
+          (:goal (and (on b a) (on_table a table)))
+        )
+        """
+    )
+
+
+def _hidden_instruction_problem():
+    return parse_problem_text(
+        """
+        (define (problem hidden-instruction)
+          (:domain d)
+          (:objects robot drawer_yellow tissue1)
+          (:init
+            (drawer drawer_yellow)
+            (tissue tissue1)
+            (hand_free robot)
+            (in_drawer tissue1 drawer_yellow))
+          (:goal (and (in_drawer tissue1 drawer_yellow)))
         )
         """
     )
@@ -213,6 +254,63 @@ class _RegionAgent:
         )
 
 
+class _HiddenInstructionAgent:
+    """Observe the drawer while leaving its instruction-bound content hidden."""
+
+    model = "hidden-instruction-region-model"
+    _kwargs = {"temperature": 0.0}
+
+    def __init__(self):
+        self.calls = 0
+
+    def call(self, prompt, image_path_list=None, n=1):
+        assert image_path_list and len(image_path_list) == 1
+        assert n == 1
+        self.calls += 1
+        sha = re.search(r'"sha256": "([0-9a-f]{64})"', prompt).group(1)
+        width = int(re.search(r'"width": (\d+)', prompt).group(1))
+        height = int(re.search(r'"height": (\d+)', prompt).group(1))
+        return json.dumps(
+            {
+                "schema_version": (
+                    "unidomain-visual-grounding-observation-draft-v1"
+                ),
+                "image": {
+                    "sha256": sha,
+                    "width": width,
+                    "height": height,
+                },
+                "gravity_axis": "positive_y",
+                "entities": [
+                    {
+                        "object_id": "drawer_yellow",
+                        "status": "VISIBLE",
+                        "region_source": "vlm_bbox",
+                        "bbox": {
+                            "x_min": 100,
+                            "y_min": 100,
+                            "x_max": 500,
+                            "y_max": 500,
+                        },
+                        "support_surfaces": [],
+                        "confidence": 0.95,
+                        "visible_cues": ["unique yellow drawer"],
+                    },
+                    {
+                        "object_id": "tissue1",
+                        "status": "NOT_VISIBLE",
+                        "region_source": None,
+                        "bbox": None,
+                        "support_surfaces": [],
+                        "confidence": 0.95,
+                        "visible_cues": ["occluded by closed drawer"],
+                    },
+                ],
+                "floor_surfaces": [],
+            }
+        )
+
+
 class _GuessingBlockAgent:
     """Return deliberately bad block boxes but a usable table observation."""
 
@@ -226,6 +324,63 @@ class _GuessingBlockAgent:
         assert image_path_list and len(image_path_list) == 1
         assert n == 1
         self.calls += 1
+        if "unidomain-relation-graph-observation-draft-v1" in prompt:
+            marker = "FROZEN EDGE-FREE ENTITY REQUEST:\n"
+            payload = prompt.split(marker, 1)[1].split(
+                "\n\nOUTPUT JSON SCHEMA:",
+                1,
+            )[0]
+            request = json.loads(payload)
+            parents = {
+                "block_yellow": "block_purple",
+                "block_purple": "block_green",
+                "block_green": "table1",
+                "block_red": "block_orange",
+                "block_orange": "block_blue",
+                "block_blue": "table1",
+            }
+            assignments = []
+            for entity in request["entities"]:
+                object_id = entity["object_id"]
+                parent = parents.get(object_id)
+                assignments.append(
+                    {
+                        "child_id": object_id,
+                        "status": (
+                            "RESOLVED"
+                            if parent is not None
+                            else "UNOBSERVED"
+                        ),
+                        "parent_id": parent,
+                        "relation_kind": (
+                            "direct_support"
+                            if parent is not None
+                            else None
+                        ),
+                        "evidence_kind": (
+                            "visible_contact"
+                            if parent is not None
+                            else None
+                        ),
+                        "confidence": 0.97,
+                        "evidence_cues": (
+                            ["visible gravity-bearing contact"]
+                            if parent is not None
+                            else []
+                        ),
+                        "competing_parent_ids": [],
+                    }
+                )
+            return json.dumps(
+                {
+                    "schema_version": (
+                        "unidomain-relation-graph-observation-draft-v1"
+                    ),
+                    "image": request["image"],
+                    "gravity_axis": request["gravity_axis"],
+                    "assignments": assignments,
+                }
+            )
         marker = "FROZEN ENTITY-ONLY REQUEST:\n"
         payload = prompt.split(marker, 1)[1].split(
             "\n\nOUTPUT JSON SCHEMA:",
@@ -422,6 +577,227 @@ def test_region_model_never_sees_candidate_support_edges(tmp_path):
     assert adaptive["status"] == "ABSTAINED"
 
 
+def test_recertification_binds_revised_claims_without_another_vlm_call(
+    tmp_path,
+):
+    agent = _RegionAgent()
+    first = run_visual_grounding_stage(
+        problem=_floor_root_problem(),
+        plan=parse_plan_text("(unstack robot a b)"),
+        contract=CONTRACT,
+        policy=POLICY,
+        source_image_path=_image(tmp_path / "scene.png"),
+        agent=agent,
+        output_directory=tmp_path / "visual",
+    )
+
+    assert first.observation is not None
+    calls_before = agent.calls
+    superset_observation = first.observation.model_copy(
+        update={
+            "entities": [
+                *first.observation.entities,
+                VisualEntityObservation(
+                    object_id="unused_context",
+                    status="VISIBLE",
+                    region_source="detector_bbox",
+                    bbox=NormalizedBox(
+                        x_min=800,
+                        y_min=50,
+                        x_max=900,
+                        y_max=150,
+                    ),
+                    confidence=0.99,
+                ),
+            ]
+        }
+    )
+    revised = recertify_visual_grounding_observation(
+        problem=_problem(),
+        plan=parse_plan_text("(unstack robot a b)"),
+        contract=CONTRACT,
+        policy=POLICY,
+        observation=superset_observation,
+    )
+
+    assert agent.calls == calls_before
+    assert revised.evidence_certificate.status == "PASS"
+    assert "relation:on_table:b:table" in {
+        claim.claim_id for claim in revised.full_request.claims
+    }
+    assert revised.full_request != first.full_request
+
+
+def test_recertification_rejects_stale_quality_context(tmp_path):
+    first = run_visual_grounding_stage(
+        problem=_problem(),
+        plan=parse_plan_text("(unstack robot a b)"),
+        contract=CONTRACT,
+        policy=POLICY,
+        source_image_path=_image(tmp_path / "scene.png"),
+        agent=_RegionAgent(),
+        output_directory=tmp_path / "visual",
+    )
+    assert first.observation is not None
+    assert first.relation_review_quality is not None
+    stale_quality = first.relation_review_quality.model_copy(
+        update={"observation_semantic_sha256": "0" * 64}
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="quality context targets another observation",
+    ):
+        recertify_visual_grounding_observation(
+            problem=_problem(),
+            plan=parse_plan_text("(unstack robot a b)"),
+            contract=CONTRACT,
+            policy=POLICY,
+            observation=first.observation,
+            quality_context=stale_quality,
+        )
+
+
+def test_relation_fusion_rejects_a_different_recertification_observation(
+    tmp_path,
+):
+    first = run_visual_grounding_stage(
+        problem=_problem(),
+        plan=parse_plan_text("(unstack robot a b)"),
+        contract=CONTRACT,
+        policy=POLICY,
+        source_image_path=_image(tmp_path / "scene.png"),
+        agent=_RegionAgent(),
+        output_directory=tmp_path / "visual",
+        run_relation_review=False,
+    )
+    assert first.observation is not None
+    assert first.relation_review_quality is not None
+    recertification = recertify_visual_grounding_observation(
+        problem=_problem(),
+        plan=parse_plan_text("(unstack robot a b)"),
+        contract=CONTRACT,
+        policy=POLICY,
+        observation=first.observation,
+        quality_context=first.relation_review_quality,
+    )
+    different_observation = first.observation.model_copy(
+        update={"producer": "different-observer"}
+    )
+    different_quality = RelationReviewQualityContext(
+        schema_version="unidomain-relation-review-quality-v1",
+        observation_semantic_sha256=semantic_sha256(
+            different_observation
+        ),
+        strong_bbox_entity_ids=[],
+        strong_surface_entity_ids=[],
+        evidence_basis={},
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="observation differs from recertification source",
+    ):
+        fuse_visual_recertification_relation(
+            recertification=recertification,
+            observation=different_observation,
+            quality_context=different_quality,
+            relation_observation=object(),
+            policy=POLICY,
+        )
+
+
+def test_instruction_projection_cannot_replace_full_visual_release_certificate():
+    receipt = VisualImageReceipt(
+        sha256="f" * 64,
+        width=1000,
+        height=800,
+    )
+    observation = VisualGroundingObservation(
+        schema_version=(
+            "unidomain-visual-grounding-observation-v1"
+        ),
+        image=receipt,
+        gravity_axis="positive_y",
+        producer="hidden-object-test-observer",
+        entities=[
+            VisualEntityObservation(
+                object_id="drawer_yellow",
+                status="VISIBLE",
+                region_source="vlm_bbox",
+                bbox=NormalizedBox(
+                    x_min=100,
+                    y_min=100,
+                    x_max=500,
+                    y_max=500,
+                ),
+                confidence=0.95,
+            ),
+            VisualEntityObservation(
+                object_id="tissue1",
+                status="NOT_VISIBLE",
+                confidence=0.95,
+            ),
+        ],
+    )
+
+    result = recertify_visual_grounding_observation(
+        problem=_hidden_instruction_problem(),
+        plan=[],
+        contract=CONTRACT,
+        policy=POLICY,
+        observation=observation,
+        instruction=(
+            "There is a tissue in the yellow drawer."
+        ),
+    )
+
+    assert result.full_geometry_certificate.status == "UNKNOWN"
+    assert result.projected_certificate.status == "PASS"
+    assert result.evidence_certificate.status == "PASS"
+    assert result.certificate.status == "UNKNOWN"
+    assert (
+        result.relation_review_eligibility
+        .should_run_relation_review
+        is False
+    )
+
+
+def test_accounting_status_tracks_strict_full_visual_certificate(tmp_path):
+    scene = tmp_path / "scene.png"
+    image = Image.new("RGB", (64, 48), (238, 238, 232))
+    ImageDraw.Draw(image).rectangle(
+        (6, 5, 32, 30),
+        fill=BASIC_COLOR_RGB["yellow"],
+    )
+    image.save(scene)
+    result = run_visual_grounding_stage(
+        problem=_hidden_instruction_problem(),
+        plan=[],
+        contract=CONTRACT,
+        policy=POLICY,
+        source_image_path=scene,
+        agent=_HiddenInstructionAgent(),
+        output_directory=tmp_path / "visual",
+        instruction=(
+            "There is a tissue in the yellow drawer."
+        ),
+    )
+    accounting = json.loads(
+        (tmp_path / "visual/call_accounting.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    assert result.certificate.status == "UNKNOWN"
+    assert result.projected_certificate.status == "PASS"
+    assert result.evidence_certificate.status == "PASS"
+    assert accounting["certificate_status"] == "UNKNOWN"
+    assert accounting["visual_certificate_status"] == "UNKNOWN"
+    assert accounting["projected_visual_certificate_status"] == "PASS"
+    assert accounting["evidence_certificate_status"] == "PASS"
+
+
 def test_schema_exhaustion_becomes_auditable_unknown(tmp_path):
     agent = _RegionAgent(invalid=True)
 
@@ -581,7 +957,7 @@ def test_coordinate_grid_is_only_the_vlm_inference_copy(tmp_path):
     }
 
 
-def test_adaptive_pixels_override_guessed_block_boxes_and_add_workspace(
+def test_adaptive_pixels_override_boxes_but_workspace_needs_relation_binding(
     tmp_path,
 ):
     agent = _GuessingBlockAgent()
@@ -607,8 +983,11 @@ def test_adaptive_pixels_override_guessed_block_boxes_and_add_workspace(
     assert final_red.region_source == "mask_bbox"
     assert raw_red.bbox != final_red.bbox
     table = next(entity for entity in result.observation.entities if entity.object_id == "table1")
-    assert table.support_surfaces == [result.adaptive_color_regions.workspace_support]
+    assert table.support_surfaces == []
+    assert result.relation_graph_result is not None
+    assert result.relation_fusion is not None
     assert result.certificate.status == "PASS"
+    assert result.actual_vlm_calls == 2
 
     raw = json.loads((tmp_path / "visual/vlm_observation.json").read_text(encoding="utf-8"))
     final = json.loads((tmp_path / "visual/observation.json").read_text(encoding="utf-8"))
@@ -678,6 +1057,43 @@ def test_rack_depth_unknown_selectively_runs_relation_review_and_fuses(
     assert accounting["region_vlm_calls"] == 1
     assert accounting["relation_graph_vlm_calls"] == 1
     assert accounting["relation_fusion_applied"] is True
+
+
+def test_relation_review_can_be_deferred_without_losing_eligibility(
+    tmp_path,
+):
+    agent = _RackRegionAndRelationAgent()
+
+    result = run_visual_grounding_stage(
+        problem=_rack_problem(),
+        plan=[],
+        contract=CONTRACT,
+        policy=POLICY,
+        source_image_path=_image(tmp_path / "rack.png"),
+        agent=agent,
+        output_directory=tmp_path / "visual",
+        run_relation_review=False,
+    )
+
+    assert result.geometry_certificate.status == "UNKNOWN"
+    assert (
+        result.relation_review_eligibility
+        .should_run_relation_review
+    )
+    assert result.relation_graph_result is None
+    assert result.relation_fusion is None
+    assert result.certificate.status == "UNKNOWN"
+    assert result.region_vlm_calls == 1
+    assert result.relation_graph_vlm_calls == 0
+    assert result.actual_vlm_calls == 1
+    assert agent.calls == 1
+    accounting = json.loads(
+        (tmp_path / "visual/call_accounting.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert accounting["relation_review_deferred"] is True
+    assert accounting["relation_fusion_applied"] is False
 
 
 def test_weak_vlm_rack_geometry_can_trigger_relation_review(tmp_path):

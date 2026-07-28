@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import List, Literal, Optional, Sequence, Union
 
@@ -30,6 +30,7 @@ from physemrepair.evidence_provenance import (
     bind_instruction_evidence,
     compile_instruction_initial_facts,
     fuse_claim_evidence,
+    project_final_visual_certificate,
     project_visual_evidence,
     semantic_sha256,
 )
@@ -48,6 +49,8 @@ from physemrepair.relation_fusion import (
     fuse_visual_relation_evidence,
 )
 from physemrepair.relation_graph_review import (
+    RelationGraphObservation,
+    RelationGraphRequest,
     RelationGraphStageResult,
     run_relation_graph_stage,
 )
@@ -137,6 +140,7 @@ class VisualGroundingStageResult:
     relation_review_eligibility: VisualRelationFusionEligibility
     relation_graph_result: Optional[RelationGraphStageResult]
     relation_fusion: Optional[VisualRelationFusionResult]
+    projected_certificate: VisualGroundingCertificate
     certificate: VisualGroundingCertificate
     evidence_certificate: EvidenceGroundingCertificate
     normalized_image_path: Path
@@ -145,6 +149,31 @@ class VisualGroundingStageResult:
     region_vlm_calls: int
     relation_graph_vlm_calls: int
     actual_vlm_calls: int
+
+
+@dataclass(frozen=True)
+class VisualGroundingRecertificationResult:
+    """Deterministic re-certification against an already collected observation.
+
+    This result is used after a pixel-grounded state reconciliation.  It binds
+    a new candidate problem and plan to the original image observation without
+    spending another VLM call or reusing a certificate for stale claims.
+    """
+
+    full_request: VisualGroundingRequest
+    full_geometry_certificate: VisualGroundingCertificate
+    instruction_initial_compilation: InstructionInitialCompilation
+    instruction_evidence_binding: InstructionEvidenceBinding
+    request: VisualGroundingRequest
+    geometry_certificate: VisualGroundingCertificate
+    evidence_projection: EvidenceProjection
+    relation_review_eligibility: VisualRelationFusionEligibility
+    relation_fusion: Optional[VisualRelationFusionResult]
+    projected_certificate: VisualGroundingCertificate
+    certificate: VisualGroundingCertificate
+    evidence_certificate: EvidenceGroundingCertificate
+    source_observation_semantic_sha256: str
+    source_quality_context_semantic_sha256: Optional[str]
 
 
 def _canonical_json(value: object) -> str:
@@ -156,6 +185,262 @@ def _canonical_json(value: object) -> str:
             sort_keys=True,
         )
         + "\n"
+    )
+
+
+def _project_observation_to_request(
+    *,
+    observation: VisualGroundingObservation,
+    request: VisualGroundingRequest,
+) -> VisualGroundingObservation:
+    requested_ids = {entity.object_id for entity in request.entities}
+    return VisualGroundingObservation.model_validate(
+        observation.model_copy(
+            update={
+                "entities": [
+                    entity
+                    for entity in observation.entities
+                    if entity.object_id in requested_ids
+                ]
+            }
+        ).model_dump(mode="json")
+    )
+
+
+def _project_quality_context(
+    *,
+    quality_context: Optional[RelationReviewQualityContext],
+    source_observation: VisualGroundingObservation,
+    observation: VisualGroundingObservation,
+    request: VisualGroundingRequest,
+) -> Optional[RelationReviewQualityContext]:
+    if quality_context is None:
+        return None
+    if (
+        quality_context.observation_semantic_sha256
+        != semantic_sha256(source_observation)
+    ):
+        raise ValueError(
+            "relation-review quality context targets another observation"
+        )
+    requested_ids = {entity.object_id for entity in request.entities}
+    allowed_surface_ids = requested_ids | {"__physical_floor__"}
+    return RelationReviewQualityContext(
+        schema_version="unidomain-relation-review-quality-v1",
+        observation_semantic_sha256=semantic_sha256(observation),
+        strong_bbox_entity_ids=[
+            object_id
+            for object_id in quality_context.strong_bbox_entity_ids
+            if object_id in requested_ids
+        ],
+        strong_surface_entity_ids=[
+            object_id
+            for object_id in quality_context.strong_surface_entity_ids
+            if object_id in allowed_surface_ids
+        ],
+        evidence_basis={
+            object_id: basis
+            for object_id, basis in quality_context.evidence_basis.items()
+            if object_id in allowed_surface_ids
+        },
+    )
+
+
+def recertify_visual_grounding_observation(
+    *,
+    problem: ProblemView,
+    plan: Sequence[PlanStep],
+    contract: PhysicalSemanticContract,
+    policy: VisualGroundingPolicy,
+    observation: VisualGroundingObservation,
+    quality_context: Optional[
+        RelationReviewQualityContext
+    ] = None,
+    instruction: Optional[str] = None,
+) -> VisualGroundingRecertificationResult:
+    """Certify revised claims using the same candidate-edge-blind observation.
+
+    The observation is runtime-bound to the normalized image and contains only
+    entity regions/support surfaces, so rebuilding the request after a state
+    change does not expose the new candidate edge to a model.  Relation-graph
+    upgrades are intentionally not carried across: every newly introduced
+    claim must pass deterministic geometry (or exact declarative evidence).
+    """
+
+    full_request = build_visual_grounding_request(
+        problem=problem,
+        plan=plan,
+        contract=contract,
+        image=observation.image,
+        gravity_axis=observation.gravity_axis,
+    )
+    full_observation = _project_observation_to_request(
+        observation=observation,
+        request=full_request,
+    )
+    full_quality_context = _project_quality_context(
+        quality_context=quality_context,
+        source_observation=observation,
+        observation=full_observation,
+        request=full_request,
+    )
+    full_geometry_certificate = certify_visual_grounding(
+        request=full_request,
+        observation=full_observation,
+        policy=policy,
+    )
+    compilation = compile_instruction_initial_facts(
+        instruction="" if instruction is None else instruction,
+        problem=problem,
+        contract=contract,
+    )
+    binding = bind_instruction_evidence(
+        request=full_request,
+        compilation=compilation,
+        problem=problem,
+        contract=contract,
+    )
+    request, geometry_certificate, projection = project_visual_evidence(
+        full_request=full_request,
+        full_geometry_certificate=full_geometry_certificate,
+        binding=binding,
+        policy=policy,
+    )
+    relation_review_eligibility = (
+        assess_visual_relation_fusion_eligibility(
+            request=full_request,
+            base_certificate=full_geometry_certificate,
+            policy=policy,
+            quality_context=full_quality_context,
+        )
+    )
+    evidence_certificate = fuse_claim_evidence(
+        full_request=full_request,
+        full_geometry_certificate=full_geometry_certificate,
+        compilation=compilation,
+        binding=binding,
+        visual_request=request,
+        final_visual_certificate=geometry_certificate,
+        projection=projection,
+        relation_review_quality=full_quality_context,
+    )
+    return VisualGroundingRecertificationResult(
+        full_request=full_request,
+        full_geometry_certificate=full_geometry_certificate,
+        instruction_initial_compilation=compilation,
+        instruction_evidence_binding=binding,
+        request=request,
+        geometry_certificate=geometry_certificate,
+        evidence_projection=projection,
+        relation_review_eligibility=relation_review_eligibility,
+        relation_fusion=None,
+        projected_certificate=geometry_certificate,
+        certificate=full_geometry_certificate,
+        evidence_certificate=evidence_certificate,
+        source_observation_semantic_sha256=(
+            semantic_sha256(observation)
+        ),
+        source_quality_context_semantic_sha256=(
+            None
+            if quality_context is None
+            else semantic_sha256(quality_context)
+        ),
+    )
+
+
+def fuse_visual_recertification_relation(
+    *,
+    recertification: VisualGroundingRecertificationResult,
+    observation: VisualGroundingObservation,
+    quality_context: RelationReviewQualityContext,
+    relation_observation: RelationGraphObservation,
+    relation_request: Optional[RelationGraphRequest] = None,
+    policy: VisualGroundingPolicy,
+) -> VisualGroundingRecertificationResult:
+    """Fuse a post-reconciliation relation review into bound new claims."""
+
+    if (
+        semantic_sha256(observation)
+        != recertification.source_observation_semantic_sha256
+    ):
+        raise ValueError(
+            "relation fusion observation differs from recertification source"
+        )
+    if (
+        quality_context.observation_semantic_sha256
+        != semantic_sha256(observation)
+        or (
+            recertification.source_quality_context_semantic_sha256
+            is not None
+            and semantic_sha256(quality_context)
+            != recertification.source_quality_context_semantic_sha256
+        )
+    ):
+        raise ValueError(
+            "relation fusion quality context differs from recertification source"
+        )
+    full_observation = _project_observation_to_request(
+        observation=observation,
+        request=recertification.full_request,
+    )
+    recomputed_full_certificate = certify_visual_grounding(
+        request=recertification.full_request,
+        observation=full_observation,
+        policy=policy,
+    )
+    if (
+        semantic_sha256(recomputed_full_certificate)
+        != semantic_sha256(
+            recertification.full_geometry_certificate
+        )
+    ):
+        raise ValueError(
+            "recertification geometry certificate is not bound to observation"
+        )
+    full_quality_context = _project_quality_context(
+        quality_context=quality_context,
+        source_observation=observation,
+        observation=full_observation,
+        request=recertification.full_request,
+    )
+    assert full_quality_context is not None
+    fusion = fuse_visual_relation_evidence(
+        request=recertification.full_request,
+        base_certificate=recertification.full_geometry_certificate,
+        policy=policy,
+        relation_observation=relation_observation,
+        relation_request=relation_request,
+        base_observation=full_observation,
+        quality_context=full_quality_context,
+    )
+    projected_certificate = project_final_visual_certificate(
+        full_request=recertification.full_request,
+        full_certificate=fusion.final_certificate,
+        visual_request=recertification.request,
+        projection=recertification.evidence_projection,
+        policy=policy,
+    )
+    evidence_certificate = fuse_claim_evidence(
+        full_request=recertification.full_request,
+        full_geometry_certificate=(
+            recertification.full_geometry_certificate
+        ),
+        compilation=(
+            recertification.instruction_initial_compilation
+        ),
+        binding=recertification.instruction_evidence_binding,
+        visual_request=recertification.request,
+        final_visual_certificate=projected_certificate,
+        projection=recertification.evidence_projection,
+        relation_review_quality=full_quality_context,
+    )
+    return replace(
+        recertification,
+        relation_review_eligibility=fusion.precall_eligibility,
+        relation_fusion=fusion,
+        projected_certificate=projected_certificate,
+        certificate=fusion.final_certificate,
+        evidence_certificate=evidence_certificate,
     )
 
 
@@ -376,10 +661,10 @@ def build_relation_review_quality_context(
     if adaptive_color_regions is not None and adaptive_color_regions.workspace_support is not None:
         table_id = _unique_table_entity(region_request)
         if table_id is not None:
-            strong_surface_ids.add(table_id)
-            evidence_basis[table_id] = (evidence_basis.get(table_id, "") + "+surface:numpy-pillow-adaptive-color-v1").lstrip(
-                "+"
-            )
+            evidence_basis[table_id] = (
+                evidence_basis.get(table_id, "")
+                + "+surface_hypothesis:numpy-pillow-adaptive-color-v1"
+            ).lstrip("+")
     if adaptive_fixture_surfaces is not None:
         for proposal in adaptive_fixture_surfaces.proposals:
             if proposal.status == "RESOLVED":
@@ -409,8 +694,15 @@ def run_visual_grounding_stage(
     max_attempts: int = 3,
     coordinate_grid: bool = True,
     instruction: Optional[str] = None,
+    run_relation_review: bool = True,
 ) -> VisualGroundingStageResult:
-    """Collect edge-blind regions and produce the deterministic certificate."""
+    """Collect edge-blind regions and produce the deterministic certificate.
+
+    ``run_relation_review=False`` lets an orchestrator defer the optional
+    relation call until deterministic region geometry has selected a smaller
+    edge-blind entity roster.  Eligibility is still computed and recorded, so
+    deferral cannot silently turn an ineligible review into an authorized one.
+    """
 
     output = Path(output_directory).expanduser().resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -567,8 +859,8 @@ def run_visual_grounding_stage(
             relation_review_quality,
         )
     relation_review_eligibility = assess_visual_relation_fusion_eligibility(
-        request=request,
-        base_certificate=geometry_certificate,
+        request=full_request,
+        base_certificate=full_geometry_certificate,
         policy=policy,
         quality_context=relation_review_quality,
     )
@@ -579,9 +871,17 @@ def run_visual_grounding_stage(
 
     relation_graph_result: Optional[RelationGraphStageResult] = None
     relation_fusion: Optional[VisualRelationFusionResult] = None
-    certificate = geometry_certificate
+    projected_certificate = geometry_certificate
+    certificate = full_geometry_certificate
     relation_graph_calls = 0
-    if relation_review_eligibility.should_run_relation_review:
+    relation_review_deferred = (
+        relation_review_eligibility.should_run_relation_review
+        and not run_relation_review
+    )
+    if (
+        relation_review_eligibility.should_run_relation_review
+        and run_relation_review
+    ):
         relation_graph_result = run_relation_graph_stage(
             request=region_request,
             image_path=normalized_path,
@@ -592,10 +892,11 @@ def run_visual_grounding_stage(
         relation_graph_calls = relation_graph_result.actual_vlm_calls
         if relation_graph_result.observation is not None:
             relation_fusion = fuse_visual_relation_evidence(
-                request=request,
-                base_certificate=geometry_certificate,
+                request=full_request,
+                base_certificate=full_geometry_certificate,
                 policy=policy,
                 relation_observation=relation_graph_result.observation,
+                relation_request=relation_graph_result.request,
                 base_observation=observation,
                 quality_context=relation_review_quality,
             )
@@ -604,7 +905,18 @@ def run_visual_grounding_stage(
                 relation_fusion,
             )
             certificate = relation_fusion.final_certificate
+            projected_certificate = project_final_visual_certificate(
+                full_request=full_request,
+                full_certificate=certificate,
+                visual_request=request,
+                projection=evidence_projection,
+                policy=policy,
+            )
 
+    _write_model(
+        output / "projected_certificate.json",
+        projected_certificate,
+    )
     _write_model(output / "certificate.json", certificate)
     evidence_certificate = fuse_claim_evidence(
         full_request=full_request,
@@ -612,7 +924,7 @@ def run_visual_grounding_stage(
         compilation=instruction_initial_compilation,
         binding=instruction_evidence_binding,
         visual_request=request,
-        final_visual_certificate=certificate,
+        final_visual_certificate=projected_certificate,
         projection=evidence_projection,
         relation_review_quality=relation_review_quality,
     )
@@ -644,8 +956,13 @@ def run_visual_grounding_stage(
         "actual_vlm_calls": actual_calls,
         "region_vlm_calls": region_calls,
         "relation_graph_vlm_calls": relation_graph_calls,
-        "certificate_status": evidence_certificate.status,
+        # Keep the generic field aligned with certificate.json and release.
+        # Multi-source evidence has its own explicit status below.
+        "certificate_status": certificate.status,
         "visual_certificate_status": certificate.status,
+        "projected_visual_certificate_status": (
+            projected_certificate.status
+        ),
         "evidence_certificate_status": evidence_certificate.status,
         "full_geometry_certificate_status": (full_geometry_certificate.status),
         "geometry_certificate_status": geometry_certificate.status,
@@ -660,6 +977,7 @@ def run_visual_grounding_stage(
         },
         "region_stage_artifacts": region_stage_artifacts,
         "relation_review_eligibility": (relation_review_eligibility.model_dump(mode="json")),
+        "relation_review_deferred": relation_review_deferred,
         "relation_fusion_applied": relation_fusion is not None,
         "relation_review_quality_bound": (relation_review_quality is not None),
         "semantic_review_vlm_calls_included": False,
@@ -685,6 +1003,7 @@ def run_visual_grounding_stage(
         relation_review_eligibility=relation_review_eligibility,
         relation_graph_result=relation_graph_result,
         relation_fusion=relation_fusion,
+        projected_certificate=projected_certificate,
         certificate=certificate,
         evidence_certificate=evidence_certificate,
         normalized_image_path=normalized_path,
@@ -697,14 +1016,17 @@ def run_visual_grounding_stage(
 
 
 __all__ = [
+    "VisualGroundingRecertificationResult",
     "VisualGroundingStageResult",
     "VisualGroundingObservationDraft",
     "VisualRegionEntitySpec",
     "VisualRegionRequest",
     "build_relation_review_quality_context",
     "build_visual_region_request",
+    "fuse_visual_recertification_relation",
     "normalize_visual_image",
     "render_visual_region_prompt",
+    "recertify_visual_grounding_observation",
     "run_visual_grounding_stage",
     "validate_visual_observation_context",
 ]

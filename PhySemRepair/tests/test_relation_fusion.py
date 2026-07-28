@@ -9,12 +9,15 @@ from physemrepair.pddl_parsing import parse_problem_text
 from physemrepair.physical_contract import load_physical_contract
 from physemrepair.relation_fusion import (
     RelationReviewQualityContext,
+    all_visual_relation_blockers_reviewable_except,
     assess_visual_relation_fusion_eligibility,
     fuse_visual_relation_evidence,
 )
 from physemrepair.relation_graph_review import (
     PhysicalParentAssignment,
+    RelationGraphEntitySpec,
     RelationGraphObservation,
+    RelationGraphRequest,
 )
 from physemrepair.visual_grounding_verifier import (
     NormalizedBox,
@@ -130,10 +133,12 @@ def _relation_observation(
                 evidence_cues=["rack has no requested parent in view"],
             )
         )
-    assert {entity.object_id for entity in request.entities} == {
+    assert {
         "bowl",
         "rack",
-    }
+    }.issubset(
+        {entity.object_id for entity in request.entities}
+    )
     return RelationGraphObservation(
         schema_version="unidomain-relation-graph-observation-v1",
         image=image,
@@ -197,6 +202,133 @@ def test_precall_eligibility_returns_exact_rack_depth_claim_ids():
     assert decision.should_run_relation_review is True
     assert decision.eligible_claim_ids == [relation_id]
     assert decision.reason == "eligible"
+
+
+def test_scene_root_exemption_keeps_unrelated_blockers_strict():
+    problem = parse_problem_text(
+        """
+        (define (problem scene-root-exemption)
+          (:domain d)
+          (:objects robot rack bowl root)
+          (:init
+            (rack rack)
+            (bowl bowl)
+            (hand_free robot)
+            (on_rack bowl rack)
+            (on_floor root))
+          (:goal (and (on_rack bowl rack) (on_floor root)))
+        )
+        """
+    )
+    request = build_visual_grounding_request(
+        problem=problem,
+        plan=[],
+        contract=CONTRACT,
+        image=IMAGE,
+    )
+    observation = VisualGroundingObservation(
+        schema_version="unidomain-visual-grounding-observation-v1",
+        image=IMAGE,
+        gravity_axis="positive_y",
+        producer="scene-root-test-observer",
+        entities=[
+            _visible("bowl", (200, 100, 400, 350)),
+            _visible("rack", (100, 250, 900, 700)),
+            _visible("root", (450, 500, 550, 600)),
+        ],
+    )
+    certificate = certify_visual_grounding(
+        request=request,
+        observation=observation,
+        policy=POLICY,
+    )
+    floor_claim_id = next(
+        claim.claim_id
+        for claim in request.claims
+        if claim.predicate == "on_floor"
+    )
+
+    ordinary = assess_visual_relation_fusion_eligibility(
+        request=request,
+        base_certificate=certificate,
+        policy=POLICY,
+    )
+    specialized = (
+        all_visual_relation_blockers_reviewable_except(
+            request=request,
+            base_certificate=certificate,
+            policy=POLICY,
+            exempt_claim_ids={floor_claim_id},
+        )
+    )
+
+    assert ordinary.should_run_relation_review is False
+    assert specialized is True
+    assert (
+        all_visual_relation_blockers_reviewable_except(
+            request=request,
+            base_certificate=certificate,
+            policy=POLICY,
+            exempt_claim_ids={
+                next(
+                    claim.claim_id
+                    for claim in request.claims
+                    if claim.kind == "object_identity"
+                    and claim.subject == "root"
+                )
+            },
+        )
+        is False
+    )
+
+
+def test_partial_unique_rack_item_is_relation_review_eligible():
+    request = _request()
+    observation = VisualGroundingObservation(
+        schema_version="unidomain-visual-grounding-observation-v1",
+        image=IMAGE,
+        gravity_axis="positive_y",
+        producer="partial-mask-plus-fixture-observer",
+        entities=[
+            VisualEntityObservation(
+                object_id="bowl",
+                status="PARTIALLY_VISIBLE",
+                region_source="mask_bbox",
+                bbox=NormalizedBox(
+                    x_min=200,
+                    y_min=100,
+                    x_max=400,
+                    y_max=220,
+                ),
+                confidence=0.95,
+                visible_cues=["unique color region; lower extent occluded by rack"],
+            ),
+            _visible("rack", (100, 250, 900, 700)),
+        ],
+    )
+    certificate = certify_visual_grounding(
+        request=request,
+        observation=observation,
+        policy=POLICY,
+    )
+    relation_id = _relation_claim_id(request)
+    relation_result = next(
+        result
+        for result in certificate.claim_results
+        if result.claim_id == relation_id
+    )
+
+    assert relation_result.status == "UNKNOWN"
+    assert {issue.code for issue in relation_result.issues} == {
+        "contact_extent_incomplete"
+    }
+    decision = assess_visual_relation_fusion_eligibility(
+        request=request,
+        base_certificate=certificate,
+        policy=POLICY,
+    )
+    assert decision.should_run_relation_review is True
+    assert decision.eligible_claim_ids == [relation_id]
 
 
 def test_only_exact_rack_depth_unknown_is_upgraded_by_strong_same_image_edge():
@@ -342,6 +474,14 @@ def test_weak_rack_fail_is_eligible_but_strong_bbox_fail_is_not():
             "on_table",
             "table",
             "fixture_support_surface_missing",
+            "direct_support",
+            "visible_contact",
+        ),
+        (
+            "direct_support",
+            "on_table",
+            "table",
+            "competing_rack_membership_unresolved",
             "direct_support",
             "visible_contact",
         ),
@@ -679,7 +819,7 @@ def test_relation_receipt_or_gravity_mismatch_never_upgrades(
     assert result.final_certificate_status == "UNKNOWN"
 
 
-def test_relation_roster_mismatch_never_upgrades():
+def test_unbound_partial_relation_roster_never_upgrades():
     request, base = _base_certificate()
 
     result = fuse_visual_relation_evidence(
@@ -693,7 +833,112 @@ def test_relation_roster_mismatch_never_upgrades():
     )
 
     assert result.relation_context_valid is False
-    assert result.relation_context_issues == ["entity_roster_mismatch"]
+    assert result.relation_context_issues == [
+        "entity_roster_mismatch"
+    ]
+    assert result.upgraded_claim_ids == []
+    assert result.final_certificate_status == "UNKNOWN"
+
+
+def test_exact_bound_relation_subrequest_can_upgrade_one_claim():
+    request = _request()
+    request = VisualGroundingRequest.model_validate(
+        request.model_copy(
+            update={
+                "entities": [
+                    *request.entities,
+                    VisualEntitySpec(
+                        object_id="irrelevant",
+                        type_predicates=["block"],
+                        required_identity=False,
+                        can_directly_support=True,
+                    ),
+                ]
+            }
+        ).model_dump(mode="json")
+    )
+    observation = VisualGroundingObservation(
+        schema_version=(
+            "unidomain-visual-grounding-observation-v1"
+        ),
+        image=IMAGE,
+        gravity_axis="positive_y",
+        producer="base-region-model",
+        entities=[
+            _visible("bowl", (200, 100, 400, 350)),
+            _visible("rack", (100, 250, 900, 700)),
+            _visible("irrelevant", (800, 100, 900, 200)),
+        ],
+    )
+    base = certify_visual_grounding(
+        request=request,
+        observation=observation,
+        policy=POLICY,
+    )
+    relation_request = RelationGraphRequest(
+        schema_version="unidomain-relation-graph-request-v1",
+        image=IMAGE,
+        gravity_axis="positive_y",
+        entities=[
+            RelationGraphEntitySpec(
+                object_id=entity.object_id,
+                type_predicates=list(entity.type_predicates),
+            )
+            for entity in request.entities
+            if entity.object_id in {"bowl", "rack"}
+        ],
+    )
+    relation = _relation_observation(request)
+
+    result = fuse_visual_relation_evidence(
+        request=request,
+        base_certificate=base,
+        policy=POLICY,
+        relation_observation=relation,
+        relation_request=relation_request,
+    )
+
+    assert result.schema_version.endswith("-v3")
+    assert result.relation_context_valid is True
+    assert result.relation_request_semantic_sha256 is not None
+    assert result.final_certificate.schema_version.endswith("-v3")
+    assert result.final_certificate.is_bound_to_relation_request(
+        relation_request
+    )
+    assert result.upgraded_claim_ids == [
+        "relation:on_rack:bowl:rack"
+    ]
+    assert result.final_certificate_status == "PASS"
+
+
+def test_relation_entity_outside_full_roster_never_upgrades():
+    request, base = _base_certificate()
+    relation = _relation_observation(request)
+    relation = relation.model_copy(
+        update={
+            "assignments": [
+                *relation.assignments,
+                PhysicalParentAssignment(
+                    child_id="intruder",
+                    status="UNOBSERVED",
+                    confidence=0.9,
+                    evidence_cues=["not part of the frozen request"],
+                ),
+            ]
+        }
+    )
+
+    result = fuse_visual_relation_evidence(
+        request=request,
+        base_certificate=base,
+        policy=POLICY,
+        relation_observation=relation,
+    )
+
+    assert result.relation_context_valid is False
+    assert result.relation_context_issues == [
+        "entity_roster_mismatch"
+    ]
     assert result.upgraded_claim_ids == []
     assert result.final_certificate_status == "UNKNOWN"
 

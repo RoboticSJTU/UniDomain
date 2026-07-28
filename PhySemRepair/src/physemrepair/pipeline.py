@@ -8,6 +8,7 @@ plan.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from importlib import resources
@@ -19,15 +20,21 @@ from physemrepair.affordance_guard import (
 )
 from physemrepair.evidence_provenance import (
     EvidenceGroundingCertificate,
+    semantic_sha256,
 )
 from physemrepair.graph_verifier import (
     GraphPlanCertificate,
     certify_graph_plan,
 )
+from physemrepair.identity_scope import (
+    detect_cross_pass_identity_conflicts,
+    expand_goal_conditioned_physical_scope,
+)
 from physemrepair.models import (
     GoalStateReview,
     PhysicalStateReview,
     PlanInvariantValidation,
+    PlanStep,
     ProblemView,
     ReconstructionResult,
 )
@@ -42,6 +49,14 @@ from physemrepair.physical_contract import (
 from physemrepair.physical_invariant_verifier import (
     validate_plan_physical_invariants,
 )
+from physemrepair.relation_fusion import (
+    RelationReviewQualityContext,
+    all_visual_relation_blockers_reviewable_except,
+)
+from physemrepair.relation_graph_review import (
+    RelationGraphRequest,
+    run_relation_graph_stage,
+)
 from physemrepair.release_policy import (
     all_acceptance_certificates_pass,
 )
@@ -55,6 +70,10 @@ from physemrepair.review_protocol import (
 from physemrepair.routing import (
     SelectiveRepairDecision,
     decide_selective_repair,
+)
+from physemrepair.scene_surface_reconciliation import (
+    SceneSurfaceReconciliationResult,
+    reconcile_scene_root_supports,
 )
 from physemrepair.state_reconstruction import (
     goal_review_validation_feedback,
@@ -71,10 +90,18 @@ from physemrepair.symbolic_plan_verifier import (
     validate_symbolic_plan,
 )
 from physemrepair.visual_evidence_stage import (
+    VisualGroundingRecertificationResult,
+    VisualRegionRequest,
+    build_visual_region_request,
+    fuse_visual_recertification_relation,
+    recertify_visual_grounding_observation,
     run_visual_grounding_stage,
 )
 from physemrepair.visual_grounding_verifier import (
     VisualGroundingCertificate,
+    VisualGroundingObservation,
+    VisualGroundingPolicy,
+    VisualGroundingRequest,
     certify_visual_grounding,
     load_visual_grounding_policy,
     not_applicable_visual_request,
@@ -171,6 +198,488 @@ def _problem_tuple(problem: ProblemView):
 def _save_problem_view(problem: ProblemView, path: Path) -> None:
     objects, init, goal = _problem_tuple(problem)
     save_problem(objects, init, goal, path)
+
+
+@dataclass(frozen=True)
+class _GuardedReplan:
+    """One fully materialized planner attempt and its local certificates."""
+
+    meta_domain: dict[str, object]
+    problem: ProblemView
+    stackable_objects: set[str]
+    plan_path: Optional[Path]
+    plan: Optional[list[PlanStep]]
+    graph_certificate: Optional[GraphPlanCertificate]
+    invariant_validation: Optional[PlanInvariantValidation]
+    symbolic_validation: Optional[SymbolicPlanValidation]
+    output_directory: Path
+
+
+def _run_guarded_replan(
+    *,
+    meta_domain: Mapping[str, object],
+    problem: ProblemView,
+    contract: PhysicalSemanticContract,
+    output_directory: Path,
+) -> _GuardedReplan:
+    """Compile guards, invoke the planner, and bind three certificates."""
+
+    guarded_meta, guarded_problem, stackable = compile_stack_affordance_guard(
+        meta_domain=meta_domain,
+        problem=problem,
+        contract=contract,
+    )
+    output_directory.mkdir()
+    guarded_meta_path = output_directory / "meta_domain.json"
+    guarded_problem_path = output_directory / "candidate_problem.json"
+    save_domain(
+        guarded_meta["predicates"],
+        guarded_meta["operators"],
+        guarded_meta_path,
+    )
+    _save_problem_view(guarded_problem, guarded_problem_path)
+    _write_json(
+        output_directory / "guard_report.json",
+        {
+            "schema_version": "physemrepair-affordance-guard-report-v1",
+            "stackable_objects": sorted(stackable),
+            "guarded_actions": [
+                *contract.stack_action_names,
+                *contract.unstack_action_names,
+            ],
+        },
+    )
+    best_plan = planning(
+        guarded_meta_path,
+        [_problem_tuple(guarded_problem)],
+        output_directory / "planner",
+    )
+    if best_plan is None:
+        return _GuardedReplan(
+            meta_domain=guarded_meta,
+            problem=guarded_problem,
+            stackable_objects=stackable,
+            plan_path=None,
+            plan=None,
+            graph_certificate=None,
+            invariant_validation=None,
+            symbolic_validation=None,
+            output_directory=output_directory,
+        )
+
+    plan_path = Path(best_plan)
+    plan = parse_plan_text(plan_path.read_text(encoding="utf-8"))
+    graph = certify_graph_plan(
+        problem=problem,
+        plan=plan,
+        contract=contract,
+    )
+    invariant = validate_plan_physical_invariants(
+        problem=problem,
+        plan=plan,
+        contract=contract,
+    )
+    symbolic = validate_symbolic_plan(
+        meta_domain=guarded_meta,
+        problem=guarded_problem,
+        plan=plan,
+    )
+    _write_json(
+        output_directory / "candidate_validation.json",
+        _validation_payload(
+            graph=graph,
+            invariant=invariant,
+            symbolic=symbolic,
+        ),
+    )
+    return _GuardedReplan(
+        meta_domain=guarded_meta,
+        problem=guarded_problem,
+        stackable_objects=stackable,
+        plan_path=plan_path,
+        plan=plan,
+        graph_certificate=graph,
+        invariant_validation=invariant,
+        symbolic_validation=symbolic,
+        output_directory=output_directory,
+    )
+
+
+def _write_visual_recertification(
+    *,
+    result: VisualGroundingRecertificationResult,
+    output_directory: Path,
+    source_observation: Optional[
+        VisualGroundingObservation
+    ] = None,
+    region_vlm_calls: int = 0,
+    relation_graph_vlm_calls: int = 0,
+    relation_graph_observation_reused: bool = False,
+) -> None:
+    """Persist every binding used by visual re-certification."""
+
+    if (
+        source_observation is not None
+        and semantic_sha256(source_observation)
+        != result.source_observation_semantic_sha256
+    ):
+        raise ValueError(
+            "recertification artifact observation binding mismatch"
+        )
+    artifacts = {
+        "full_request.json": result.full_request,
+        "full_geometry_certificate.json": (
+            result.full_geometry_certificate
+        ),
+        "instruction_initial_compilation.json": (
+            result.instruction_initial_compilation
+        ),
+        "instruction_evidence_binding.json": (
+            result.instruction_evidence_binding
+        ),
+        "request.json": result.request,
+        "geometry_certificate.json": result.geometry_certificate,
+        "evidence_projection.json": result.evidence_projection,
+        "relation_review_eligibility.json": (
+            result.relation_review_eligibility
+        ),
+        "projected_certificate.json": (
+            result.projected_certificate
+        ),
+        "certificate.json": result.certificate,
+        "evidence_certificate.json": result.evidence_certificate,
+    }
+    if result.relation_fusion is not None:
+        artifacts["relation_fusion.json"] = result.relation_fusion
+    for name, artifact in artifacts.items():
+        _write_json(
+            output_directory / name,
+            artifact.model_dump(mode="json"),
+        )
+    _write_json(
+        output_directory / "call_accounting.json",
+        {
+            "schema_version": (
+                "unidomain-visual-grounding-accounting-v1"
+            ),
+            "actual_vlm_calls": (
+                region_vlm_calls + relation_graph_vlm_calls
+            ),
+            "region_vlm_calls": region_vlm_calls,
+            "relation_graph_vlm_calls": (
+                relation_graph_vlm_calls
+            ),
+            # The generic status always mirrors certificate.json, which is
+            # the strict full-request certificate used by release.
+            "certificate_status": result.certificate.status,
+            "visual_certificate_status": result.certificate.status,
+            "projected_visual_certificate_status": (
+                result.projected_certificate.status
+            ),
+            "evidence_certificate_status": (
+                result.evidence_certificate.status
+            ),
+            "observation_reused": (
+                source_observation is not None
+                and region_vlm_calls == 0
+            ),
+            "observation_refreshed": region_vlm_calls > 0,
+            "source_observation_semantic_sha256": (
+                None
+                if source_observation is None
+                else semantic_sha256(source_observation)
+            ),
+            "full_request_semantic_sha256": (
+                semantic_sha256(result.full_request)
+            ),
+            "relation_graph_upgrade_reused": (
+                relation_graph_observation_reused
+            ),
+        },
+    )
+
+
+def _build_scene_relation_region_request(
+    *,
+    request: VisualRegionRequest,
+    reconciliation: SceneSurfaceReconciliationResult,
+    claim_request: Optional[VisualGroundingRequest] = None,
+    certificate: Optional[VisualGroundingCertificate] = None,
+) -> tuple[VisualRegionRequest, list[str]]:
+    """Remove only geometry-verified non-root stack members from a review.
+
+    The remaining roster is still edge blind: it preserves every
+    action-relevant entity and fixture from the original visual request except
+    for internal chain members whose consecutive contacts were already proved
+    by complete, strong pixel boxes and already PASS full-geometry claims.
+    Candidate edges are never exposed to the relation model; this check only
+    prevents pruning an entity that is still needed to review a blocker.
+    """
+
+    if (claim_request is None) != (certificate is None):
+        raise ValueError(
+            "claim request and certificate must be supplied together"
+        )
+    result_by_id = (
+        {}
+        if certificate is None
+        else {
+            result.claim_id: result
+            for result in certificate.claim_results
+        }
+    )
+    claim_by_edge = (
+        {}
+        if claim_request is None
+        else {
+            (claim.subject, claim.target): claim.claim_id
+            for claim in claim_request.claims
+            if claim.kind == "direct_support"
+            and claim.target is not None
+        }
+    )
+    if (
+        claim_request is not None
+        and certificate is not None
+        and (
+            certificate.request_sha256
+            != semantic_sha256(claim_request)
+            or set(certificate.claim_ids)
+            != {
+                claim.claim_id
+                for claim in claim_request.claims
+            }
+        )
+    ):
+        raise ValueError(
+            "full geometry certificate targets another claim request"
+        )
+
+    verified_internal_members: set[str] = set()
+    unresolved_chain_entities: set[str] = set()
+    for chain in reconciliation.chain_results:
+        selected = chain.selected_top_to_bottom
+        if (
+            selected is None
+            or chain.disposition not in {"KEPT", "REORDERED"}
+            or len(chain.contacts) != len(selected) - 1
+            or any(contact.status != "SUPPORTED" for contact in chain.contacts)
+        ):
+            continue
+        verified_internal_members.update(selected[:-1])
+        if certificate is not None:
+            for contact in chain.contacts:
+                claim_id = claim_by_edge.get(
+                    (contact.upper, contact.lower)
+                )
+                if (
+                    claim_id is None
+                    or result_by_id[claim_id].status != "PASS"
+                ):
+                    unresolved_chain_entities.update(
+                        {contact.upper, contact.lower}
+                    )
+
+    requested_roots = set(reconciliation.relation_review_subject_ids)
+    source_ids = {entity.object_id for entity in request.entities}
+    unknown_roots = requested_roots.difference(source_ids)
+    if unknown_roots:
+        raise ValueError(
+            "scene relation review roots are absent from the frozen visual "
+            f"roster: {sorted(unknown_roots)}"
+        )
+    verified_internal_members.difference_update(requested_roots)
+    verified_internal_members.difference_update(
+        unresolved_chain_entities
+    )
+    selected_entities = [
+        entity
+        for entity in request.entities
+        if entity.object_id not in verified_internal_members
+    ]
+    if not selected_entities:
+        raise ValueError("scene relation review roster cannot be empty")
+    targeted = VisualRegionRequest.model_validate(
+        request.model_copy(
+            update={"entities": selected_entities}
+        ).model_dump(mode="json")
+    )
+    return targeted, sorted(verified_internal_members)
+
+
+def _relation_request_covers_region_request(
+    *,
+    relation_request: RelationGraphRequest,
+    expected: VisualRegionRequest,
+) -> bool:
+    """Return whether bound relation evidence covers a new targeted roster."""
+
+    if (
+        relation_request.image != expected.image
+        or relation_request.gravity_axis != expected.gravity_axis
+    ):
+        return False
+    available = {
+        entity.object_id: set(entity.type_predicates)
+        for entity in relation_request.entities
+    }
+    return all(
+        entity.object_id in available
+        and available[entity.object_id]
+        == set(entity.type_predicates)
+        for entity in expected.entities
+    )
+
+
+@dataclass(frozen=True)
+class _VisualRecertificationPreparation:
+    result: VisualGroundingRecertificationResult
+    observation: VisualGroundingObservation
+    quality_context: RelationReviewQualityContext
+    normalized_image_path: Optional[Path]
+    missing_entity_ids: list[str]
+    region_refresh_attempted: bool
+    region_refresh_succeeded: bool
+    region_refresh_vlm_calls: int
+
+
+def _prepare_visual_recertification(
+    *,
+    problem: ProblemView,
+    plan: list[PlanStep],
+    contract: PhysicalSemanticContract,
+    policy: VisualGroundingPolicy,
+    observation: VisualGroundingObservation,
+    quality_context: RelationReviewQualityContext,
+    instruction: str,
+    source_image_path: Paths,
+    normalized_image_path: Optional[Path],
+    agent: StructuredReviewAgent,
+    output_directory: Path,
+    max_attempts: int,
+) -> _VisualRecertificationPreparation:
+    """Refresh regions once when a replan introduces new causal entities."""
+
+    result = recertify_visual_grounding_observation(
+        problem=problem,
+        plan=plan,
+        contract=contract,
+        policy=policy,
+        observation=observation,
+        quality_context=quality_context,
+        instruction=instruction,
+    )
+    observed_ids = {
+        entity.object_id for entity in observation.entities
+    }
+    required_ids = {
+        entity.object_id for entity in result.full_request.entities
+    }
+    missing_ids = sorted(required_ids.difference(observed_ids))
+    if not missing_ids:
+        return _VisualRecertificationPreparation(
+            result=result,
+            observation=observation,
+            quality_context=quality_context,
+            normalized_image_path=normalized_image_path,
+            missing_entity_ids=[],
+            region_refresh_attempted=False,
+            region_refresh_succeeded=False,
+            region_refresh_vlm_calls=0,
+        )
+
+    refresh = run_visual_grounding_stage(
+        problem=problem,
+        plan=plan,
+        contract=contract,
+        policy=policy,
+        source_image_path=source_image_path,
+        agent=agent,
+        output_directory=output_directory,
+        max_attempts=max_attempts,
+        instruction=instruction,
+        run_relation_review=False,
+    )
+    refreshed_observation = refresh.observation
+    refreshed_quality = refresh.relation_review_quality
+    if (
+        refreshed_observation is None
+        or refreshed_quality is None
+    ):
+        return _VisualRecertificationPreparation(
+            result=result,
+            observation=observation,
+            quality_context=quality_context,
+            normalized_image_path=normalized_image_path,
+            missing_entity_ids=missing_ids,
+            region_refresh_attempted=True,
+            region_refresh_succeeded=False,
+            region_refresh_vlm_calls=refresh.actual_vlm_calls,
+        )
+    refreshed_ids = {
+        entity.object_id
+        for entity in refreshed_observation.entities
+    }
+    remaining_missing_ids = sorted(
+        required_ids.difference(refreshed_ids)
+    )
+    if remaining_missing_ids:
+        return _VisualRecertificationPreparation(
+            result=result,
+            observation=observation,
+            quality_context=quality_context,
+            normalized_image_path=normalized_image_path,
+            missing_entity_ids=remaining_missing_ids,
+            region_refresh_attempted=True,
+            region_refresh_succeeded=False,
+            region_refresh_vlm_calls=refresh.actual_vlm_calls,
+        )
+    refreshed_result = recertify_visual_grounding_observation(
+        problem=problem,
+        plan=plan,
+        contract=contract,
+        policy=policy,
+        observation=refreshed_observation,
+        quality_context=refreshed_quality,
+        instruction=instruction,
+    )
+    return _VisualRecertificationPreparation(
+        result=refreshed_result,
+        observation=refreshed_observation,
+        quality_context=refreshed_quality,
+        normalized_image_path=refresh.normalized_image_path,
+        missing_entity_ids=missing_ids,
+        region_refresh_attempted=True,
+        region_refresh_succeeded=True,
+        region_refresh_vlm_calls=refresh.actual_vlm_calls,
+    )
+
+
+def _visual_certificate_blockers(
+    certificate: Optional[VisualGroundingCertificate],
+) -> list[str]:
+    if certificate is None or certificate.status in {
+        "PASS",
+        "NOT_APPLICABLE",
+    }:
+        return []
+    blockers = [
+        f"visual_certificate:{issue.code}"
+        for issue in certificate.issues
+    ]
+    for result in certificate.claim_results:
+        if result.status == "PASS":
+            continue
+        if result.issues:
+            blockers.extend(
+                f"{result.claim_id}:{issue.code}"
+                for issue in result.issues
+            )
+        else:
+            blockers.append(
+                f"{result.claim_id}:{result.status.casefold()}"
+            )
+    return list(dict.fromkeys(blockers))
 
 
 def _source_is_verified_passthrough(
@@ -296,6 +805,10 @@ def run_physem_repair(
         meta_domain=meta_domain,
         problem=problem,
         plan=source_plan,
+    )
+    _write_json(
+        output / "route_decision_initial.json",
+        gate.model_dump(mode="json"),
     )
     _write_json(output / "route_decision.json", gate.model_dump(mode="json"))
     _write_json(
@@ -536,6 +1049,132 @@ def run_physem_repair(
                 error=error,
             )
 
+    physical_subjects = list(gate.physical_subjects)
+    if goal_stage is not None:
+        goal_conditioned_scope = expand_goal_conditioned_physical_scope(
+            problem=base_problem,
+            goal_review=goal_stage.validated,
+            contract=contract,
+            existing_subjects=physical_subjects,
+        )
+        _write_json(
+            output / "identity" / "goal_conditioned_physical_scope.json",
+            goal_conditioned_scope.model_dump(mode="json"),
+        )
+        physical_subjects = list(goal_conditioned_scope.subjects_to_review)
+        if goal_conditioned_scope.added_subjects:
+            requested_reviews.add("physical_review")
+            previous_gate = gate
+            effective_payload = gate.model_dump(mode="json")
+            effective_payload.update(
+                {
+                    "route": "targeted_joint_review",
+                    "physical_subjects": sorted(physical_subjects),
+                    "extra_vlm_stages": [
+                        "goal_review",
+                        "physical_review",
+                    ],
+                    "locked_components": [
+                        "unreviewed_initial_state"
+                    ],
+                    "reasons": [
+                        *gate.reasons,
+                        (
+                            "goal-conditioned scope authorized a second-stage "
+                            "physical review for: "
+                            + ", ".join(
+                                goal_conditioned_scope.added_subjects
+                            )
+                        ),
+                    ],
+                }
+            )
+            gate = SelectiveRepairDecision.model_validate(
+                effective_payload
+            )
+            goal_review_payload = (
+                goal_stage.validated.model_dump_json()
+            ).encode("utf-8")
+            _write_json(
+                output / "route_escalation.json",
+                {
+                    "schema_version": (
+                        "unidomain-goal-conditioned-route-escalation-v1"
+                    ),
+                    "previous_route": previous_gate.route,
+                    "effective_route": gate.route,
+                    "added_physical_subjects": (
+                        goal_conditioned_scope.added_subjects
+                    ),
+                    "goal_review_semantic_sha256": hashlib.sha256(
+                        goal_review_payload
+                    ).hexdigest(),
+                    "actual_extra_vlm_stages": (
+                        gate.extra_vlm_stages
+                    ),
+                },
+            )
+            _write_json(
+                output / "route_decision.json",
+                gate.model_dump(mode="json"),
+            )
+
+        identity_audit = detect_cross_pass_identity_conflicts(
+            final_problem=base_problem,
+            first_pass_problem=first_pass,
+            goal_review=goal_stage.validated,
+        )
+        _write_json(
+            output / "identity" / "cross_pass_identity_audit.json",
+            identity_audit.model_dump(mode="json"),
+        )
+        if identity_audit.status == "CONFLICT":
+            semantic_review_vlm_calls = structured_stage_attempt_count(
+                goal_stage.stage_dir
+            )
+            blockers = [
+                *identity_audit.reasons,
+                *(
+                    conflict.explanation
+                    for conflict in identity_audit.conflicts
+                ),
+            ]
+            _write_json(
+                output / "result.json",
+                {
+                    "schema_version": "physemrepair-online-result-v1",
+                    "accepted": False,
+                    "disposition": "cross_pass_identity_unresolved",
+                    "repair_route": gate.route,
+                    "requested_visual_reviews": sorted(requested_reviews),
+                    "source_plan_preserved_byte_for_byte": False,
+                    "source_graph_status": source_graph.status,
+                    "source_invariant_valid": source_invariant.valid,
+                    "source_symbolic_valid": source_symbolic.valid,
+                    "blockers": blockers,
+                    "release_mode": candidate_release_mode,
+                    "call_accounting": {
+                        "semantic_review_vlm_calls": (
+                            semantic_review_vlm_calls
+                        ),
+                        "visual_grounding_vlm_calls": 0,
+                        "total_extra_vlm_calls": (
+                            semantic_review_vlm_calls
+                        ),
+                    },
+                },
+            )
+            return PhySemRepairOutcome(
+                accepted_plan_path=None,
+                accepted_problem=None,
+                gate=gate,
+                source_graph_certificate=source_graph,
+                source_invariant_validation=source_invariant,
+                source_symbolic_validation=source_symbolic,
+                disposition="cross_pass_identity_unresolved",
+                output_directory=output,
+            )
+
     physical_input = None
     physical_stage = None
     if "physical_review" in requested_reviews:
@@ -544,7 +1183,7 @@ def run_physem_repair(
             plan=source_plan,
             contract=contract,
             domain_predicates=domain_predicates,
-            subjects_to_review=gate.physical_subjects,
+            subjects_to_review=physical_subjects,
         )
 
         def validate_physical_candidate(
@@ -655,39 +1294,13 @@ def run_physem_repair(
     if physical_stage is None and reconstruction.problem.init != base_problem.init:
         raise ValueError("A route without physical review changed the locked initial state")
 
-    guarded_meta, guarded_problem, stackable = compile_stack_affordance_guard(
+    guarded_replan = _run_guarded_replan(
         meta_domain=meta_domain,
         problem=reconstruction.problem,
         contract=contract,
+        output_directory=output / "guarded_replan",
     )
-    guarded_dir = output / "guarded_replan"
-    guarded_dir.mkdir()
-    guarded_meta_path = guarded_dir / "meta_domain.json"
-    guarded_problem_path = guarded_dir / "candidate_problem.json"
-    save_domain(
-        guarded_meta["predicates"],
-        guarded_meta["operators"],
-        guarded_meta_path,
-    )
-    _save_problem_view(guarded_problem, guarded_problem_path)
-    _write_json(
-        guarded_dir / "guard_report.json",
-        {
-            "schema_version": "physemrepair-affordance-guard-report-v1",
-            "stackable_objects": sorted(stackable),
-            "guarded_actions": [
-                *contract.stack_action_names,
-                *contract.unstack_action_names,
-            ],
-        },
-    )
-
-    best_plan = planning(
-        guarded_meta_path,
-        [_problem_tuple(guarded_problem)],
-        guarded_dir / "planner",
-    )
-    if best_plan is None:
+    if guarded_replan.plan_path is None:
         _write_json(
             output / "result.json",
             {
@@ -719,34 +1332,32 @@ def run_physem_repair(
             output_directory=output,
         )
 
-    repaired_plan = parse_plan_text(Path(best_plan).read_text(encoding="utf-8"))
-    candidate_graph = certify_graph_plan(
-        problem=reconstruction.problem,
-        plan=repaired_plan,
-        contract=contract,
-    )
-    candidate_invariant = validate_plan_physical_invariants(
-        problem=reconstruction.problem,
-        plan=repaired_plan,
-        contract=contract,
-    )
-    candidate_symbolic = validate_symbolic_plan(
-        meta_domain=guarded_meta,
-        problem=guarded_problem,
-        plan=repaired_plan,
-    )
-    _write_json(
-        guarded_dir / "candidate_validation.json",
-        _validation_payload(
-            graph=candidate_graph,
-            invariant=candidate_invariant,
-            symbolic=candidate_symbolic,
-        ),
-    )
+    best_plan = guarded_replan.plan_path
+    repaired_plan = guarded_replan.plan
+    candidate_graph = guarded_replan.graph_certificate
+    candidate_invariant = guarded_replan.invariant_validation
+    candidate_symbolic = guarded_replan.symbolic_validation
+    assert best_plan is not None
+    assert repaired_plan is not None
+    assert candidate_graph is not None
+    assert candidate_invariant is not None
+    assert candidate_symbolic is not None
     three_certificates_pass = candidate_graph.status == "PASS" and candidate_invariant.valid and candidate_symbolic.valid
+    candidate_problem = reconstruction.problem
     visual_certificate = None
     evidence_certificate = None
     visual_grounding_vlm_calls = 0
+    scene_surface_result: Optional[
+        SceneSurfaceReconciliationResult
+    ] = None
+    scene_surface_reconstruction_succeeded = False
+    scene_surface_replan_attempted = False
+    scene_surface_replan_solved = False
+    scene_surface_recertified = False
+    scene_surface_region_refresh_attempted = False
+    scene_surface_region_refresh_succeeded = False
+    scene_surface_region_refresh_missing_entity_ids: list[str] = []
+    terminal_rejection: Optional[str] = None
     if require_visual_grounding and three_certificates_pass and gate.plan_only_visual_exemption_proven:
         visual_request = not_applicable_visual_request()
         visual_certificate = certify_visual_grounding(
@@ -784,6 +1395,10 @@ def run_physem_repair(
             plan_only_replan_visual_exemption_proven=True,
         )
     elif require_visual_grounding and three_certificates_pass:
+        relation_review_deferred = bool(
+            physical_stage is not None
+            and physical_stage.validated.ordered_support_chains
+        )
         visual_result = run_visual_grounding_stage(
             problem=reconstruction.problem,
             plan=repaired_plan,
@@ -794,6 +1409,7 @@ def run_physem_repair(
             output_directory=output / "visual_grounding",
             max_attempts=visual_grounding_max_attempts,
             instruction=instruction,
+            run_relation_review=not relation_review_deferred,
         )
         visual_certificate = visual_result.certificate
         evidence_certificate = getattr(
@@ -802,28 +1418,691 @@ def run_physem_repair(
             visual_certificate,
         )
         visual_grounding_vlm_calls = visual_result.actual_vlm_calls
-        accepted = all_acceptance_certificates_pass(
-            exact_pddl_valid=candidate_symbolic.valid,
-            physical_invariant_valid=candidate_invariant.valid,
-            graph_plan_status=candidate_graph.status,
-            visual_grounding_status=evidence_certificate.status,
-            repair_route=gate.route,
-            problem_preserved_byte_for_byte=False,
-            plan_preserved_byte_for_byte=False,
-            physical_review_visual_abstention_proven=(
-                gate.route == "targeted_physical_review" and physical_stage is not None and reconstruction.problem is not None
-            ),
+        observation = getattr(visual_result, "observation", None)
+        quality_context = getattr(
+            visual_result,
+            "relation_review_quality",
+            None,
         )
+        initial_relation_stage = getattr(
+            visual_result,
+            "relation_graph_result",
+            None,
+        )
+        scene_relation_observation = (
+            None
+            if initial_relation_stage is None
+            else initial_relation_stage.observation
+        )
+        scene_relation_request = (
+            None
+            if (
+                initial_relation_stage is None
+                or initial_relation_stage.observation is None
+            )
+            else initial_relation_stage.request
+        )
+        adaptive_color_regions = getattr(
+            visual_result,
+            "adaptive_color_regions",
+            None,
+        )
+        if (
+            physical_input is not None
+            and physical_stage is not None
+            and observation is not None
+            and visual_certificate.status != "PASS"
+        ):
+            if quality_context is None:
+                terminal_rejection = (
+                    "scene_surface_quality_context_unavailable"
+                )
+            else:
+                scene_surface_result = reconcile_scene_root_supports(
+                    review_input=physical_input,
+                    review=physical_stage.validated,
+                    observation=observation,
+                    quality_context=quality_context,
+                    contract=contract,
+                    visual_policy=visual_policy,
+                    adaptive_color_regions=adaptive_color_regions,
+                    relation_request=scene_relation_request,
+                    relation_observation=(
+                        scene_relation_observation
+                    ),
+                )
+                deferred_relation_eligible = bool(
+                    relation_review_deferred
+                    and visual_result
+                    .relation_review_eligibility
+                    .should_run_relation_review
+                )
+                full_result_by_id = {
+                    result.claim_id: result
+                    for result in (
+                        visual_result
+                        .full_geometry_certificate
+                        .claim_results
+                    )
+                }
+                scene_root_subject_ids = set(
+                    scene_surface_result
+                    .relation_review_subject_ids
+                )
+                scene_root_exempt_claim_ids = {
+                    claim.claim_id
+                    for claim in visual_result.full_request.claims
+                    if (
+                        claim.kind
+                        in {"direct_support", "floor_support"}
+                        and claim.subject in scene_root_subject_ids
+                        and full_result_by_id[
+                            claim.claim_id
+                        ].status
+                        != "PASS"
+                    )
+                }
+                scene_root_exempt_subject_ids = {
+                    claim.subject
+                    for claim in visual_result.full_request.claims
+                    if claim.claim_id
+                    in scene_root_exempt_claim_ids
+                }
+                scene_relation_reviewable = bool(
+                    relation_review_deferred
+                    and scene_surface_result.status == "ABSTAINED"
+                    and scene_surface_result
+                    .relation_review_recommended
+                    and scene_root_exempt_subject_ids
+                    == scene_root_subject_ids
+                    and all_visual_relation_blockers_reviewable_except(
+                        request=visual_result.full_request,
+                        base_certificate=(
+                            visual_result
+                            .full_geometry_certificate
+                        ),
+                        policy=visual_policy,
+                        exempt_claim_ids=(
+                            scene_root_exempt_claim_ids
+                        ),
+                        quality_context=quality_context,
+                    )
+                )
+                if (
+                    scene_relation_observation is None
+                    and (
+                        scene_relation_reviewable
+                        or (
+                            deferred_relation_eligible
+                            and scene_surface_result.status
+                            in {"UNCHANGED", "NOT_APPLICABLE"}
+                        )
+                    )
+                ):
+                    _write_json(
+                        output
+                        / "scene_surface_reconciliation_pre_relation.json",
+                        scene_surface_result.model_dump(mode="json"),
+                    )
+                    (
+                        targeted_relation_request,
+                        excluded_internal_members,
+                    ) = _build_scene_relation_region_request(
+                        request=visual_result.region_request,
+                        reconciliation=scene_surface_result,
+                        claim_request=visual_result.full_request,
+                        certificate=(
+                            visual_result
+                            .full_geometry_certificate
+                        ),
+                    )
+                    _write_json(
+                        output / "scene_relation_targeting.json",
+                        {
+                            "schema_version": (
+                                "physemrepair-scene-relation-targeting-v1"
+                            ),
+                            "basis": (
+                                "strong_chain_contacts_and_full_geometry_pass"
+                            ),
+                            "source_entity_ids": [
+                                entity.object_id
+                                for entity in (
+                                    visual_result
+                                    .region_request.entities
+                                )
+                            ],
+                            "excluded_verified_internal_chain_members": (
+                                excluded_internal_members
+                            ),
+                            "selected_entity_ids": [
+                                entity.object_id
+                                for entity in (
+                                    targeted_relation_request.entities
+                                )
+                            ],
+                            "requested_scene_root_ids": (
+                                scene_surface_result
+                                .relation_review_subject_ids
+                            ),
+                            "scene_root_exempt_claim_ids": sorted(
+                                scene_root_exempt_claim_ids
+                            ),
+                            "non_scene_blockers_reviewable": (
+                                scene_relation_reviewable
+                                or deferred_relation_eligible
+                            ),
+                        },
+                    )
+                    scene_relation_stage = run_relation_graph_stage(
+                        request=targeted_relation_request,
+                        image_path=visual_result.normalized_image_path,
+                        agent=llm_agent,
+                        output_directory=(
+                            output / "scene_relation_graph_stage"
+                        ),
+                        max_attempts=visual_grounding_max_attempts,
+                    )
+                    visual_grounding_vlm_calls += (
+                        scene_relation_stage.actual_vlm_calls
+                    )
+                    scene_relation_observation = (
+                        scene_relation_stage.observation
+                    )
+                    scene_relation_request = (
+                        None
+                        if scene_relation_observation is None
+                        else scene_relation_stage.request
+                    )
+                    if (
+                        scene_relation_observation is not None
+                        and scene_surface_result.status
+                        == "ABSTAINED"
+                    ):
+                        scene_surface_result = (
+                            reconcile_scene_root_supports(
+                                review_input=physical_input,
+                                review=physical_stage.validated,
+                                observation=observation,
+                                quality_context=quality_context,
+                                contract=contract,
+                                visual_policy=visual_policy,
+                                adaptive_color_regions=(
+                                    adaptive_color_regions
+                                ),
+                                relation_request=(
+                                    scene_relation_request
+                                ),
+                                relation_observation=(
+                                    scene_relation_observation
+                                ),
+                            )
+                        )
+                _write_json(
+                    output / "scene_surface_reconciliation.json",
+                    scene_surface_result.model_dump(mode="json"),
+                )
+                if (
+                    scene_relation_observation is not None
+                    and scene_surface_result.status
+                    in {"UNCHANGED", "NOT_APPLICABLE"}
+                ):
+                    deferred_recertification = (
+                        recertify_visual_grounding_observation(
+                            problem=candidate_problem,
+                            plan=repaired_plan,
+                            contract=contract,
+                            policy=visual_policy,
+                            observation=observation,
+                            quality_context=quality_context,
+                            instruction=instruction,
+                        )
+                    )
+                    if (
+                        deferred_recertification
+                        .relation_review_eligibility
+                        .should_run_relation_review
+                    ):
+                        deferred_recertification = (
+                            fuse_visual_recertification_relation(
+                                recertification=(
+                                    deferred_recertification
+                                ),
+                                observation=observation,
+                                quality_context=quality_context,
+                                relation_observation=(
+                                    scene_relation_observation
+                                ),
+                                relation_request=(
+                                    scene_relation_request
+                                ),
+                                policy=visual_policy,
+                            )
+                        )
+                    _write_visual_recertification(
+                        result=deferred_recertification,
+                        output_directory=(
+                            output
+                            / "visual_grounding"
+                            / "deferred_relation_recertification"
+                        ),
+                        source_observation=observation,
+                        relation_graph_observation_reused=(
+                            deferred_recertification
+                            .relation_fusion is not None
+                            and bool(
+                                deferred_recertification
+                                .relation_fusion
+                                .upgraded_claim_ids
+                            )
+                        ),
+                    )
+                    visual_certificate = (
+                        deferred_recertification.certificate
+                    )
+                    evidence_certificate = (
+                        deferred_recertification
+                        .evidence_certificate
+                    )
+                    scene_surface_recertified = True
+            if (
+                scene_surface_result is not None
+                and scene_surface_result.status == "ABSTAINED"
+            ):
+                terminal_rejection = (
+                    "scene_surface_reconciliation_abstained"
+                )
+            elif (
+                scene_surface_result is not None
+                and scene_surface_result.status == "RECONCILED"
+            ):
+                assert (
+                    scene_surface_result.reconciled_review is not None
+                )
+                scene_reconstruction = reconstruct_problem(
+                    problem=base_problem,
+                    plan=source_plan,
+                    contract=contract,
+                    predicate_descriptors=review_predicates,
+                    physical_input=physical_input,
+                    physical_review=(
+                        scene_surface_result.reconciled_review
+                    ),
+                    goal_input=goal_input,
+                    goal_review=(
+                        None
+                        if goal_stage is None
+                        else goal_stage.validated
+                    ),
+                    min_confidence=review_min_confidence,
+                )
+                if scene_reconstruction.problem is not None:
+                    scene_reconstruction = (
+                        scene_reconstruction.model_copy(
+                            update={
+                                "change_log": [
+                                    *scene_reconstruction.change_log,
+                                    *scene_surface_result.change_log,
+                                ]
+                            }
+                        )
+                    )
+                _write_json(
+                    output / "scene_surface_reconstruction.json",
+                    scene_reconstruction.model_dump(mode="json"),
+                )
+                if scene_reconstruction.problem is None:
+                    terminal_rejection = (
+                        "scene_surface_reconstruction_abstained"
+                    )
+                else:
+                    scene_surface_reconstruction_succeeded = True
+                    scene_surface_replan_attempted = True
+                    scene_replan = _run_guarded_replan(
+                        meta_domain=meta_domain,
+                        problem=scene_reconstruction.problem,
+                        contract=contract,
+                        output_directory=(
+                            output / "scene_surface_replan"
+                        ),
+                    )
+                    if scene_replan.plan_path is None:
+                        terminal_rejection = (
+                            "scene_surface_replan_unsolved"
+                        )
+                    else:
+                        scene_surface_replan_solved = True
+                        assert scene_replan.plan is not None
+                        assert (
+                            scene_replan.graph_certificate is not None
+                        )
+                        assert (
+                            scene_replan.invariant_validation
+                            is not None
+                        )
+                        assert (
+                            scene_replan.symbolic_validation is not None
+                        )
+                        best_plan = scene_replan.plan_path
+                        repaired_plan = scene_replan.plan
+                        candidate_graph = (
+                            scene_replan.graph_certificate
+                        )
+                        candidate_invariant = (
+                            scene_replan.invariant_validation
+                        )
+                        candidate_symbolic = (
+                            scene_replan.symbolic_validation
+                        )
+                        candidate_problem = (
+                            scene_reconstruction.problem
+                        )
+                        three_certificates_pass = (
+                            candidate_graph.status == "PASS"
+                            and candidate_invariant.valid
+                            and candidate_symbolic.valid
+                        )
+                        if not three_certificates_pass:
+                            terminal_rejection = (
+                                "scene_surface_candidate_rejected"
+                            )
+                        else:
+                            recertification_preparation = (
+                                _prepare_visual_recertification(
+                                    problem=candidate_problem,
+                                    plan=repaired_plan,
+                                    contract=contract,
+                                    policy=visual_policy,
+                                    observation=observation,
+                                    quality_context=quality_context,
+                                    instruction=instruction,
+                                    source_image_path=image,
+                                    normalized_image_path=getattr(
+                                        visual_result,
+                                        "normalized_image_path",
+                                        None,
+                                    ),
+                                    agent=llm_agent,
+                                    output_directory=(
+                                        output
+                                        / "scene_surface_replan"
+                                        / "visual_region_refresh"
+                                    ),
+                                    max_attempts=(
+                                        visual_grounding_max_attempts
+                                    ),
+                                )
+                            )
+                            recertification = (
+                                recertification_preparation.result
+                            )
+                            observation = (
+                                recertification_preparation.observation
+                            )
+                            quality_context = (
+                                recertification_preparation
+                                .quality_context
+                            )
+                            recert_normalized_image_path = (
+                                recertification_preparation
+                                .normalized_image_path
+                            )
+                            visual_grounding_vlm_calls += (
+                                recertification_preparation
+                                .region_refresh_vlm_calls
+                            )
+                            scene_surface_region_refresh_attempted = (
+                                recertification_preparation
+                                .region_refresh_attempted
+                            )
+                            scene_surface_region_refresh_succeeded = (
+                                recertification_preparation
+                                .region_refresh_succeeded
+                            )
+                            scene_surface_region_refresh_missing_entity_ids = (
+                                recertification_preparation
+                                .missing_entity_ids
+                            )
+                            if (
+                                scene_surface_region_refresh_attempted
+                                and not (
+                                    scene_surface_region_refresh_succeeded
+                                )
+                            ):
+                                terminal_rejection = (
+                                    "scene_surface_region_refresh_abstained"
+                                )
+                            relation_graph_vlm_calls = 0
+                            relation_graph_observation_reused = False
+                            if (
+                                terminal_rejection is None
+                                and recertification.relation_review_eligibility
+                                .should_run_relation_review
+                            ):
+                                recert_relation_request = (
+                                    build_visual_region_request(
+                                        recertification.full_request
+                                    )
+                                )
+                                (
+                                    recert_relation_request,
+                                    recert_excluded_members,
+                                ) = (
+                                    _build_scene_relation_region_request(
+                                        request=(
+                                            recert_relation_request
+                                        ),
+                                        reconciliation=(
+                                            scene_surface_result
+                                        ),
+                                        claim_request=(
+                                            recertification
+                                            .full_request
+                                        ),
+                                        certificate=(
+                                            recertification
+                                            .full_geometry_certificate
+                                        ),
+                                    )
+                                )
+                                _write_json(
+                                    output
+                                    / "scene_surface_replan"
+                                    / "visual_recertification"
+                                    / "relation_targeting.json",
+                                    {
+                                        "schema_version": (
+                                            "physemrepair-scene-relation-targeting-v1"
+                                        ),
+                                        "basis": (
+                                            "strong_chain_contacts_and_full_geometry_pass"
+                                        ),
+                                        "excluded_verified_internal_chain_members": (
+                                            recert_excluded_members
+                                        ),
+                                        "selected_entity_ids": [
+                                            entity.object_id
+                                            for entity in (
+                                                recert_relation_request
+                                                .entities
+                                            )
+                                        ],
+                                    },
+                                )
+                                can_reuse_relation = bool(
+                                    scene_relation_observation
+                                    is not None
+                                    and scene_relation_request
+                                    is not None
+                                    and _relation_request_covers_region_request(
+                                        relation_request=(
+                                            scene_relation_request
+                                        ),
+                                        expected=(
+                                            recert_relation_request
+                                        ),
+                                    )
+                                )
+                                if can_reuse_relation:
+                                    assert (
+                                        scene_relation_observation
+                                        is not None
+                                    )
+                                    assert (
+                                        scene_relation_request is not None
+                                    )
+                                    recertification = (
+                                        fuse_visual_recertification_relation(
+                                            recertification=(
+                                                recertification
+                                            ),
+                                            observation=observation,
+                                            quality_context=(
+                                                quality_context
+                                            ),
+                                            relation_observation=(
+                                                scene_relation_observation
+                                            ),
+                                            relation_request=(
+                                                scene_relation_request
+                                            ),
+                                            policy=visual_policy,
+                                        )
+                                    )
+                                    relation_graph_observation_reused = bool(
+                                        recertification
+                                        .relation_fusion is not None
+                                        and recertification
+                                        .relation_fusion
+                                        .upgraded_claim_ids
+                                    )
+                                else:
+                                    if (
+                                        recert_normalized_image_path
+                                        is None
+                                    ):
+                                        terminal_rejection = (
+                                            "scene_surface_relation_image_unavailable"
+                                        )
+                                    else:
+                                        relation_stage = (
+                                            run_relation_graph_stage(
+                                                request=(
+                                                    recert_relation_request
+                                                ),
+                                                image_path=(
+                                                    recert_normalized_image_path
+                                                ),
+                                                agent=llm_agent,
+                                                output_directory=(
+                                                    output
+                                                    / "scene_surface_replan"
+                                                    / "visual_recertification"
+                                                    / "relation_graph_stage"
+                                                ),
+                                                max_attempts=(
+                                                    visual_grounding_max_attempts
+                                                ),
+                                            )
+                                        )
+                                        relation_graph_vlm_calls = (
+                                            relation_stage.actual_vlm_calls
+                                        )
+                                        visual_grounding_vlm_calls += (
+                                            relation_graph_vlm_calls
+                                        )
+                                        if (
+                                            relation_stage.observation
+                                            is not None
+                                        ):
+                                            scene_relation_request = (
+                                                relation_stage.request
+                                            )
+                                            recertification = (
+                                                fuse_visual_recertification_relation(
+                                                    recertification=(
+                                                        recertification
+                                                    ),
+                                                    observation=(
+                                                        observation
+                                                    ),
+                                                    quality_context=(
+                                                        quality_context
+                                                    ),
+                                                    relation_observation=(
+                                                        relation_stage
+                                                        .observation
+                                                    ),
+                                                    relation_request=(
+                                                        relation_stage
+                                                        .request
+                                                    ),
+                                                    policy=visual_policy,
+                                                )
+                                            )
+                            _write_visual_recertification(
+                                result=recertification,
+                                output_directory=(
+                                    output
+                                    / "scene_surface_replan"
+                                    / "visual_recertification"
+                                ),
+                                source_observation=observation,
+                                region_vlm_calls=(
+                                    recertification_preparation
+                                    .region_refresh_vlm_calls
+                                ),
+                                relation_graph_vlm_calls=(
+                                    relation_graph_vlm_calls
+                                ),
+                                relation_graph_observation_reused=(
+                                    relation_graph_observation_reused
+                                ),
+                            )
+                            visual_certificate = (
+                                recertification.certificate
+                            )
+                            evidence_certificate = (
+                                recertification.evidence_certificate
+                            )
+                            scene_surface_recertified = True
+        if terminal_rejection is None:
+            accepted = all_acceptance_certificates_pass(
+                exact_pddl_valid=candidate_symbolic.valid,
+                physical_invariant_valid=candidate_invariant.valid,
+                graph_plan_status=candidate_graph.status,
+                visual_grounding_status=(
+                    visual_certificate.status
+                ),
+                repair_route=gate.route,
+                problem_preserved_byte_for_byte=False,
+                plan_preserved_byte_for_byte=False,
+            )
+        else:
+            accepted = False
     elif require_visual_grounding:
         accepted = False
     else:
         accepted = three_certificates_pass
-    if accepted:
+    if terminal_rejection is not None:
+        disposition = terminal_rejection
+    elif accepted:
         disposition = "verified_guarded_replan" if require_visual_grounding else "legacy_three_certificate_guarded_replan"
     elif three_certificates_pass and require_visual_grounding:
         disposition = "visual_grounding_rejected"
     else:
         disposition = "guarded_candidate_rejected"
+    report_blockers = (
+        []
+        if scene_surface_result is None
+        else list(scene_surface_result.blockers)
+    )
+    if terminal_rejection is not None:
+        report_blockers.append(terminal_rejection)
+    report_blockers.extend(
+        _visual_certificate_blockers(visual_certificate)
+    )
+    report_blockers = list(dict.fromkeys(report_blockers))
     report = {
         "schema_version": "physemrepair-online-result-v1",
         "accepted": accepted,
@@ -839,11 +2118,50 @@ def run_physem_repair(
         "candidate_symbolic_valid": candidate_symbolic.valid,
         "visual_grounding_required": require_visual_grounding,
         "plan_only_replan_visual_exemption_proven": (gate.plan_only_visual_exemption_proven),
-        "physical_review_visual_abstention_proven": (
-            gate.route == "targeted_physical_review" and physical_stage is not None and reconstruction.problem is not None
+        "visual_grounding_status": (
+            None if visual_certificate is None else visual_certificate.status
         ),
-        "visual_grounding_status": (None if evidence_certificate is None else evidence_certificate.status),
+        "evidence_grounding_status": (
+            None
+            if evidence_certificate is None
+            else evidence_certificate.status
+        ),
         "pixel_visual_certificate_status": (None if visual_certificate is None else visual_certificate.status),
+        "scene_surface_reconciliation_status": (
+            None
+            if scene_surface_result is None
+            else scene_surface_result.status
+        ),
+        "scene_surface_replan_applied": (
+            scene_surface_replan_solved
+        ),
+        "scene_surface_progress": {
+            "reconciliation_changed_state": (
+                scene_surface_result is not None
+                and scene_surface_result.status == "RECONCILED"
+            ),
+            "reconstruction_succeeded": (
+                scene_surface_reconstruction_succeeded
+            ),
+            "replan_attempted": scene_surface_replan_attempted,
+            "replan_solved": scene_surface_replan_solved,
+            "recertified": scene_surface_recertified,
+            "released": bool(
+                accepted and scene_surface_recertified
+            ),
+        },
+        "scene_surface_region_refresh": {
+            "attempted": (
+                scene_surface_region_refresh_attempted
+            ),
+            "succeeded": (
+                scene_surface_region_refresh_succeeded
+            ),
+            "missing_entity_ids": (
+                scene_surface_region_refresh_missing_entity_ids
+            ),
+        },
+        "blockers": report_blockers,
         "release_mode": candidate_release_mode,
         "call_accounting": {
             "semantic_review_vlm_calls": semantic_review_vlm_calls,
@@ -854,12 +2172,12 @@ def run_physem_repair(
     _write_json(output / "result.json", report)
     if accepted:
         _save_problem_view(
-            reconstruction.problem,
+            candidate_problem,
             output / "accepted_problem.json",
         )
     return PhySemRepairOutcome(
         accepted_plan_path=Path(best_plan) if accepted else None,
-        accepted_problem=reconstruction.problem if accepted else None,
+        accepted_problem=candidate_problem if accepted else None,
         gate=gate,
         source_graph_certificate=source_graph,
         source_invariant_validation=source_invariant,

@@ -714,6 +714,133 @@ def project_visual_evidence(
     return visual_request, visual_certificate, projection
 
 
+def project_final_visual_certificate(
+    *,
+    full_request: VisualGroundingRequest,
+    full_certificate: VisualGroundingCertificate,
+    visual_request: VisualGroundingRequest,
+    projection: EvidenceProjection,
+    policy: VisualGroundingPolicy,
+) -> VisualGroundingCertificate:
+    """Project a post-fusion full certificate onto the retained visual claims.
+
+    Instruction projection decides which claims are retained before any
+    relation review.  If relation fusion later upgrades one of those retained
+    claims, the projected audit certificate must reflect that upgrade while
+    remaining bound to the smaller visual request.  This helper never changes
+    the strict full certificate used for release.
+    """
+
+    if not full_certificate.is_bound_to(
+        request=full_request,
+        policy=policy,
+    ):
+        raise ValueError("full certificate lost request binding")
+    if (
+        projection.full_request_semantic_sha256
+        != semantic_sha256(full_request)
+        or projection.visual_request_semantic_sha256
+        != semantic_sha256(visual_request)
+    ):
+        raise ValueError("projection targets different requests")
+
+    if visual_request.applicability == "NOT_APPLICABLE":
+        if projection.retained_claim_ids:
+            raise ValueError(
+                "a not-applicable visual request cannot retain claims"
+            )
+        return VisualGroundingCertificate(
+            schema_version="unidomain-visual-grounding-certificate-v1",
+            status="NOT_APPLICABLE",
+            applicability="NOT_APPLICABLE",
+            policy_id=policy.policy_id,
+            request_sha256=semantic_sha256(visual_request),
+            image_receipt=None,
+            policy_sha256=semantic_sha256(policy),
+            claim_ids=[],
+            checked_claim_count=0,
+        )
+
+    retained_ids = [
+        claim.claim_id for claim in visual_request.claims
+    ]
+    if set(retained_ids) != set(projection.retained_claim_ids):
+        raise ValueError(
+            "visual request disagrees with retained projection claims"
+        )
+    result_by_id = {
+        result.claim_id: result
+        for result in full_certificate.claim_results
+    }
+    missing = sorted(set(retained_ids).difference(result_by_id))
+    if missing:
+        raise ValueError(
+            f"full certificate is missing retained claims: {missing}"
+        )
+    retained_results = [
+        result_by_id[claim_id] for claim_id in retained_ids
+    ]
+    retained_set = set(retained_ids)
+    retained_issues = [
+        issue
+        for issue in full_certificate.issues
+        if issue.claim_id is None or issue.claim_id in retained_set
+    ]
+    upgraded_ids = [
+        claim_id
+        for claim_id in full_certificate.relation_upgraded_claim_ids
+        if claim_id in retained_set
+    ]
+    relation_observation_sha = None
+    relation_request_sha = None
+    schema_version = (
+        "unidomain-visual-grounding-certificate-v1"
+    )
+    if upgraded_ids:
+        relation_observation_sha = (
+            full_certificate
+            .relation_observation_semantic_sha256
+        )
+        relation_request_sha = (
+            full_certificate.relation_request_semantic_sha256
+        )
+        if relation_observation_sha is None:
+            raise ValueError(
+                "retained relation upgrades lack observation binding"
+            )
+        schema_version = (
+            "unidomain-visual-grounding-certificate-v3"
+            if relation_request_sha is not None
+            else "unidomain-visual-grounding-certificate-v2"
+        )
+
+    statuses = [result.status for result in retained_results]
+    verdicts = [issue.verdict for issue in retained_issues]
+    status: VisualCertificateStatus = "PASS"
+    if "FAIL" in statuses or "FAIL" in verdicts:
+        status = "FAIL"
+    elif "UNKNOWN" in statuses or "UNKNOWN" in verdicts:
+        status = "UNKNOWN"
+    return VisualGroundingCertificate(
+        schema_version=schema_version,
+        status=status,
+        applicability="REQUIRED",
+        policy_id=full_certificate.policy_id,
+        request_sha256=semantic_sha256(visual_request),
+        image_receipt=full_certificate.image_receipt,
+        policy_sha256=full_certificate.policy_sha256,
+        claim_ids=retained_ids,
+        checked_claim_count=len(retained_results),
+        claim_results=retained_results,
+        issues=retained_issues,
+        relation_observation_semantic_sha256=(
+            relation_observation_sha
+        ),
+        relation_request_semantic_sha256=relation_request_sha,
+        relation_upgraded_claim_ids=upgraded_ids,
+    )
+
+
 def fuse_claim_evidence(
     *,
     full_request: VisualGroundingRequest,
@@ -878,6 +1005,7 @@ __all__ = [
     "bind_instruction_evidence",
     "compile_instruction_initial_facts",
     "fuse_claim_evidence",
+    "project_final_visual_certificate",
     "project_visual_evidence",
     "semantic_sha256",
     "text_sha256",

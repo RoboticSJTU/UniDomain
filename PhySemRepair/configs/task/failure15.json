@@ -1,0 +1,7 @@
+{
+  "schema_version": "physemrepair-task-config-v1",
+  "_target_": "physemrepair.datasets.frozen_manifest.FrozenManifestDataset",
+  "manifest": "benchmarks/failure15/manifest.json",
+  "expected_task_count": 15,
+  "task_ids": []
+}

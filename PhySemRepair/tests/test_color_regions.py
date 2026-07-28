@@ -19,6 +19,8 @@ from physemrepair.visual_evidence_stage import (
 )
 from physemrepair.visual_grounding_verifier import (
     NormalizedBox,
+    NormalizedPoint,
+    NormalizedSupportSegment,
     VisualEntityObservation,
     VisualEntitySpec,
     VisualGroundingClaim,
@@ -392,7 +394,9 @@ def test_duplicate_same_family_color_remains_ambiguous(tmp_path):
     assert diagnostic.assignment_margin == 0.0
 
 
-def test_short_family_component_cannot_assert_a_full_object_bottom(tmp_path):
+def test_short_unique_family_component_preserves_identity_but_not_full_extent(
+    tmp_path,
+):
     path = _save(
         tmp_path / "short-bowl.png",
         _draw_family_scene(short_orange_bowl=True),
@@ -403,11 +407,17 @@ def test_short_family_component_cannot_assert_a_full_object_bottom(tmp_path):
     )
 
     orange_bowl = _entity(result, "bowl_orange")
-    assert result.status == "PARTIAL"
-    assert orange_bowl.status == "AMBIGUOUS"
-    assert orange_bowl.bbox is None
+    assert result.status == "RESOLVED"
+    assert orange_bowl.status == "PARTIALLY_VISIBLE"
+    assert orange_bowl.bbox is not None
+    assert orange_bowl.region_source == "mask_bbox"
     diagnostic = next(row for row in result.diagnostics if row.object_id == "bowl_orange")
-    assert "full object bottom is not pixel-anchored" in diagnostic.explanation
+    assert diagnostic.status == "RESOLVED"
+    assert "physical extent remains partial" in diagnostic.explanation
+    assert any(
+        "full object bottom is not pixel-anchored" in cue
+        for cue in orange_bowl.visible_cues
+    )
     assert all(_entity(result, object_id).status == "VISIBLE" for object_id in BLOCK_IDS)
     assert result.workspace_support is not None
 
@@ -584,6 +594,12 @@ def test_merge_overrides_blocks_and_adds_common_workspace_surface(tmp_path):
                     x_max=1000,
                     y_max=1000,
                 ),
+                support_surfaces=[
+                    NormalizedSupportSegment(
+                        start=NormalizedPoint(x=0, y=500),
+                        end=NormalizedPoint(x=1000, y=500),
+                    )
+                ],
                 confidence=0.95,
             ),
             VisualEntityObservation(
@@ -610,6 +626,9 @@ def test_merge_overrides_blocks_and_adds_common_workspace_surface(tmp_path):
     assert len(adaptive.config_sha256) == 64
     assert next(entity for entity in merged.entities if entity.object_id == "block_red").region_source == "mask_bbox"
     table = next(entity for entity in merged.entities if entity.object_id == "table1")
-    assert table.support_surfaces == [adaptive.workspace_support]
+    # A baseline derived from the tower bottoms is not independent evidence
+    # that the table owns that plane.  It removes the free-form VLM line but
+    # is passed separately to scene reconciliation as a hypothesis.
+    assert table.support_surfaces == []
     bowl = next(entity for entity in merged.entities if entity.object_id == "bowl_yellow")
     assert bowl.region_source == "vlm_bbox"

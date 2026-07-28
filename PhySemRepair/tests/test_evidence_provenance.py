@@ -6,6 +6,7 @@ from physemrepair.evidence_provenance import (
     bind_instruction_evidence,
     compile_instruction_initial_facts,
     fuse_claim_evidence,
+    project_final_visual_certificate,
     project_visual_evidence,
 )
 from physemrepair.models import Atom, ProblemView
@@ -15,6 +16,7 @@ from physemrepair.visual_grounding_verifier import (
     NormalizedBox,
     VisualEntityObservation,
     VisualEntitySpec,
+    VisualGroundingCertificate,
     VisualGroundingClaim,
     VisualGroundingObservation,
     VisualGroundingRequest,
@@ -261,3 +263,164 @@ def test_empty_instruction_preserves_request_and_certificate_bytes():
     assert visual_request.model_dump(mode="json") == request.model_dump(mode="json")
     assert visual_certificate.model_dump(mode="json") == geometry.model_dump(mode="json")
     assert projection.discharged_claim_ids == []
+
+
+def test_projected_certificate_tracks_retained_relation_upgrade():
+    relation_id = "relation:on_table:block1:table1"
+    problem = ProblemView(
+        objects=[
+            "tissue1",
+            "drawer_yellow",
+            "block1",
+            "table1",
+        ],
+        init=[
+            *_hidden_problem().init,
+            Atom(predicate="block", arguments=["block1"]),
+            Atom(predicate="table", arguments=["table1"]),
+            Atom(
+                predicate="on_table",
+                arguments=["block1", "table1"],
+            ),
+        ],
+        goal=[],
+    )
+    request = VisualGroundingRequest(
+        schema_version="unidomain-visual-grounding-request-v1",
+        applicability="REQUIRED",
+        image=IMAGE,
+        gravity_axis="positive_y",
+        entities=[
+            *_request().entities,
+            VisualEntitySpec(object_id="block1"),
+            VisualEntitySpec(
+                object_id="table1",
+                type_predicates=["table"],
+                is_fixture=True,
+                is_stable_root=True,
+            ),
+        ],
+        claims=[
+            *_request().claims,
+            VisualGroundingClaim(
+                claim_id="identity:block1",
+                kind="object_identity",
+                subject="block1",
+            ),
+            VisualGroundingClaim(
+                claim_id="identity:table1",
+                kind="object_identity",
+                subject="table1",
+            ),
+            VisualGroundingClaim(
+                claim_id=relation_id,
+                kind="direct_support",
+                subject="block1",
+                target="table1",
+                predicate="on_table",
+            ),
+        ],
+        reason="projection after relation fusion",
+    )
+    observation = _observation().model_copy(
+        update={
+            "entities": [
+                *_observation().entities,
+                VisualEntityObservation(
+                    object_id="block1",
+                    status="VISIBLE",
+                    region_source="vlm_bbox",
+                    bbox=NormalizedBox(
+                        x_min=600,
+                        y_min=100,
+                        x_max=700,
+                        y_max=200,
+                    ),
+                    confidence=0.95,
+                ),
+                VisualEntityObservation(
+                    object_id="table1",
+                    status="VISIBLE",
+                    region_source="vlm_bbox",
+                    bbox=NormalizedBox(
+                        x_min=0,
+                        y_min=200,
+                        x_max=1000,
+                        y_max=700,
+                    ),
+                    confidence=0.95,
+                ),
+            ]
+        }
+    )
+    geometry = certify_visual_grounding(
+        request=request,
+        observation=observation,
+        policy=POLICY,
+    )
+    compilation = compile_instruction_initial_facts(
+        instruction="There is a tissue in the yellow drawer.",
+        problem=problem,
+        contract=CONTRACT,
+    )
+    binding = bind_instruction_evidence(
+        request=request,
+        compilation=compilation,
+        problem=problem,
+        contract=CONTRACT,
+    )
+    visual_request, projected_geometry, projection = (
+        project_visual_evidence(
+            full_request=request,
+            full_geometry_certificate=geometry,
+            binding=binding,
+            policy=POLICY,
+        )
+    )
+    claim_results = []
+    for result in geometry.claim_results:
+        payload = result.model_dump(mode="json")
+        if result.claim_id == relation_id:
+            payload.update({"status": "PASS", "issues": []})
+        claim_results.append(payload)
+    fused_payload = geometry.model_dump(mode="json")
+    fused_payload.update(
+        {
+            "schema_version": (
+                "unidomain-visual-grounding-certificate-v3"
+            ),
+            "status": "UNKNOWN",
+            "claim_results": claim_results,
+            "relation_observation_semantic_sha256": "a" * 64,
+            "relation_request_semantic_sha256": "b" * 64,
+            "relation_upgraded_claim_ids": [relation_id],
+        }
+    )
+    fused_full = VisualGroundingCertificate.model_validate(
+        fused_payload
+    )
+
+    projected_final = project_final_visual_certificate(
+        full_request=request,
+        full_certificate=fused_full,
+        visual_request=visual_request,
+        projection=projection,
+        policy=POLICY,
+    )
+    evidence = fuse_claim_evidence(
+        full_request=request,
+        full_geometry_certificate=geometry,
+        compilation=compilation,
+        binding=binding,
+        visual_request=visual_request,
+        final_visual_certificate=projected_final,
+        projection=projection,
+    )
+
+    assert projected_geometry.status == "UNKNOWN"
+    assert fused_full.status == "UNKNOWN"
+    assert projected_final.status == "PASS"
+    assert projected_final.relation_upgraded_claim_ids == [relation_id]
+    assert projected_final.relation_observation_semantic_sha256 == "a" * 64
+    assert projected_final.relation_request_semantic_sha256 == "b" * 64
+    assert evidence.status == "PASS"

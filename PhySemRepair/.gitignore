@@ -12,6 +12,10 @@ build/
 dist/
 *.egg-info/
 
-# Fresh online runs are local artifacts. Curated, audited result bundles under
-# results/ remain versioned.
-results/*_clean_*/
+# Fresh online runs are local artifacts.  New workspaces write to outputs/.
+# Curated, audited result bundles under results/ remain versioned.
+outputs/
+results/desktop20_clean_*/
+results/optimization_clean_*/
+results/optimization_final_*/
+results/optimization_targeted_relation_*/

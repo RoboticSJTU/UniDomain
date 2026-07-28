@@ -115,6 +115,9 @@ def test_selected_development_results_pass_offline_audit():
 def test_experiment_entry_point_has_no_historical_runtime_dependency():
     source = (SCRIPTS / "run_failure15.py").read_text(encoding="utf-8")
 
+    assert len(source.splitlines()) < 100
+    assert "ThreadPoolExecutor" not in source
+    assert "dotenv_values" not in source
     assert "run_state.json" not in source
     assert "scripts.week" not in source
     assert "/cluster/" not in source

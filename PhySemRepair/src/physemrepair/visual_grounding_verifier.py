@@ -298,6 +298,7 @@ class VisualGroundingCertificate(StrictModel):
     schema_version: Literal[
         "unidomain-visual-grounding-certificate-v1",
         "unidomain-visual-grounding-certificate-v2",
+        "unidomain-visual-grounding-certificate-v3",
     ]
     status: VisualCertificateStatus
     applicability: Literal["REQUIRED", "NOT_APPLICABLE"]
@@ -310,6 +311,7 @@ class VisualGroundingCertificate(StrictModel):
     claim_results: List[VisualClaimResult] = Field(default_factory=list)
     issues: List[VisualGroundingIssue] = Field(default_factory=list)
     relation_observation_semantic_sha256: Optional[str] = None
+    relation_request_semantic_sha256: Optional[str] = None
     relation_upgraded_claim_ids: List[str] = Field(default_factory=list)
 
     @field_validator("request_sha256", "policy_sha256")
@@ -319,7 +321,10 @@ class VisualGroundingCertificate(StrictModel):
             raise ValueError("binding SHA256 must be lowercase hexadecimal")
         return value
 
-    @field_validator("relation_observation_semantic_sha256")
+    @field_validator(
+        "relation_observation_semantic_sha256",
+        "relation_request_semantic_sha256",
+    )
     @classmethod
     def validate_optional_relation_sha256(
         cls,
@@ -345,19 +350,39 @@ class VisualGroundingCertificate(StrictModel):
                 or self.claim_results
                 or self.issues
                 or self.relation_observation_semantic_sha256 is not None
+                or self.relation_request_semantic_sha256 is not None
                 or self.relation_upgraded_claim_ids
             ):
                 raise ValueError("invalid NOT_APPLICABLE certificate")
             return self
         if len(self.relation_upgraded_claim_ids) != len(set(self.relation_upgraded_claim_ids)):
             raise ValueError("relation-upgraded claim IDs must be unique")
-        relation_bound = self.relation_observation_semantic_sha256 is not None or bool(self.relation_upgraded_claim_ids)
+        relation_bound = (
+            self.relation_observation_semantic_sha256 is not None
+            or self.relation_request_semantic_sha256 is not None
+            or bool(self.relation_upgraded_claim_ids)
+        )
         if self.schema_version.endswith("-v1") and relation_bound:
             raise ValueError("v1 certificates cannot contain relation-graph upgrades")
         if self.schema_version.endswith("-v2") and (
             self.relation_observation_semantic_sha256 is None or not self.relation_upgraded_claim_ids
         ):
             raise ValueError("v2 certificates require a relation observation and upgraded claim IDs")
+        if self.schema_version.endswith("-v2") and (
+            self.relation_request_semantic_sha256 is not None
+        ):
+            raise ValueError(
+                "v2 certificates cannot contain a relation request"
+            )
+        if self.schema_version.endswith("-v3") and (
+            self.relation_observation_semantic_sha256 is None
+            or self.relation_request_semantic_sha256 is None
+            or not self.relation_upgraded_claim_ids
+        ):
+            raise ValueError(
+                "v3 certificates require a relation request, observation, "
+                "and upgraded claim IDs"
+            )
         if self.image_receipt is None:
             raise ValueError("REQUIRED certificates need an image receipt")
         if self.checked_claim_count == 0 or not self.claim_results:
@@ -412,8 +437,25 @@ class VisualGroundingCertificate(StrictModel):
         """Verify the exact relation observation used by a v2 certificate."""
 
         return (
-            self.schema_version == "unidomain-visual-grounding-certificate-v2"
+            self.schema_version
+            in {
+                "unidomain-visual-grounding-certificate-v2",
+                "unidomain-visual-grounding-certificate-v3",
+            }
             and self.relation_observation_semantic_sha256 == _semantic_sha256(observation)
+        )
+
+    def is_bound_to_relation_request(
+        self,
+        request: StrictModel,
+    ) -> bool:
+        """Verify the exact targeted request used by a v3 certificate."""
+
+        return (
+            self.schema_version
+            == "unidomain-visual-grounding-certificate-v3"
+            and self.relation_request_semantic_sha256
+            == _semantic_sha256(request)
         )
 
 

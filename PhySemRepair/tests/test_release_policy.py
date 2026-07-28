@@ -359,19 +359,21 @@ def test_coverage_only_unknown_can_preserve_only_a_byte_exact_passthrough():
 
 
 @pytest.mark.parametrize(
-    ("route", "visual", "proof", "expected"),
+    ("route", "visual", "expected"),
     [
-        ("targeted_physical_review", "UNKNOWN", True, True),
-        ("targeted_physical_review", "UNKNOWN", False, False),
-        ("targeted_physical_review", "FAIL", True, False),
-        ("targeted_joint_review", "UNKNOWN", True, False),
-        ("targeted_goal_review", "UNKNOWN", True, False),
+        ("targeted_physical_review", "PASS", True),
+        ("targeted_physical_review", "UNKNOWN", False),
+        ("targeted_physical_review", "FAIL", False),
+        ("targeted_physical_review", None, False),
+        ("targeted_joint_review", "PASS", True),
+        ("targeted_joint_review", "UNKNOWN", False),
+        ("targeted_joint_review", "FAIL", False),
+        ("targeted_joint_review", None, False),
     ],
 )
-def test_validated_physical_review_calibrates_only_visual_abstention(
+def test_physical_state_repairs_require_visual_pass(
     route,
     visual,
-    proof,
     expected,
 ):
     assert (
@@ -383,7 +385,6 @@ def test_validated_physical_review_calibrates_only_visual_abstention(
             repair_route=route,
             problem_preserved_byte_for_byte=False,
             plan_preserved_byte_for_byte=False,
-            physical_review_visual_abstention_proven=proof,
         )
         is expected
     )

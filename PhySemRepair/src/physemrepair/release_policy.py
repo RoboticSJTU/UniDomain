@@ -28,7 +28,6 @@ def all_acceptance_certificates_pass(
     plan_preserved_byte_for_byte: bool,
     plan_only_replan_visual_exemption_proven: bool = False,
     coverage_only_passthrough_exemption_proven: bool = False,
-    physical_review_visual_abstention_proven: bool = False,
 ) -> bool:
     """Require four certificates or a bound byte-exact passthrough exemption.
 
@@ -40,11 +39,11 @@ def all_acceptance_certificates_pass(
     initial state and goal are locked, the initial physical graph passes, and
     the two perception passes agree on the complete causal slice used by the
     replan.  The default is fail-closed.  ``UNKNOWN`` and ``FAIL`` visual
-    certificates remain rejecting for that plan-only proof.  A separate
-    physical-review proof may calibrate only ``UNKNOWN`` to non-blocking after
-    every mutable subject has a validated structured image review; ``FAIL``
-    remains rejecting.  All other repaired or newly introduced routes still
-    require an actual visual ``PASS``.
+    certificates remain rejecting for that plan-only proof.  Every route that
+    changes the physical state requires an actual visual ``PASS``; a preceding
+    structured physical review does not turn a later ``UNKNOWN`` visual
+    certificate into positive evidence.  All other repaired or newly
+    introduced routes likewise require an actual visual ``PASS``.
     """
 
     if repair_route == "passthrough_unverified":
@@ -72,17 +71,6 @@ def all_acceptance_certificates_pass(
         and plan_only_replan_visual_exemption_proven is True
         and visual_grounding_status == "NOT_APPLICABLE"
     ):
-        return True
-    if (
-        repair_route == "targeted_physical_review"
-        and physical_review_visual_abstention_proven is True
-        and visual_grounding_status == "UNKNOWN"
-    ):
-        # The structured physical review already supplies positive, roster-
-        # bound image evidence for every mutable subject.  A later independent
-        # geometry stage may abstain when occlusion or 2-D depth prevents a
-        # proof, but it may not override the review without a contradiction.
-        # Visual FAIL remains rejecting.
         return True
     if repair_route in _VISUALLY_VERIFIED_REPAIR_ROUTES:
         return visual_grounding_status == "PASS"
