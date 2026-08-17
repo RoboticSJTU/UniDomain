@@ -1,0 +1,308 @@
+{
+  "applicability": "REQUIRED",
+  "checked_claim_count": 23,
+  "claim_ids": [
+    "identity:block_blue",
+    "identity:block_green",
+    "identity:block_orange",
+    "identity:block_purple",
+    "identity:block_red",
+    "identity:block_yellow",
+    "identity:bowl_green",
+    "identity:bowl_orange",
+    "identity:bowl_white",
+    "identity:bowl_yellow",
+    "identity:drawer_green",
+    "identity:rack",
+    "identity:table",
+    "relation:on_floor:block_blue:__physical_floor__",
+    "relation:on_floor:block_green:__physical_floor__",
+    "relation:on:block_orange:block_blue",
+    "relation:on:block_purple:block_green",
+    "relation:on:block_red:block_orange",
+    "relation:on:block_yellow:block_purple",
+    "relation:on_rack:bowl_green:rack",
+    "relation:on_rack:bowl_orange:rack",
+    "relation:on_rack:bowl_white:rack",
+    "relation:on_rack:bowl_yellow:rack"
+  ],
+  "claim_results": [
+    {
+      "claim_id": "identity:block_blue",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_green",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_orange",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_purple",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_red",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_yellow",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:bowl_green",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:bowl_orange",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:bowl_white",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:bowl_yellow",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:drawer_green",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:rack",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:table",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_floor:block_blue:__physical_floor__",
+      "issues": [
+        {
+          "claim_id": "relation:on_floor:block_blue:__physical_floor__",
+          "code": "floor_surface_missing",
+          "explanation": "The image observation did not identify a visible floor contact surface.",
+          "measurements": {},
+          "subjects": [
+            "block_blue"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {},
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:on_floor:block_green:__physical_floor__",
+      "issues": [
+        {
+          "claim_id": "relation:on_floor:block_green:__physical_floor__",
+          "code": "floor_surface_missing",
+          "explanation": "The image observation did not identify a visible floor contact surface.",
+          "measurements": {},
+          "subjects": [
+            "block_green"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {},
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:on:block_orange:block_blue",
+      "issues": [],
+      "measurements": {
+        "contact_gap": 2.7777777777778283,
+        "direction_delta": 58.33333333333326,
+        "orthogonal_overlap": 1.0
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on:block_purple:block_green",
+      "issues": [],
+      "measurements": {
+        "contact_gap": 0.0,
+        "direction_delta": 56.94444444444446,
+        "orthogonal_overlap": 0.9523809523809528
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on:block_red:block_orange",
+      "issues": [
+        {
+          "claim_id": "relation:on:block_red:block_orange",
+          "code": "nonexclusive_physical_parent",
+          "explanation": "More than one localized entity is geometrically consistent with direct support.",
+          "measurements": {
+            "claimed_contact_gap": 0.0,
+            "competing_contact_coverage": 1.0,
+            "competing_contact_gap": 20.0
+          },
+          "subjects": [
+            "block_red",
+            "block_orange",
+            "table"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {
+        "contact_gap": 0.0,
+        "direction_delta": 66.66666666666674,
+        "orthogonal_overlap": 0.9130434782608703
+      },
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:on:block_yellow:block_purple",
+      "issues": [
+        {
+          "claim_id": "relation:on:block_yellow:block_purple",
+          "code": "nonexclusive_physical_parent",
+          "explanation": "More than one localized entity is geometrically consistent with direct support.",
+          "measurements": {
+            "claimed_contact_gap": 0.0,
+            "competing_contact_coverage": 1.0,
+            "competing_contact_gap": 17.22222222222217
+          },
+          "subjects": [
+            "block_yellow",
+            "block_purple",
+            "table"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {
+        "contact_gap": 0.0,
+        "direction_delta": 68.05555555555554,
+        "orthogonal_overlap": 0.875
+      },
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_green:rack",
+      "issues": [
+        {
+          "claim_id": "relation:on_rack:bowl_green:rack",
+          "code": "rack_region_overlap_too_small",
+          "explanation": "The subject neither overlaps the rack region enough nor has a verified local boundary contact.",
+          "measurements": {
+            "rack_contact_coverage": 0.0,
+            "rack_contact_gap": 0.0,
+            "rack_orthogonal_center_inside": 1.0,
+            "rack_subject_overlap": 0.03508771929824554
+          },
+          "subjects": [
+            "bowl_green",
+            "rack"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "measurements": {
+        "rack_contact_coverage": 0.0,
+        "rack_contact_gap": 0.0,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 0.03508771929824554
+      },
+      "status": "FAIL"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_orange:rack",
+      "issues": [],
+      "measurements": {
+        "rack_contact_coverage": 0.6903225806451615,
+        "rack_contact_gap": 13.888888888888857,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 0.0
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_white:rack",
+      "issues": [
+        {
+          "claim_id": "relation:on_rack:bowl_white:rack",
+          "code": "rack_region_overlap_too_small",
+          "explanation": "The subject neither overlaps the rack region enough nor has a verified local boundary contact.",
+          "measurements": {
+            "rack_contact_coverage": 0.0175438596491217,
+            "rack_contact_gap": 5.555555555555543,
+            "rack_orthogonal_center_inside": 1.0,
+            "rack_subject_overlap": 0.07142857142857127
+          },
+          "subjects": [
+            "bowl_white",
+            "rack"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "measurements": {
+        "rack_contact_coverage": 0.0175438596491217,
+        "rack_contact_gap": 5.555555555555543,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 0.07142857142857127
+      },
+      "status": "FAIL"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_yellow:rack",
+      "issues": [],
+      "measurements": {
+        "rack_contact_coverage": 1.0,
+        "rack_contact_gap": 11.111111111111086,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 0.0
+      },
+      "status": "PASS"
+    }
+  ],
+  "image_receipt": {
+    "height": 1440,
+    "sha256": "1eec1e77aac43ec931fb34b4a3f3ad8c1dc4dac4563a69475f533ed32a149b0c",
+    "width": 1920
+  },
+  "issues": [],
+  "policy_id": "unidomain_visual_2d_support_v1",
+  "policy_sha256": "d650c30eb3473c66cc771867ee06f6a345cce71873ba731513a52c1acd011e70",
+  "relation_observation_semantic_sha256": null,
+  "relation_upgraded_claim_ids": [],
+  "request_sha256": "cb7b6c95146f4b36870e1176aa2def51bda3a195c6b8914bff8eb8cdf66c499e",
+  "schema_version": "unidomain-visual-grounding-certificate-v1",
+  "status": "FAIL"
+}

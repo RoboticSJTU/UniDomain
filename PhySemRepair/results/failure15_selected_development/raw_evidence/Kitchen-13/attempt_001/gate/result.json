@@ -1,0 +1,24 @@
+{
+  "accepted": true,
+  "call_accounting": {
+    "semantic_review_vlm_calls": 0,
+    "total_extra_vlm_calls": 0,
+    "visual_grounding_vlm_calls": 0
+  },
+  "candidate_graph_status": "PASS",
+  "candidate_invariant_valid": true,
+  "candidate_symbolic_valid": true,
+  "coverage_only_passthrough_exemption_proven": false,
+  "disposition": "verified_exact_passthrough",
+  "gate_route": "passthrough",
+  "release_mode": "byte_exact_passthrough",
+  "requested_visual_reviews": [],
+  "schema_version": "unidomain-week6-online-result-v1",
+  "source_graph_status": "PASS",
+  "source_invariant_valid": true,
+  "source_plan_preserved_byte_for_byte": true,
+  "source_problem_preserved_byte_for_byte": true,
+  "source_symbolic_valid": true,
+  "visual_grounding_required": false,
+  "visual_grounding_status": "NOT_APPLICABLE"
+}

@@ -1,0 +1,32 @@
+{
+  "arm": "physical_graph_with_gate",
+  "attempt": 1,
+  "enable_visual_review": true,
+  "execution_mode": "frozen_base_selective_gate_four_certificate",
+  "image": {
+    "path": "data/tasks/Kitchen/task_13.jpg",
+    "sha256": "aec9eda95fbe53355924caf0c68deecc24df3bd0112b11199f318254e31ceb37",
+    "size_bytes": 215352
+  },
+  "model": "gpt-4.1",
+  "require_visual_grounding": true,
+  "schema_version": "unidomain-failure15-paired-invocation-v1",
+  "source_first_pass": {
+    "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Kitchen-13/attempt_001/perception_passes/filter_00.json",
+    "sha256": "b4af02bfc56d99b9295cd29895a8b9bacb01a650145aae76254c407df7a09bb8",
+    "size_bytes": 728
+  },
+  "source_problem": {
+    "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Kitchen-13/attempt_001/results-0/problem.json",
+    "sha256": "5b69ea00d5b565bee6c3c72ab3393521f0bff1471b99798c79fd40a6437898d2",
+    "size_bytes": 743
+  },
+  "source_solution": {
+    "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Kitchen-13/attempt_001/solution.txt",
+    "sha256": "0f88ba37478d45e40117b3c834352b1ea89f3cf79906a8457f9f823aafd83c72",
+    "size_bytes": 342
+  },
+  "started_at_utc": "2026-07-27T08:01:47.774486+00:00",
+  "task_id": "Kitchen-13",
+  "temperature": 0.0
+}

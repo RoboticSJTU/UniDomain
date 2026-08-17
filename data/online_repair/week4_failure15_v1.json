@@ -1,0 +1,43 @@
+{
+  "schema_version": "unidomain-online-repair-cohort-v1",
+  "cohort_id": "unidomain_week4_author_failure15_v1",
+  "claim_scope": "author_followup_identified_failures_not_task_ids_published_in_paper",
+  "paper_reported_total_tasks": 100,
+  "paper_reported_successes": 85,
+  "expected_failure_count": 15,
+  "expected_regression_count": 85,
+  "tasks_manifest": {
+    "path": "data/tasks/tasks.json",
+    "sha256": "0ac3427440b4b3ec3e16149e67c4cb435457a5a69aec344aad5bc033c6c39e01"
+  },
+  "meta_domain": {
+    "path": "data/meta_domain/meta_domain.json",
+    "sha256": "7187e0e73c331bfad4c338b517e6b78ef522c10d7b9b1322dbfc196056b8e53d"
+  },
+  "group_predicates": {
+    "path": "data/meta_domain/group_predicates.txt",
+    "sha256": "c33a472b5bbb239570c82dd635b944251f16b7c7c667d7815ccac9dfdd57c67a"
+  },
+  "selection_source": {
+    "path": "Unidomain论文失败案例分析与改进方向 (1).md",
+    "sha256": "d464350a3878e24fd3ddec21fff46eb695d6a4442415005f06f8883c9dfa4766"
+  },
+  "released_result_root": "data/results/Unidomain",
+  "task_ids": [
+    "Desktop-16",
+    "Desktop-17",
+    "Desktop-18",
+    "Desktop-19",
+    "Desktop-20",
+    "Kitchen-12",
+    "Kitchen-13",
+    "Combination-8",
+    "Combination-16",
+    "Combination-18",
+    "Combination-19",
+    "Combination-36",
+    "Combination-38",
+    "Combination-39",
+    "Combination-40"
+  ]
+}

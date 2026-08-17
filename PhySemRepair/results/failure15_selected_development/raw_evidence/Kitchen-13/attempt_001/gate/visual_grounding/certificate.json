@@ -1,0 +1,15 @@
+{
+  "applicability": "NOT_APPLICABLE",
+  "checked_claim_count": 0,
+  "claim_ids": [],
+  "claim_results": [],
+  "image_receipt": null,
+  "issues": [],
+  "policy_id": "unidomain_visual_2d_support_v1",
+  "policy_sha256": "d650c30eb3473c66cc771867ee06f6a345cce71873ba731513a52c1acd011e70",
+  "relation_observation_semantic_sha256": null,
+  "relation_upgraded_claim_ids": [],
+  "request_sha256": "7b972f8141c84152538341b8cc09ce2d527e9e8a8e175895fbf6c353ef506f5c",
+  "schema_version": "unidomain-visual-grounding-certificate-v1",
+  "status": "NOT_APPLICABLE"
+}

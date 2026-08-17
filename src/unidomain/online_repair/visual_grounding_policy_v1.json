@@ -1,0 +1,17 @@
+{
+  "schema_version": "unidomain-visual-grounding-policy-v1",
+  "policy_id": "unidomain_visual_2d_support_v1",
+  "min_identity_confidence": 0.8,
+  "min_orthogonal_overlap": 0.3,
+  "max_contact_gap": 30.0,
+  "max_surface_tilt": 20.0,
+  "min_surface_length_pixels": 8.0,
+  "min_surface_length_normalized": 20.0,
+  "min_surface_orthogonal_projection_pixels": 8.0,
+  "min_surface_orthogonal_projection_normalized": 20.0,
+  "direction_margin": 10.0,
+  "inside_center_margin": 5.0,
+  "min_inside_subject_overlap": 0.8,
+  "min_rack_subject_overlap": 0.1,
+  "competitor_gap_margin": 5.0
+}

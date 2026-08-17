@@ -1,0 +1,355 @@
+You are localizing requested symbolic entities in one robot task image. Return exactly one JSON object and no markdown.
+
+Independence rule: infer only object identity, visibility, bounding boxes, and visible fixture support surfaces from pixels. You are not given a candidate scene graph. Do not infer or output support arrows, task plans, hidden relations, or corrected PDDL.
+
+Coordinate rule: all x/y values are normalized to [0,1000], with (0,0) at the image top-left after normalization. A bbox must tightly cover the requested entity. Use VISIBLE only for a uniquely bound region and PARTIALLY_VISIBLE only when the identity is unique but the extent is clipped or occluded. Use AMBIGUOUS for multiple plausible regions and NOT_VISIBLE when pixels do not show the entity. AMBIGUOUS and NOT_VISIBLE must have null bbox, null region_source, and no support_surfaces. Confidence describes entity-to-region identity, not whether a proposed physical relation is plausible.
+
+The inference copy has a thin coordinate grid. Cyan vertical lines mark x and magenta horizontal lines mark y at 100-unit intervals; border labels use the same normalized [0,1000] coordinates. The grid is an overlay, not a scene object. Use it to anchor all coordinates to pixels.
+
+For every visible entity set region_source to "vlm_bbox". For an entity whose request_support_surfaces is true, list every clearly visible approximately horizontal contact segment belonging to that fixture (for example a table top or rack shelf). Do not invent a surface through an occluder. It is valid to return an empty list.
+
+Copy image, gravity_axis, and every object_id exactly from this frozen entity-only request. The runtime, not you, records producer identity. Return exactly one observation per requested entity and no extra entities.
+
+FROZEN ENTITY-ONLY REQUEST:
+{
+  "schema_version": "unidomain-visual-region-request-v1",
+  "image": {
+    "sha256": "38c304fd97f9913dca2bd70adff0618a4376740bc4ec06a4c329cfe3223d5916",
+    "width": 1920,
+    "height": 1440
+  },
+  "gravity_axis": "positive_y",
+  "entities": [
+    {
+      "object_id": "block_blue",
+      "type_predicates": [],
+      "evidence_role": "required",
+      "request_support_surfaces": false
+    },
+    {
+      "object_id": "block_green",
+      "type_predicates": [],
+      "evidence_role": "required",
+      "request_support_surfaces": false
+    },
+    {
+      "object_id": "block_orange",
+      "type_predicates": [],
+      "evidence_role": "required",
+      "request_support_surfaces": false
+    },
+    {
+      "object_id": "block_purple",
+      "type_predicates": [],
+      "evidence_role": "required",
+      "request_support_surfaces": false
+    },
+    {
+      "object_id": "block_red",
+      "type_predicates": [],
+      "evidence_role": "required",
+      "request_support_surfaces": false
+    },
+    {
+      "object_id": "block_yellow",
+      "type_predicates": [],
+      "evidence_role": "required",
+      "request_support_surfaces": false
+    },
+    {
+      "object_id": "bowl_green",
+      "type_predicates": [
+        "bowl"
+      ],
+      "evidence_role": "required",
+      "request_support_surfaces": true
+    },
+    {
+      "object_id": "bowl_orange",
+      "type_predicates": [
+        "bowl"
+      ],
+      "evidence_role": "required",
+      "request_support_surfaces": true
+    },
+    {
+      "object_id": "bowl_white",
+      "type_predicates": [
+        "bowl"
+      ],
+      "evidence_role": "required",
+      "request_support_surfaces": true
+    },
+    {
+      "object_id": "bowl_yellow",
+      "type_predicates": [
+        "bowl"
+      ],
+      "evidence_role": "required",
+      "request_support_surfaces": true
+    },
+    {
+      "object_id": "green_drawer",
+      "type_predicates": [
+        "drawer"
+      ],
+      "evidence_role": "competitor_context",
+      "request_support_surfaces": true
+    },
+    {
+      "object_id": "rack",
+      "type_predicates": [
+        "rack"
+      ],
+      "evidence_role": "required",
+      "request_support_surfaces": true
+    },
+    {
+      "object_id": "table",
+      "type_predicates": [
+        "table"
+      ],
+      "evidence_role": "required",
+      "request_support_surfaces": true
+    },
+    {
+      "object_id": "yellow_drawer",
+      "type_predicates": [
+        "drawer"
+      ],
+      "evidence_role": "required",
+      "request_support_surfaces": true
+    }
+  ]
+}
+
+OUTPUT JSON SCHEMA:
+{
+  "$defs": {
+    "NormalizedBox": {
+      "additionalProperties": false,
+      "description": "Axis-aligned region in normalized image coordinates.",
+      "properties": {
+        "x_max": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "X Max",
+          "type": "number"
+        },
+        "x_min": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "X Min",
+          "type": "number"
+        },
+        "y_max": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Y Max",
+          "type": "number"
+        },
+        "y_min": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Y Min",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_min",
+        "y_min",
+        "x_max",
+        "y_max"
+      ],
+      "title": "NormalizedBox",
+      "type": "object"
+    },
+    "NormalizedPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "NormalizedPoint",
+      "type": "object"
+    },
+    "NormalizedSupportSegment": {
+      "additionalProperties": false,
+      "description": "One visible contact surface, normally perpendicular to gravity.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/NormalizedPoint"
+        },
+        "start": {
+          "$ref": "#/$defs/NormalizedPoint"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "NormalizedSupportSegment",
+      "type": "object"
+    },
+    "VisualEntityObservation": {
+      "additionalProperties": false,
+      "description": "Pixel-region evidence for one requested symbolic entity.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "object_id": {
+          "title": "Object Id",
+          "type": "string"
+        },
+        "region_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "vlm_bbox",
+                "detector_bbox",
+                "mask_bbox"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region Source"
+        },
+        "status": {
+          "enum": [
+            "VISIBLE",
+            "PARTIALLY_VISIBLE",
+            "NOT_VISIBLE",
+            "AMBIGUOUS"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "support_surfaces": {
+          "items": {
+            "$ref": "#/$defs/NormalizedSupportSegment"
+          },
+          "title": "Support Surfaces",
+          "type": "array"
+        },
+        "visible_cues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Visible Cues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "object_id",
+        "status",
+        "confidence"
+      ],
+      "title": "VisualEntityObservation",
+      "type": "object"
+    },
+    "VisualImageReceipt": {
+      "additionalProperties": false,
+      "description": "Identity of the normalized image consumed by the region producer.",
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "width",
+        "height"
+      ],
+      "title": "VisualImageReceipt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Untrusted model output before runtime-owned provenance is attached.",
+  "properties": {
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/VisualEntityObservation"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "floor_surfaces": {
+      "items": {
+        "$ref": "#/$defs/NormalizedSupportSegment"
+      },
+      "title": "Floor Surfaces",
+      "type": "array"
+    },
+    "gravity_axis": {
+      "enum": [
+        "positive_y",
+        "negative_y",
+        "positive_x",
+        "negative_x"
+      ],
+      "title": "Gravity Axis",
+      "type": "string"
+    },
+    "image": {
+      "$ref": "#/$defs/VisualImageReceipt"
+    },
+    "schema_version": {
+      "const": "unidomain-visual-grounding-observation-draft-v1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "image",
+    "gravity_axis",
+    "entities"
+  ],
+  "title": "VisualGroundingObservationDraft",
+  "type": "object"
+}

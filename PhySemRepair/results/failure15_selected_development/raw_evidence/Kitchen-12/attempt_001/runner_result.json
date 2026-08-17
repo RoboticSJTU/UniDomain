@@ -1,0 +1,46 @@
+{
+  "accepted": true,
+  "arm": "physical_graph_with_gate",
+  "attempt": 1,
+  "call_accounting": {
+    "semantic_review_vlm_calls": 3,
+    "total_extra_vlm_calls": 5,
+    "visual_grounding_vlm_calls": 2
+  },
+  "disposition": "verified_guarded_replan",
+  "finished_at_utc": "2026-07-27T08:04:14.583007+00:00",
+  "gate_result": {
+    "path": "outputs/failure15_repro_20260727/gate_v2_gpt41/tasks/Kitchen-12/attempt_001/gate/result.json",
+    "sha256": "b811a5d331053769e76efe6a46665b33fbf331673099022c2609076c9833c2f8",
+    "size_bytes": 880
+  },
+  "gate_route": "targeted_physical_review",
+  "published_solution": {
+    "path": "outputs/failure15_repro_20260727/gate_v2_gpt41/tasks/Kitchen-12/attempt_001/solution.txt",
+    "sha256": "30ce25ac63268b6be9a57a03676aa9088abbc7979e3b8f73dcb5cc98d177898b",
+    "size_bytes": 344
+  },
+  "release_mode": "four_certificate",
+  "schema_version": "unidomain-failure15-paired-result-v1",
+  "solution_found": true,
+  "source_artifacts": {
+    "first_pass": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Kitchen-12/attempt_001/perception_passes/filter_00.json",
+      "sha256": "5e2c1a7bba2af0ee13766525a9c0914252cdf64521756942543cc5ce50b58e91",
+      "size_bytes": 646
+    },
+    "problem": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Kitchen-12/attempt_001/results-0/problem.json",
+      "sha256": "0d07ab0017e76eb7a4dc3d35aae29084751c8e701117f6dc783f74a429443f27",
+      "size_bytes": 580
+    },
+    "solution": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Kitchen-12/attempt_001/solution.txt",
+      "sha256": "76b57c2a138713c944620e373eda0f7d16edb4c02897590854438a7600409ecf",
+      "size_bytes": 344
+    }
+  },
+  "started_at_utc": "2026-07-27T08:01:46.880647+00:00",
+  "state": "completed",
+  "task_id": "Kitchen-12"
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "unidomain-physical-state-review-v1",
+  "added_fixtures": [],
+  "ordered_support_chains": [
+    {
+      "top_to_bottom": ["jujube", "bowl"],
+      "root_kind": "direct_support",
+      "root_target": "table",
+      "confidence": 0.95,
+      "visible_evidence": "The jujube is visibly inside and resting at the bottom of the bowl, which is itself resting on the table surface."
+    },
+    {
+      "top_to_bottom": ["walnut", "bowl"],
+      "root_kind": "direct_support",
+      "root_target": "table",
+      "confidence": 0.95,
+      "visible_evidence": "The walnut is visibly inside and resting at the bottom of the bowl, which is itself resting on the table surface."
+    }
+  ],
+  "decisions": [
+    {
+      "subject": "bowl",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "table",
+      "confidence": 0.95,
+      "visible_evidence": "The bowl is resting directly on the table surface with no other object between them.",
+      "alternatives": [
+        {
+          "kind": "floor_support",
+          "target": null,
+          "confidence": 0.2,
+          "visible_evidence": "The table is present and supports the bowl, so floor support is unlikely."
+        }
+      ]
+    },
+    {
+      "subject": "jujube",
+      "status": "resolved",
+      "kind": "inside",
+      "target": "bowl",
+      "confidence": 0.98,
+      "visible_evidence": "The jujube is clearly visible inside the bowl, in direct contact with the bowl's inner surface.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.1,
+          "visible_evidence": "The jujube is not in direct contact with the table; it is inside the bowl."
+        }
+      ]
+    },
+    {
+      "subject": "walnut",
+      "status": "resolved",
+      "kind": "inside",
+      "target": "bowl",
+      "confidence": 0.98,
+      "visible_evidence": "The walnut is clearly visible inside the bowl, in direct contact with the bowl's inner surface.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.1,
+          "visible_evidence": "The walnut is not in direct contact with the table; it is inside the bowl."
+        }
+      ]
+    }
+  ]
+}

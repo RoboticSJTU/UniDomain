@@ -1,0 +1,379 @@
+{
+  "method": "task-id-free directed graph, ordered-goal, and evidence gate",
+  "schema_version": "unidomain-selective-gate-audit-v1",
+  "summary": {
+    "graph_status_counts": {
+      "PASS": 20
+    },
+    "maximum_extra_vlm_calls_per_task": 0,
+    "nominal_extra_vlm_calls": 0,
+    "route_counts": {
+      "passthrough": 20
+    },
+    "tasks_with_extra_vlm": 0,
+    "zero_call_passthrough_count": 20
+  },
+  "task_count": 20,
+  "tasks": [
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "4ab14d3752579f668b555d91b73dc97ae08fd3713dd00daef6fc3c721acad309",
+      "released_problem_sha256": "412a5cdacae5a94a87b2e342c6c62fa89805b69b27c0563a7d2a1c25578fc63f",
+      "route": "passthrough",
+      "task_id": "BlockWorld-1"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "a6cd18617de8fb174b66ff9e4f42d10e85b8874c9b3c0dc550305402847546b4",
+      "released_problem_sha256": "2aa2392c25ad84464b590056617cfe666f0f481923dee3125213f1e87beb25b8",
+      "route": "passthrough",
+      "task_id": "BlockWorld-2"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "fb4cbc473f2ee04b5d27a988e4c4716192bafa18a3270fd2332d794488bede94",
+      "released_problem_sha256": "d8844810d4a49d3db84ac88958c4902015c0f4f5d90bca7a5b639ef5d08f31b5",
+      "route": "passthrough",
+      "task_id": "BlockWorld-3"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "6f6e10d468597c4b6d57eafc79b9361b782f0b6376da813f3ca7868dee2a08a4",
+      "released_problem_sha256": "951ebdff9ed33198eafbf7b30f7c8a30790743ab3cf928981e69bb4094b47326",
+      "route": "passthrough",
+      "task_id": "BlockWorld-4"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "1c8116760de7d993f960535c82966e6b7236182faefe69b54e332d164873bb24",
+      "released_problem_sha256": "16d8f262edf42b60b6801785045063cae160b43784e027e9bbfacb1a5e51d4b2",
+      "route": "passthrough",
+      "task_id": "BlockWorld-5"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "0255b55f87dc82b37c00be75100f244281922b37e61f3ebc21f230f3d82fa2fb",
+      "released_problem_sha256": "2e8e60a78acdd253b248b6ba1a3bc2c2cee1701e0aefc95aef3e6aa8fb397ed6",
+      "route": "passthrough",
+      "task_id": "BlockWorld-6"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "a8986ffabbdbe034afe90a117f5b6e87093de49fd911bb07bcf4d4ca7adf6cb5",
+      "released_problem_sha256": "786516b105021709b463d514101f180284276bc5228763dcf8b4d9385d8df03f",
+      "route": "passthrough",
+      "task_id": "BlockWorld-7"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "167b3c87099b7532bdc4a71f08cf521a7a86a641c034951f8ee09656ada4e14a",
+      "released_problem_sha256": "cc075da6b5002ea5aea5962b51c5ba1a98ec44291270d854cfe65e5f042dbb99",
+      "route": "passthrough",
+      "task_id": "BlockWorld-8"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "89c526a96ffb90c9aea474dfa9adb4a1ee1de662288a340e856ba98e94ca3adf",
+      "released_problem_sha256": "a364a55d64fac9663269f1c93d034b354888bb709234cb94464ec8a8c4572bc1",
+      "route": "passthrough",
+      "task_id": "BlockWorld-9"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "0be7a6efbcf12d0bc686967f6094d3b0c62067f5d9daecc3220110d8e08e885d",
+      "released_problem_sha256": "8457e8e4ec7950ccdca0c75ada0d9812b64376895207aeee6199a8a72f6e4495",
+      "route": "passthrough",
+      "task_id": "BlockWorld-10"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "6b850db8838bd8d21ee094f470b355693d1cab3db0aa0f5dd06a56b724ad6ffb",
+      "released_problem_sha256": "196ddf3592f837ed2fb8d97ac216b4e0657116239391aba4b43d278b561f85f2",
+      "route": "passthrough",
+      "task_id": "BlockWorld-11"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "ad39ee8a7dd6e388189216c24352d3767e02a0ab35f7de0f152c9bf0d22e7e92",
+      "released_problem_sha256": "7b069896ff032213b38fa65e188757254771eb0ff235cb1342994cd0fc01695b",
+      "route": "passthrough",
+      "task_id": "BlockWorld-12"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "7ca630f02a69bb8b941412b7843ca4e07cb3839e470c6b83bc558b1fc0557b6f",
+      "released_problem_sha256": "2f5814e0972403b89e23a68f8bc77fe137d087d4ff7034597d9740d3428454a4",
+      "route": "passthrough",
+      "task_id": "BlockWorld-13"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "cf8f6680ca617e0e5e0414e4084be9be2738066f95d43167e40bd94b673f9fcd",
+      "released_problem_sha256": "ed347713e850716ba8f22042f6353ca863a31871a4f934858454971be293e3b4",
+      "route": "passthrough",
+      "task_id": "BlockWorld-14"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "6db7060f62602f33b9bc30b0a9692113c5e3850faa52bdd303f34b63b9ea98d7",
+      "released_problem_sha256": "807699020839014e6e268669e867e0c56caacd04c6765f2fafceb7f7b8f3d6ae",
+      "route": "passthrough",
+      "task_id": "BlockWorld-15"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "128f6542440b34f9db302d66f7a60896f787f20da60df8419a8523c9acd26972",
+      "released_problem_sha256": "85d2f2045ad56eebdfa4971272f9d8f1f8d31dd9638db61c8b02bf286a17b742",
+      "route": "passthrough",
+      "task_id": "BlockWorld-16"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "2cd8d1e0655ba3790871de71ea9ca8e1137517584e386ccc36cf3ca3fbd2db5b",
+      "released_problem_sha256": "43e0263edc59ebb8afca58deee451c6d86aefcacccc479987413794e13d205af",
+      "route": "passthrough",
+      "task_id": "BlockWorld-17"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "84ba90e8ca94d69f89659ff33ccc746540ca863443b7953cce1176fab22b0e23",
+      "released_problem_sha256": "020846c58ef9bbe95d98cad95b45a23b7f026d33762f63e13bb48c2857802cb3",
+      "route": "passthrough",
+      "task_id": "BlockWorld-18"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "4919ebeaba264ad13f92d281c741abb141de96d6452f89c295bd3807c4fced3a",
+      "released_problem_sha256": "a28a6a027f6b292cedf8eaf1aa97991fede211fb726eef873c19d75a635f4723",
+      "route": "passthrough",
+      "task_id": "BlockWorld-19"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "106cefe90dd65fd6902ffec9bbd93c75d279ae5fa0e74c6453d94043e84786a3",
+      "released_problem_sha256": "e61580f01bfea8a8572aa7d2611473b57bfbfaa986d756e53ea1d48957638555",
+      "route": "passthrough",
+      "task_id": "BlockWorld-20"
+    }
+  ]
+}

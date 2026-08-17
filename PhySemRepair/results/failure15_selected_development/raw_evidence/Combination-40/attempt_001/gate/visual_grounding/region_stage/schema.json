@@ -1,0 +1,204 @@
+{
+  "$defs": {
+    "NormalizedBox": {
+      "additionalProperties": false,
+      "description": "Axis-aligned region in normalized image coordinates.",
+      "properties": {
+        "x_max": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "x_min": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "y_max": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "y_min": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_min",
+        "y_min",
+        "x_max",
+        "y_max"
+      ],
+      "type": "object"
+    },
+    "NormalizedPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "NormalizedSupportSegment": {
+      "additionalProperties": false,
+      "description": "One visible contact surface, normally perpendicular to gravity.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/NormalizedPoint"
+        },
+        "start": {
+          "$ref": "#/$defs/NormalizedPoint"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "VisualEntityObservation": {
+      "additionalProperties": false,
+      "description": "Pixel-region evidence for one requested symbolic entity.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NormalizedBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "region_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "vlm_bbox",
+                "detector_bbox",
+                "mask_bbox"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "enum": [
+            "VISIBLE",
+            "PARTIALLY_VISIBLE",
+            "NOT_VISIBLE",
+            "AMBIGUOUS"
+          ],
+          "type": "string"
+        },
+        "support_surfaces": {
+          "items": {
+            "$ref": "#/$defs/NormalizedSupportSegment"
+          },
+          "type": "array"
+        },
+        "visible_cues": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "object_id",
+        "status",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "VisualImageReceipt": {
+      "additionalProperties": false,
+      "description": "Identity of the normalized image consumed by the region producer.",
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "width",
+        "height"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Untrusted model output before runtime-owned provenance is attached.",
+  "properties": {
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/VisualEntityObservation"
+      },
+      "type": "array"
+    },
+    "floor_surfaces": {
+      "items": {
+        "$ref": "#/$defs/NormalizedSupportSegment"
+      },
+      "type": "array"
+    },
+    "gravity_axis": {
+      "enum": [
+        "positive_y",
+        "negative_y",
+        "positive_x",
+        "negative_x"
+      ],
+      "type": "string"
+    },
+    "image": {
+      "$ref": "#/$defs/VisualImageReceipt"
+    },
+    "schema_version": {
+      "const": "unidomain-visual-grounding-observation-draft-v1",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "image",
+    "gravity_axis",
+    "entities"
+  ],
+  "type": "object"
+}

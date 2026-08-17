@@ -1,0 +1,38 @@
+{
+    "objects": [
+        "robot",
+        "table",
+        "drawer",
+        "block1",
+        "block2",
+        "block3",
+        "block4",
+        "block5",
+        "block6",
+        "block7",
+        "block8"
+    ],
+    "init": [
+        "(table table)",
+        "(drawer drawer)",
+        "(hand_free robot)",
+        "(block block1)",
+        "(block block2)",
+        "(block block3)",
+        "(block block4)",
+        "(block block5)",
+        "(block block6)",
+        "(block block7)",
+        "(block block8)",
+        "(on block6 block2)",
+        "(on block2 block7)",
+        "(on block7 block5)",
+        "(on block5 block3)",
+        "(on block3 block1)",
+        "(on block1 block4)",
+        "(on_table block4 table)",
+        "(clear block6)",
+        "(in_drawer block8 drawer)"
+    ],
+    "goal": "(and \n    (on block1 block2)\n    (on block2 block3)\n    (on block3 block4)\n    (on block4 block5)\n    (on block5 block6)\n    (on block6 block7)\n    (on block7 block8)\n    (on_table block8 table)\n    (clear block1)\n)"
+}

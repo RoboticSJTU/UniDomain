@@ -1,0 +1,31 @@
+{
+  "compilation_semantic_sha256": "19c1db3475915bb520958ab510cbc7760f94afc411f24adf3c3a16298d6f6839",
+  "deferred_identity_claim_ids": [
+    "identity:egg"
+  ],
+  "full_request_semantic_sha256": "89b30acf516a1f9a4db58d8328d326a7cfaafb902821e8c4000eb870d993889a",
+  "records": {
+    "identity:egg": {
+      "artifact_semantic_sha256": "19c1db3475915bb520958ab510cbc7760f94afc411f24adf3c3a16298d6f6839",
+      "derived_from_claim_ids": [],
+      "evidence_scope": "symbolic_entity_binding",
+      "explanation": "The language uniquely binds the hidden symbolic subject. Its initial pixel identity is deferred until the stated container is opened; this is not a claim of visible pixel localization.",
+      "source": "instruction_asserted",
+      "source_span": "There is an egg in the blue bowl",
+      "verdict": "SUPPORTED"
+    },
+    "relation:in_bowl:egg:blue_bowl": {
+      "artifact_semantic_sha256": "19c1db3475915bb520958ab510cbc7760f94afc411f24adf3c3a16298d6f6839",
+      "derived_from_claim_ids": [],
+      "evidence_scope": "direct_physical_relation",
+      "explanation": "The declarative instruction uniquely grounds this exact positive initial containment atom, which is also present unchanged in the candidate init.",
+      "source": "instruction_asserted",
+      "source_span": "There is an egg in the blue bowl",
+      "verdict": "SUPPORTED"
+    }
+  },
+  "schema_version": "unidomain-instruction-evidence-binding-v1",
+  "supported_relation_claim_ids": [
+    "relation:in_bowl:egg:blue_bowl"
+  ]
+}

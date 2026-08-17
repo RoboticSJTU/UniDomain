@@ -1,0 +1,1215 @@
+{
+  "code_receipts": [
+    {
+      "path": "src/unidomain/online_repair/audit.py",
+      "sha256": "502db0cc6259210785087b33d6828fce81d3050086342a86483342b7793a8e36"
+    },
+    {
+      "path": "src/unidomain/online_repair/cohort.py",
+      "sha256": "03c1231a2212b4f7d88a5c2a76e2f7a1b5c8fd32f13410626b3bf56b9adacf25"
+    },
+    {
+      "path": "src/unidomain/online_repair/contract.py",
+      "sha256": "2386659ac241a62c06c4151eacf33fe3c74bccb91ff4967df265a3de25182d96"
+    },
+    {
+      "path": "src/unidomain/online_repair/diagnosis.py",
+      "sha256": "f4cbec60eb140a6bef14c287cf0308687c2dc7c5b7cb4e9fa102ccd7f70081d5"
+    },
+    {
+      "path": "src/unidomain/online_repair/schemas.py",
+      "sha256": "97d3a675efb92f6007626fdddb8f0309c0c92195a4f38276631e5e2afd8f66f1"
+    },
+    {
+      "path": "src/unidomain/online_repair/sexpr.py",
+      "sha256": "25ca7bec8dbab043237b8a0440e8fa89fde0dcdfa945f0434b285858048e7d82"
+    }
+  ],
+  "cohort_id": "unidomain_week4_author_failure15_v1",
+  "cohort_manifest": {
+    "path": "data/online_repair/week4_failure15_v1.json",
+    "sha256": "626e20738d5758d576cedd8b409d572a90f9da2ff66babb2b9cce87c88304e13"
+  },
+  "physical_contract": {
+    "path": "data/online_repair/physical_semantic_contract_v1.json",
+    "sha256": "d19ac40951e3e00f1f8f5f566c59f3032cd751a014a1e0e1c6ede3edf2cfdcfa"
+  },
+  "schema_version": "unidomain-released-failure-audit-v1",
+  "summary": {
+    "goal_review_query_count": 15,
+    "issue_counts": {
+      "clear_outside_stack_context": 8,
+      "generic_on_used_for_stable_fixture": 4,
+      "multiple_operational_locations": 8
+    },
+    "regression_task_count": 85,
+    "released_nonempty_plan_count": 15,
+    "task_count": 15,
+    "tasks_with_blocking_issues": 9,
+    "tasks_with_symbolic_issues": 9
+  },
+  "tasks": [
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Desktop/task_16.jpg",
+          "sha256": "f0c0704a7896851ea93e63d20c0a91f3837454089ad84ee92cee75fb9c72d620"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Desktop-16/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Desktop-16/metrics.json",
+          "sha256": "c48c5e7a0f4dd8bc5a4b21b239308f984bcde3215f5a468fcb5d1c21c60d2498"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Desktop-16/results.txt",
+          "sha256": "73405e5616ec8b5f866ae675365e0338787bbcc0eeed0268926e8a396c575ec0"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Desktop-16/problem.pddl",
+          "sha256": "730a430b775aefae93bbf2b84348fbce7f5a9d557b1ccc7979e3df23a067dba6"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 1,
+        "issues": [
+          {
+            "code": "clear_outside_stack_context",
+            "evidence": [
+              "(clear book_pink)",
+              "(stack robot1 book_white book_pink)",
+              "(on_rack book_pink rack1)"
+            ],
+            "explanation": "At the stack action, the target is marked clear but its current support chain does not reach the domain's stack root.",
+            "severity": "blocking",
+            "subjects": [
+              "book_pink"
+            ]
+          }
+        ],
+        "physical_issue_count": 1,
+        "queries": [
+          {
+            "kind": "direct_physical_relation_review",
+            "question": "For each listed entity, identify the directly contacted or containing parent. Distinguish direct support from a macro ancestor and report visible evidence plus alternatives.",
+            "required_evidence": [
+              "direct contact or containment cue",
+              "intermediate support entity if present",
+              "alternative parent and confidence"
+            ],
+            "subjects": [
+              "book_pink"
+            ]
+          },
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "book_pink",
+              "book_white",
+              "table1",
+              "tissue1"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+      "released_plan_steps": 5,
+      "task_id": "Desktop-16"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Desktop/task_17.jpg",
+          "sha256": "44ef3c5eb6796f5ec7ce78bf78531b8e0f682718a547b1330a2a0fc4cbfdcd46"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Desktop-17/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Desktop-17/metrics.json",
+          "sha256": "cc79da6bb0286780899daa26dacd671f49869909c5505811499da4946e809099"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Desktop-17/results.txt",
+          "sha256": "fa4344de3925df93c4a3df730307af1681eea53db5b2fb4717e1d93fef65220a"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Desktop-17/problem.pddl",
+          "sha256": "275bd07b8fa7e835fcf86f220c87fee90edb26a06ae988f8c44e5ab56e082707"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 1,
+        "issues": [
+          {
+            "code": "clear_outside_stack_context",
+            "evidence": [
+              "(clear pink_book)",
+              "(stack robot1 white_book pink_book)",
+              "(on_rack pink_book rack1)"
+            ],
+            "explanation": "At the stack action, the target is marked clear but its current support chain does not reach the domain's stack root.",
+            "severity": "blocking",
+            "subjects": [
+              "pink_book"
+            ]
+          }
+        ],
+        "physical_issue_count": 1,
+        "queries": [
+          {
+            "kind": "direct_physical_relation_review",
+            "question": "For each listed entity, identify the directly contacted or containing parent. Distinguish direct support from a macro ancestor and report visible evidence plus alternatives.",
+            "required_evidence": [
+              "direct contact or containment cue",
+              "intermediate support entity if present",
+              "alternative parent and confidence"
+            ],
+            "subjects": [
+              "pink_book"
+            ]
+          },
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "pink_book",
+              "table1",
+              "tissue1",
+              "white_book"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+      "released_plan_steps": 5,
+      "task_id": "Desktop-17"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Desktop/task_18.jpg",
+          "sha256": "b0b13ec81458e6b52de09eb4552902230e35669039b0a65f7b37053fac831c27"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Desktop-18/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Desktop-18/metrics.json",
+          "sha256": "2e82683022d274dd031e24e38d191557dc8f41ad934ccc8d3575bd320d01dfd9"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Desktop-18/results.txt",
+          "sha256": "fcf77b5d7e0d8d188e4742b09922d3a81d6afc81c7a4a58262484d53d544f456"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Desktop-18/problem.pddl",
+          "sha256": "0c7ea1189e8d89bdc4a809051cdb8e47a2fea3d265128391ebb6024d8f98a371"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 3,
+        "issues": [
+          {
+            "code": "clear_outside_stack_context",
+            "evidence": [
+              "(clear pink_book)",
+              "(stack robot1 white_book pink_book)",
+              "(on pink_book rack1)"
+            ],
+            "explanation": "At the stack action, the target is marked clear but its current support chain does not reach the domain's stack root.",
+            "severity": "blocking",
+            "subjects": [
+              "pink_book"
+            ]
+          },
+          {
+            "code": "generic_on_used_for_stable_fixture",
+            "evidence": [
+              "(on pink_book rack1)"
+            ],
+            "explanation": "A generic stacking relation is used with a stable fixture; the domain requires a fixture-specific location relation.",
+            "severity": "blocking",
+            "subjects": [
+              "pink_book",
+              "rack1"
+            ]
+          },
+          {
+            "code": "generic_on_used_for_stable_fixture",
+            "evidence": [
+              "(on white_book rack1)"
+            ],
+            "explanation": "A generic stacking relation is used with a stable fixture; the domain requires a fixture-specific location relation.",
+            "severity": "blocking",
+            "subjects": [
+              "white_book",
+              "rack1"
+            ]
+          }
+        ],
+        "physical_issue_count": 3,
+        "queries": [
+          {
+            "kind": "direct_physical_relation_review",
+            "question": "For each listed entity, identify the directly contacted or containing parent. Distinguish direct support from a macro ancestor and report visible evidence plus alternatives.",
+            "required_evidence": [
+              "direct contact or containment cue",
+              "intermediate support entity if present",
+              "alternative parent and confidence"
+            ],
+            "subjects": [
+              "pink_book",
+              "white_book"
+            ]
+          },
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "pink_book",
+              "table1",
+              "tissue1",
+              "white_book"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There is a tissue in the green drawer. Put it on the table and put the white book on the pink book.",
+      "released_plan_steps": 5,
+      "task_id": "Desktop-18"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Desktop/task_19.jpg",
+          "sha256": "221b6316b40bf0c48298ec5ed25e51a320dc03cd9cc7b75f9619f227df9235b5"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Desktop-19/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Desktop-19/metrics.json",
+          "sha256": "c81eb3bb51e5ffdd4cde5125bab2ace696b073ce411dc62138bafa20c8a009bf"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Desktop-19/results.txt",
+          "sha256": "73405e5616ec8b5f866ae675365e0338787bbcc0eeed0268926e8a396c575ec0"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Desktop-19/problem.pddl",
+          "sha256": "bcf86829fe5c1307eab8420a8fc98f446576a78982c7f29b4ea5a98f55336a96"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 1,
+        "issues": [
+          {
+            "code": "clear_outside_stack_context",
+            "evidence": [
+              "(clear book_pink)",
+              "(stack robot1 book_white book_pink)",
+              "(on_rack book_pink rack1)"
+            ],
+            "explanation": "At the stack action, the target is marked clear but its current support chain does not reach the domain's stack root.",
+            "severity": "blocking",
+            "subjects": [
+              "book_pink"
+            ]
+          }
+        ],
+        "physical_issue_count": 1,
+        "queries": [
+          {
+            "kind": "direct_physical_relation_review",
+            "question": "For each listed entity, identify the directly contacted or containing parent. Distinguish direct support from a macro ancestor and report visible evidence plus alternatives.",
+            "required_evidence": [
+              "direct contact or containment cue",
+              "intermediate support entity if present",
+              "alternative parent and confidence"
+            ],
+            "subjects": [
+              "book_pink"
+            ]
+          },
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "book_pink",
+              "book_white",
+              "table1",
+              "tissue1"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+      "released_plan_steps": 5,
+      "task_id": "Desktop-19"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Desktop/task_20.jpg",
+          "sha256": "45bef7a72da20c81567a87e838a3870394c55de540e63cb59739616c07d8e8d0"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Desktop-20/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Desktop-20/metrics.json",
+          "sha256": "877d244a34c03c4630b8f62dbf6cae34c2b6e78e6c67b57279abfe3a66b61997"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Desktop-20/results.txt",
+          "sha256": "4e2eb57ab976e892e091381ddcfcce94afa8af3b7aa55002bfda19190215673b"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Desktop-20/problem.pddl",
+          "sha256": "7f6495316ab33c0ffcf489f106119b7785621f4f3e722343f424f08029a70e3d"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 0,
+        "issues": [],
+        "physical_issue_count": 0,
+        "queries": [
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "book_paris",
+              "book_patisserie",
+              "table1",
+              "tissue1"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+      "released_plan_steps": 5,
+      "task_id": "Desktop-20"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Kitchen/task_12.jpg",
+          "sha256": "a4e1718f3d055413d9d23da705eaa1ddc8ed8b90ecd9aa67b03c12f9bdc06100"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Kitchen-12/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Kitchen-12/metrics.json",
+          "sha256": "f5586d8f8e76227abe3a2252cc6ecd944721ced3eb18c7a9fb234256b88c2877"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Kitchen-12/results.txt",
+          "sha256": "cffb6e8590937471c0d3d1238196a1d91431917594451384402bb26daad088b7"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Kitchen-12/problem.pddl",
+          "sha256": "a2db4e74cfe52875bd5bb416425a2489c81808e5fe4c29225a64245420f595c4"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 0,
+        "issues": [],
+        "physical_issue_count": 0,
+        "queries": [
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "jujube1",
+              "orange_plate",
+              "red_plate",
+              "walnut1"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There are a walnut and a jujube in the bowl. Put the jujube on the red plate and put the walnut on the orange plate.",
+      "released_plan_steps": 4,
+      "task_id": "Kitchen-12"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Kitchen/task_13.jpg",
+          "sha256": "aec9eda95fbe53355924caf0c68deecc24df3bd0112b11199f318254e31ceb37"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Kitchen-13/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Kitchen-13/metrics.json",
+          "sha256": "158884f144135bb548c07b57be6e6b361dc24566d91579fecbf304c3248977b3"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Kitchen-13/results.txt",
+          "sha256": "7986c483df37d97c56ddba611814a43e3f7fd203488df85e97e8598fa61957b7"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Kitchen-13/problem.pddl",
+          "sha256": "0dc41eadbb42d78bde0c859821eefe5a92cbfd4161f7a01444975e20f69fa4b5"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 3,
+        "issues": [
+          {
+            "code": "multiple_operational_locations",
+            "evidence": [
+              "(on_rack blue_plate rack1)",
+              "(on_table blue_plate table1)"
+            ],
+            "explanation": "The generated problem assigns more than one direct parent to the same entity.",
+            "severity": "blocking",
+            "subjects": [
+              "blue_plate"
+            ]
+          },
+          {
+            "code": "multiple_operational_locations",
+            "evidence": [
+              "(on_table red_plate table1)",
+              "(on_rack red_plate rack1)"
+            ],
+            "explanation": "The generated problem assigns more than one direct parent to the same entity.",
+            "severity": "blocking",
+            "subjects": [
+              "red_plate"
+            ]
+          },
+          {
+            "code": "multiple_operational_locations",
+            "evidence": [
+              "(on_rack yellow_plate rack1)",
+              "(on_table yellow_plate table1)"
+            ],
+            "explanation": "The generated problem assigns more than one direct parent to the same entity.",
+            "severity": "blocking",
+            "subjects": [
+              "yellow_plate"
+            ]
+          }
+        ],
+        "physical_issue_count": 3,
+        "queries": [
+          {
+            "kind": "direct_physical_relation_review",
+            "question": "For each listed entity, identify the directly contacted or containing parent. Distinguish direct support from a macro ancestor and report visible evidence plus alternatives.",
+            "required_evidence": [
+              "direct contact or containment cue",
+              "intermediate support entity if present",
+              "alternative parent and confidence"
+            ],
+            "subjects": [
+              "blue_plate",
+              "red_plate",
+              "yellow_plate"
+            ]
+          },
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "blue_plate",
+              "corn1",
+              "jujube1",
+              "red_plate"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There are a jujube and a corn in the bowl. Put the jujube on the red plate and put the corn on the blue plate.",
+      "released_plan_steps": 4,
+      "task_id": "Kitchen-13"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Combination/task_8.jpg",
+          "sha256": "93db207cd063915654d03aecccd9d39d379fe6c865f7c7c9984cb0c8a64dbf54"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Combination-8/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Combination-8/metrics.json",
+          "sha256": "b936478c9b0f1390cde4d439d0a995142df2ef56b165bc5bd9e3aa7de973af4c"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Combination-8/results.txt",
+          "sha256": "f2e370bbcfc5ce0d0cbb246f9276cf0a8e9f553964a9fb05248c0b16192265dd"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Combination-8/problem.pddl",
+          "sha256": "9f8d8e1f0dda5909bb4cdf674deedb3a5a2dc20891230b66eac04a1db40eb57e"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 0,
+        "issues": [],
+        "physical_issue_count": 0,
+        "queries": [
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "block1",
+              "block2",
+              "block3",
+              "block4",
+              "block5",
+              "block6",
+              "block7",
+              "block8",
+              "table"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "Block 8 is in the drawer. Arrange all blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8.",
+      "released_plan_steps": 27,
+      "task_id": "Combination-8"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Combination/task_16.jpg",
+          "sha256": "5976d336106a45d669c18873988e2a13d6f4dfb0db85aea5bcc0e5cb651d002d"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Combination-16/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Combination-16/metrics.json",
+          "sha256": "f0a2511fc013563db82729210945fe136dabacd8f6417c938f917c8e1f4d47f0"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Combination-16/results.txt",
+          "sha256": "3c8f50c611a72e0db63bafced2ebb0e33aa0e13b8ca808ef0197db5a8b67f194"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Combination-16/problem.pddl",
+          "sha256": "08ae038e3518de4f20f20ad84a5d10aa5be081b7897dc57a1d279017a6a5d09f"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 0,
+        "issues": [],
+        "physical_issue_count": 0,
+        "queries": [
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "book_yellow",
+              "egg1",
+              "plate_red",
+              "rack_left"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There is an egg in the blue bowl. Put the egg on the red plate and put the yellow book on the left rack.",
+      "released_plan_steps": 4,
+      "task_id": "Combination-16"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Combination/task_18.jpg",
+          "sha256": "3661fd0dfdb8c4fec487bc27dc98a8b939bf41bb82000f52c82330745ea5c6b1"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Combination-18/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Combination-18/metrics.json",
+          "sha256": "d7fe615c597ee6dd803698a96aa1359c00ccb87426d50bc3b596b8acfc64ceef"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Combination-18/results.txt",
+          "sha256": "6d83fbd9a2f21aab91bff2e6994b856191caa74cd7bb465d6d2f227da452f8b9"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Combination-18/problem.pddl",
+          "sha256": "a50982501d20b2d2c756d4858bb3c0808b7f831189485d07bab742f900964834"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 0,
+        "issues": [],
+        "physical_issue_count": 0,
+        "queries": [
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "book_white",
+              "corn1",
+              "rack_left",
+              "red_plate"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There is a corn in the green bowl. Put the corn on the red plate and put the white book on the left rack.",
+      "released_plan_steps": 4,
+      "task_id": "Combination-18"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Combination/task_19.jpg",
+          "sha256": "835a18ab839fc36d27867ff6a9f6da050202909486e38f766f5be15109aa4463"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Combination-19/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Combination-19/metrics.json",
+          "sha256": "5dcbe5081ea6a7646860b9e63d9141dfa6f250839a5a75ad04a39c353fa2754b"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Combination-19/results.txt",
+          "sha256": "7d574cc9188a6c078262e186a305141878f12950ae37c31b8c9e09b0031f2057"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Combination-19/problem.pddl",
+          "sha256": "1627a73af1f8b16011875516b80d33043b0534afe4d7744f7381822ac5c56503"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 0,
+        "issues": [],
+        "physical_issue_count": 0,
+        "queries": [
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "book_paris",
+              "corn1",
+              "rack_left",
+              "yellow_plate"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "There is a corn in the green bowl. Put the corn on the yellow plate and put the white book on the left rack.",
+      "released_plan_steps": 4,
+      "task_id": "Combination-19"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Combination/task_36.jpg",
+          "sha256": "09c342d01b6fdd27dc377bce196a184d127b6098d1148d3a135cbe20ed879316"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Combination-36/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Combination-36/metrics.json",
+          "sha256": "80486c52b011331d58fbd9b4ba028d7b023d437d3f6739aa1bb926a570a9ceec"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Combination-36/results.txt",
+          "sha256": "099c2eed73c31c760ba45a87097caea92724ba3ff97db97f0a7b01d431759cf5"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Combination-36/problem.pddl",
+          "sha256": "39506dd9636857e6cc12be925915675f8d32b79de3645536809ebd1789bdc82e"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 1,
+        "issues": [
+          {
+            "code": "clear_outside_stack_context",
+            "evidence": [
+              "(clear bowl_yellow)",
+              "(stack robot1 bowl_orange bowl_yellow)",
+              "(on_rack bowl_yellow rack1)"
+            ],
+            "explanation": "At the stack action, the target is marked clear but its current support chain does not reach the domain's stack root.",
+            "severity": "blocking",
+            "subjects": [
+              "bowl_yellow"
+            ]
+          }
+        ],
+        "physical_issue_count": 1,
+        "queries": [
+          {
+            "kind": "direct_physical_relation_review",
+            "question": "For each listed entity, identify the directly contacted or containing parent. Distinguish direct support from a macro ancestor and report visible evidence plus alternatives.",
+            "required_evidence": [
+              "direct contact or containment cue",
+              "intermediate support entity if present",
+              "alternative parent and confidence"
+            ],
+            "subjects": [
+              "bowl_yellow"
+            ]
+          },
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "block_blue",
+              "block_green",
+              "block_orange",
+              "block_purple",
+              "block_red",
+              "block_yellow",
+              "bowl_green",
+              "bowl_orange",
+              "bowl_white",
+              "bowl_yellow",
+              "drawer1",
+              "table1"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "Put all blocks in the yellow drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green.",
+      "released_plan_steps": 21,
+      "task_id": "Combination-36"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Combination/task_38.jpg",
+          "sha256": "f68347ba060e8c995c3005b9b8066a72ec05a3f5f43c28d13cf69896bf6b1d9a"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Combination-38/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Combination-38/metrics.json",
+          "sha256": "04e2f3cffeab52f4844465a9ff5137aa2bb24e94b9c1967d38a9d8e902eb1c99"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Combination-38/results.txt",
+          "sha256": "5f5fb80eded3aa3d45e922a6c8f94a85fb0acec906ddd3a77cc7ee084aa6a582"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Combination-38/problem.pddl",
+          "sha256": "bf198979d839079bf1680ef413b93a66c572e2190fc1ae060847e33d17ba109f"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 4,
+        "issues": [
+          {
+            "code": "clear_outside_stack_context",
+            "evidence": [
+              "(clear bowl_yellow)",
+              "(stack robot1 bowl_orange bowl_yellow)",
+              "(on_rack bowl_yellow rack1)"
+            ],
+            "explanation": "At the stack action, the target is marked clear but its current support chain does not reach the domain's stack root.",
+            "severity": "blocking",
+            "subjects": [
+              "bowl_yellow"
+            ]
+          },
+          {
+            "code": "generic_on_used_for_stable_fixture",
+            "evidence": [
+              "(on block_blue table1)"
+            ],
+            "explanation": "A generic stacking relation is used with a stable fixture; the domain requires a fixture-specific location relation.",
+            "severity": "blocking",
+            "subjects": [
+              "block_blue",
+              "table1"
+            ]
+          },
+          {
+            "code": "generic_on_used_for_stable_fixture",
+            "evidence": [
+              "(on block_green table1)"
+            ],
+            "explanation": "A generic stacking relation is used with a stable fixture; the domain requires a fixture-specific location relation.",
+            "severity": "blocking",
+            "subjects": [
+              "block_green",
+              "table1"
+            ]
+          },
+          {
+            "code": "multiple_operational_locations",
+            "evidence": [
+              "(on block_yellow block_purple)",
+              "(on_table block_yellow table1)"
+            ],
+            "explanation": "The generated problem assigns more than one direct parent to the same entity.",
+            "severity": "blocking",
+            "subjects": [
+              "block_yellow"
+            ]
+          }
+        ],
+        "physical_issue_count": 4,
+        "queries": [
+          {
+            "kind": "direct_physical_relation_review",
+            "question": "For each listed entity, identify the directly contacted or containing parent. Distinguish direct support from a macro ancestor and report visible evidence plus alternatives.",
+            "required_evidence": [
+              "direct contact or containment cue",
+              "intermediate support entity if present",
+              "alternative parent and confidence"
+            ],
+            "subjects": [
+              "block_blue",
+              "block_green",
+              "block_yellow",
+              "bowl_yellow"
+            ]
+          },
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "block_blue",
+              "block_green",
+              "block_orange",
+              "block_purple",
+              "block_red",
+              "block_yellow",
+              "bowl_green",
+              "bowl_orange",
+              "bowl_white",
+              "bowl_yellow",
+              "drawer1",
+              "table1"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "Put all blocks in the green drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green.",
+      "released_plan_steps": 21,
+      "task_id": "Combination-38"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Combination/task_39.jpg",
+          "sha256": "0a31d83603e0bb8ff0d571ff2a26740657107ac50e0e694beb1e6bf5c5c0812b"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Combination-39/domain.pddl",
+          "sha256": "533e4a557b390cbaefd7812de0c1e6250e12476f7095b50192a80b098a98ca97"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Combination-39/metrics.json",
+          "sha256": "4ee298704688ae0997ab1d9d66028bb72b7b12f70763cd6ea2f771b49bb1908e"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Combination-39/results.txt",
+          "sha256": "437d66db78865d680daa7d8e3e68f3949b7a036030a5ab187f1470d2aa26fb28"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Combination-39/problem.pddl",
+          "sha256": "7ec094f7ec6c676f3ab55865f71f21deef60f9077427da2e7d5f7acf4dc59e51"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 5,
+        "issues": [
+          {
+            "code": "clear_outside_stack_context",
+            "evidence": [
+              "(clear bowl_yellow)",
+              "(stack robot1 bowl_orange bowl_yellow)",
+              "(on_rack bowl_yellow rack1)"
+            ],
+            "explanation": "At the stack action, the target is marked clear but its current support chain does not reach the domain's stack root.",
+            "severity": "blocking",
+            "subjects": [
+              "bowl_yellow"
+            ]
+          },
+          {
+            "code": "multiple_operational_locations",
+            "evidence": [
+              "(on_table block_orange table1)",
+              "(on block_orange block_blue)"
+            ],
+            "explanation": "The generated problem assigns more than one direct parent to the same entity.",
+            "severity": "blocking",
+            "subjects": [
+              "block_orange"
+            ]
+          },
+          {
+            "code": "multiple_operational_locations",
+            "evidence": [
+              "(on_table block_purple table1)",
+              "(on block_purple block_green)"
+            ],
+            "explanation": "The generated problem assigns more than one direct parent to the same entity.",
+            "severity": "blocking",
+            "subjects": [
+              "block_purple"
+            ]
+          },
+          {
+            "code": "multiple_operational_locations",
+            "evidence": [
+              "(on block_red block_orange)",
+              "(on_table block_red table1)"
+            ],
+            "explanation": "The generated problem assigns more than one direct parent to the same entity.",
+            "severity": "blocking",
+            "subjects": [
+              "block_red"
+            ]
+          },
+          {
+            "code": "multiple_operational_locations",
+            "evidence": [
+              "(on block_yellow block_purple)",
+              "(on_table block_yellow table1)"
+            ],
+            "explanation": "The generated problem assigns more than one direct parent to the same entity.",
+            "severity": "blocking",
+            "subjects": [
+              "block_yellow"
+            ]
+          }
+        ],
+        "physical_issue_count": 5,
+        "queries": [
+          {
+            "kind": "direct_physical_relation_review",
+            "question": "For each listed entity, identify the directly contacted or containing parent. Distinguish direct support from a macro ancestor and report visible evidence plus alternatives.",
+            "required_evidence": [
+              "direct contact or containment cue",
+              "intermediate support entity if present",
+              "alternative parent and confidence"
+            ],
+            "subjects": [
+              "block_orange",
+              "block_purple",
+              "block_red",
+              "block_yellow",
+              "bowl_yellow"
+            ]
+          },
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "block_blue",
+              "block_green",
+              "block_orange",
+              "block_purple",
+              "block_red",
+              "block_yellow",
+              "bowl_green",
+              "bowl_orange",
+              "bowl_white",
+              "bowl_yellow",
+              "drawer_green",
+              "table1"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "Put all blocks in the green drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green.",
+      "released_plan_steps": 21,
+      "task_id": "Combination-39"
+    },
+    {
+      "artifacts": {
+        "image": {
+          "path": "data/tasks/Combination/task_40.jpg",
+          "sha256": "dd3c7421f52bbbd96e99102d6e2d4d9dae11e5e24398dfeed8e354ae0df1c368"
+        },
+        "released_domain": {
+          "path": "data/results/Unidomain/Combination-40/domain.pddl",
+          "sha256": "46236217c41f394bdd36536ce59b11a0dc15b7b46996d00fc16dd3c52db8d688"
+        },
+        "released_metrics": {
+          "path": "data/results/Unidomain/Combination-40/metrics.json",
+          "sha256": "73d6f41f2c199db35c80f31f9919f904c14461d2f17c25d85a075dfddbfac289"
+        },
+        "released_plan": {
+          "path": "data/results/Unidomain/Combination-40/results.txt",
+          "sha256": "f07c38bf9b51b250a11ab6a5bf023c81fcd627a389f94864d2649099fa70e458"
+        },
+        "released_problem": {
+          "path": "data/results/Unidomain/Combination-40/problem.pddl",
+          "sha256": "ffe3d72d3240706e0efa6ee8283c058c6daa616564665d5604202ebc01710432"
+        }
+      },
+      "diagnosis": {
+        "blocking_issue_count": 1,
+        "issues": [
+          {
+            "code": "clear_outside_stack_context",
+            "evidence": [
+              "(clear bowl_yellow)",
+              "(stack robot1 bowl_orange bowl_yellow)",
+              "(on_rack bowl_yellow rack1)"
+            ],
+            "explanation": "At the stack action, the target is marked clear but its current support chain does not reach the domain's stack root.",
+            "severity": "blocking",
+            "subjects": [
+              "bowl_yellow"
+            ]
+          }
+        ],
+        "physical_issue_count": 1,
+        "queries": [
+          {
+            "kind": "direct_physical_relation_review",
+            "question": "For each listed entity, identify the directly contacted or containing parent. Distinguish direct support from a macro ancestor and report visible evidence plus alternatives.",
+            "required_evidence": [
+              "direct contact or containment cue",
+              "intermediate support entity if present",
+              "alternative parent and confidence"
+            ],
+            "subjects": [
+              "bowl_yellow"
+            ]
+          },
+          {
+            "kind": "goal_instruction_review",
+            "question": "Compare the complete symbolic goal with the instruction, including order, identity, direction, and every requested effect. Do not inspect or alter the initial-state diagnosis.",
+            "required_evidence": [
+              "instruction phrase for each goal literal",
+              "entity-reference mapping",
+              "ordered relation direction"
+            ],
+            "subjects": [
+              "block_blue",
+              "block_green",
+              "block_orange",
+              "block_purple",
+              "block_red",
+              "block_yellow",
+              "bowl_green",
+              "bowl_orange",
+              "bowl_white",
+              "bowl_yellow",
+              "drawer_yellow",
+              "table1"
+            ]
+          }
+        ],
+        "schema_version": "unidomain-problem-diagnosis-v1"
+      },
+      "instruction": "Put all blocks in the yellow drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green.",
+      "released_plan_steps": 21,
+      "task_id": "Combination-40"
+    }
+  ]
+}

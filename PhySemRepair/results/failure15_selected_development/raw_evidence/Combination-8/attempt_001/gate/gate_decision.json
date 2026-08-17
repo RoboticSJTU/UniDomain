@@ -1,0 +1,416 @@
+{
+  "deterministic_goal": null,
+  "deterministic_initial": null,
+  "extra_vlm_stages": [],
+  "graph_certificate": {
+    "checked_goal_edge_count": 8,
+    "checked_step_count": 24,
+    "final_graph": {
+      "edges": [
+        {
+          "child": "block1",
+          "mode": "direct_support",
+          "parent": "block2",
+          "predicate": "on"
+        },
+        {
+          "child": "block2",
+          "mode": "direct_support",
+          "parent": "block3",
+          "predicate": "on"
+        },
+        {
+          "child": "block3",
+          "mode": "direct_support",
+          "parent": "block4",
+          "predicate": "on"
+        },
+        {
+          "child": "block4",
+          "mode": "direct_support",
+          "parent": "block5",
+          "predicate": "on"
+        },
+        {
+          "child": "block5",
+          "mode": "direct_support",
+          "parent": "block6",
+          "predicate": "on"
+        },
+        {
+          "child": "block6",
+          "mode": "direct_support",
+          "parent": "block7",
+          "predicate": "on"
+        },
+        {
+          "child": "block7",
+          "mode": "direct_support",
+          "parent": "block8",
+          "predicate": "on"
+        },
+        {
+          "child": "block8",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block1": [],
+        "block2": [],
+        "block3": [],
+        "block4": [],
+        "block5": [],
+        "block6": [],
+        "block7": [],
+        "block8": [],
+        "drawer": [
+          "drawer"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ]
+      },
+      "objects": [
+        "robot",
+        "block1",
+        "block2",
+        "block3",
+        "block4",
+        "block5",
+        "block6",
+        "block7",
+        "block8",
+        "drawer",
+        "table"
+      ],
+      "unknown_locations": []
+    },
+    "goal": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "ignored_nonphysical_goal_count": 1,
+    "initial": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "initial_graph": {
+      "edges": [
+        {
+          "child": "block8",
+          "mode": "inside",
+          "parent": "drawer",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block6",
+          "mode": "direct_support",
+          "parent": "block2",
+          "predicate": "on"
+        },
+        {
+          "child": "block2",
+          "mode": "direct_support",
+          "parent": "block7",
+          "predicate": "on"
+        },
+        {
+          "child": "block7",
+          "mode": "direct_support",
+          "parent": "block5",
+          "predicate": "on"
+        },
+        {
+          "child": "block5",
+          "mode": "direct_support",
+          "parent": "block3",
+          "predicate": "on"
+        },
+        {
+          "child": "block3",
+          "mode": "direct_support",
+          "parent": "block1",
+          "predicate": "on"
+        },
+        {
+          "child": "block1",
+          "mode": "direct_support",
+          "parent": "block4",
+          "predicate": "on"
+        },
+        {
+          "child": "block4",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block1": [],
+        "block2": [],
+        "block3": [],
+        "block4": [],
+        "block5": [],
+        "block6": [],
+        "block7": [],
+        "block8": [],
+        "drawer": [
+          "drawer"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ]
+      },
+      "objects": [
+        "robot",
+        "block1",
+        "block2",
+        "block3",
+        "block4",
+        "block5",
+        "block6",
+        "block7",
+        "block8",
+        "drawer",
+        "table"
+      ],
+      "unknown_locations": []
+    },
+    "replay": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "schema_version": "unidomain-graph-plan-certificate-v1",
+    "status": "PASS"
+  },
+  "instruction_goal_certificate": {
+    "expected_location_goal": [],
+    "missing_location_goal": [],
+    "reasons": [
+      "no final physical-location directive requires checking"
+    ],
+    "status": "NOT_APPLICABLE",
+    "unexpected_location_goal": []
+  },
+  "locked_components": [
+    "initial_state",
+    "goal_state",
+    "released_plan"
+  ],
+  "ordered_goal_certificate": {
+    "conflicting_goal_edges": [],
+    "expected_goal_edges": [
+      {
+        "arguments": [
+          "block1",
+          "block2"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block2",
+          "block3"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block3",
+          "block4"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block4",
+          "block5"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block5",
+          "block6"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block6",
+          "block7"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block7",
+          "block8"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block8",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      }
+    ],
+    "failure_kind": null,
+    "missing_goal_edges": [],
+    "parse_status": "parsed",
+    "reasons": [
+      "released goal exactly covers every ordered support edge"
+    ],
+    "reversed_stack_labels": [],
+    "stacks": [
+      {
+        "direction": "top_to_bottom",
+        "expected_edges": [
+          {
+            "arguments": [
+              "block1",
+              "block2"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "block2",
+              "block3"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "block3",
+              "block4"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "block4",
+              "block5"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "block5",
+              "block6"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "block6",
+              "block7"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "block7",
+              "block8"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "block8",
+              "table"
+            ],
+            "negated": false,
+            "predicate": "on_table"
+          }
+        ],
+        "item_tokens": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "label": null,
+        "object_ids": [
+          "block1",
+          "block2",
+          "block3",
+          "block4",
+          "block5",
+          "block6",
+          "block7",
+          "block8"
+        ],
+        "root_object": "table",
+        "source_span": "(from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8"
+      }
+    ],
+    "verdict": "PASS"
+  },
+  "perception_agreement": {
+    "agreed_subjects": [
+      "block1",
+      "block2",
+      "block3",
+      "block4",
+      "block5",
+      "block6",
+      "block7",
+      "block8"
+    ],
+    "critical_subjects": [
+      "block1",
+      "block2",
+      "block3",
+      "block4",
+      "block5",
+      "block6",
+      "block7",
+      "block8"
+    ],
+    "disagreement_subjects": [],
+    "missing_subjects": [],
+    "reasons": [
+      "both normal UniDomain passes agree on every critical edge"
+    ],
+    "status": "AGREE"
+  },
+  "physical_subjects": [],
+  "projected_graph_certificate": null,
+  "reasons": [
+    "source graph certificate: PASS",
+    "ordered goal certificate: parsed/PASS",
+    "instruction-goal certificate: NOT_APPLICABLE",
+    "perception agreement: AGREE"
+  ],
+  "route": "passthrough",
+  "schema_version": "unidomain-selective-repair-gate-v1",
+  "support_projection_changes": []
+}

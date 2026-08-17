@@ -1,0 +1,169 @@
+{
+  "entities": [
+    {
+      "bbox": {
+        "x_max": 760.0,
+        "x_min": 690.0,
+        "y_max": 860.0,
+        "y_min": 790.0
+      },
+      "confidence": 0.98,
+      "object_id": "corn",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "yellow corn-shaped object in bowl"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 820.0,
+        "x_min": 650.0,
+        "y_max": 900.0,
+        "y_min": 760.0
+      },
+      "confidence": 0.99,
+      "object_id": "green_bowl",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 800.0,
+            "y": 900.0
+          },
+          "start": {
+            "x": 670.0,
+            "y": 890.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "green-rimmed bowl with white interior"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 350.0,
+        "x_min": 120.0,
+        "y_max": 470.0,
+        "y_min": 270.0
+      },
+      "confidence": 0.97,
+      "object_id": "left_rack",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 320.0,
+            "y": 470.0
+          },
+          "start": {
+            "x": 140.0,
+            "y": 450.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "white metal rack holding books"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 900.0,
+        "x_min": 510.0,
+        "y_max": 540.0,
+        "y_min": 320.0
+      },
+      "confidence": 0.99,
+      "object_id": "plate_rack",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 880.0,
+            "y": 540.0
+          },
+          "start": {
+            "x": 540.0,
+            "y": 520.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "black metal rack holding plates"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 1000.0,
+        "x_min": 0.0,
+        "y_max": 1000.0,
+        "y_min": 0.0
+      },
+      "confidence": 1.0,
+      "object_id": "table",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "green tablecloth covering the table"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 480.0,
+        "x_min": 220.0,
+        "y_max": 820.0,
+        "y_min": 670.0
+      },
+      "confidence": 0.99,
+      "object_id": "white_book",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "white book with blue and red text"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 930.0,
+        "x_min": 820.0,
+        "y_max": 500.0,
+        "y_min": 340.0
+      },
+      "confidence": 0.99,
+      "object_id": "yellow_plate",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 920.0,
+            "y": 490.0
+          },
+          "start": {
+            "x": 850.0,
+            "y": 480.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "yellow plate in rack"
+      ]
+    }
+  ],
+  "floor_surfaces": [],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "a477ddd24d0ba4a342e9da2fa741022d8bd444a3e00fa85e5904390db9cd731d",
+    "width": 1920
+  },
+  "producer": "gpt-4.1",
+  "schema_version": "unidomain-visual-grounding-observation-v1"
+}

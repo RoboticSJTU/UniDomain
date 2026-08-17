@@ -1,0 +1,49 @@
+{
+  "entities": [
+    {
+      "object_id": "blue_bowl",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "egg",
+      "type_predicates": []
+    },
+    {
+      "object_id": "left_rack",
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "object_id": "red_plate",
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "object_id": "right_rack",
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "object_id": "table",
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "object_id": "yellow_book",
+      "type_predicates": []
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "f85c9a482f807aed58eff1c0b0439c8364927278c1b80a890415c028f5cb4d6e",
+    "width": 1920
+  },
+  "schema_version": "unidomain-relation-graph-request-v1"
+}

@@ -1,0 +1,199 @@
+{
+  "graph_certificate": {
+    "checked_goal_edge_count": 2,
+    "checked_step_count": 8,
+    "final_graph": {
+      "edges": [
+        {
+          "child": "jujube",
+          "mode": "direct_support",
+          "parent": "red_plate",
+          "predicate": "on_plate"
+        },
+        {
+          "child": "orange_plate",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "red_plate",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "walnut",
+          "mode": "direct_support",
+          "parent": "orange_plate",
+          "predicate": "on_plate"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "bowl": [
+          "bowl"
+        ],
+        "jujube": [],
+        "orange_plate": [
+          "plate"
+        ],
+        "rack": [
+          "rack"
+        ],
+        "red_plate": [
+          "plate"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ],
+        "walnut": []
+      },
+      "objects": [
+        "robot",
+        "walnut",
+        "jujube",
+        "bowl",
+        "red_plate",
+        "orange_plate",
+        "rack",
+        "table"
+      ],
+      "unknown_locations": [
+        "bowl"
+      ]
+    },
+    "goal": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "ignored_nonphysical_goal_count": 0,
+    "initial": {
+      "issues": [
+        {
+          "action": null,
+          "code": "unverified_physical_root",
+          "evidence": [],
+          "explanation": "The support chain does not reach a floor, hand, or stable root.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "walnut",
+            "bowl"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "unverified_physical_root",
+          "evidence": [],
+          "explanation": "The support chain does not reach a floor, hand, or stable root.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "jujube",
+            "bowl"
+          ],
+          "verdict": "UNKNOWN"
+        },
+        {
+          "action": null,
+          "code": "missing_relevant_location",
+          "evidence": [],
+          "explanation": "A plan- or goal-relevant object has no physical parent edge.",
+          "phase": "initial_graph",
+          "step_index": null,
+          "subjects": [
+            "bowl"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    "initial_graph": {
+      "edges": [
+        {
+          "child": "walnut",
+          "mode": "inside",
+          "parent": "bowl",
+          "predicate": "in_bowl"
+        },
+        {
+          "child": "jujube",
+          "mode": "inside",
+          "parent": "bowl",
+          "predicate": "in_bowl"
+        },
+        {
+          "child": "red_plate",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "orange_plate",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "bowl": [
+          "bowl"
+        ],
+        "jujube": [],
+        "orange_plate": [
+          "plate"
+        ],
+        "rack": [
+          "rack"
+        ],
+        "red_plate": [
+          "plate"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ],
+        "walnut": []
+      },
+      "objects": [
+        "robot",
+        "walnut",
+        "jujube",
+        "bowl",
+        "red_plate",
+        "orange_plate",
+        "rack",
+        "table"
+      ],
+      "unknown_locations": [
+        "bowl"
+      ]
+    },
+    "replay": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "schema_version": "unidomain-graph-plan-certificate-v1",
+    "status": "UNKNOWN"
+  },
+  "physical_invariant_validation": {
+    "checked_step_count": 8,
+    "issues": [],
+    "schema_version": "unidomain-plan-invariant-validation-v1",
+    "valid": true
+  },
+  "symbolic_plan_validation": {
+    "executed_step_count": 8,
+    "final_state_atom_count": 12,
+    "goal_checked": true,
+    "issues": [],
+    "plan_step_count": 8,
+    "schema_version": "unidomain-symbolic-plan-validation-v1",
+    "valid": true
+  }
+}

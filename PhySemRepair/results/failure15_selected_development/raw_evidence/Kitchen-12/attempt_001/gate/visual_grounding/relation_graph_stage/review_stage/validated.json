@@ -1,0 +1,93 @@
+{
+  "assignments": [
+    {
+      "child_id": "bowl",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "bowl base visibly touching green surface"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "jujube",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "jujube visibly enclosed by bowl"
+      ],
+      "evidence_kind": "enclosure",
+      "parent_id": "bowl",
+      "relation_kind": "inside",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "orange_plate",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "orange plate visibly slotted in rack"
+      ],
+      "evidence_kind": "rack_slot",
+      "parent_id": "rack",
+      "relation_kind": "rack_membership",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "rack",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "rack base visibly touching green surface"
+      ],
+      "evidence_kind": "visible_contact",
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "red_plate",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "red plate visibly slotted in rack"
+      ],
+      "evidence_kind": "rack_slot",
+      "parent_id": "rack",
+      "relation_kind": "rack_membership",
+      "status": "RESOLVED"
+    },
+    {
+      "child_id": "table",
+      "competing_parent_ids": [],
+      "confidence": 1.0,
+      "evidence_cues": [],
+      "evidence_kind": null,
+      "parent_id": null,
+      "relation_kind": null,
+      "status": "UNOBSERVED"
+    },
+    {
+      "child_id": "walnut",
+      "competing_parent_ids": [],
+      "confidence": 0.98,
+      "evidence_cues": [
+        "walnut visibly enclosed by bowl"
+      ],
+      "evidence_kind": "enclosure",
+      "parent_id": "bowl",
+      "relation_kind": "inside",
+      "status": "RESOLVED"
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920
+  },
+  "schema_version": "unidomain-relation-graph-observation-draft-v1"
+}

@@ -1,0 +1,36 @@
+{
+  "evidence_basis": {
+    "block_blue": "bbox:mask_bbox",
+    "block_green": "bbox:mask_bbox",
+    "block_orange": "bbox:mask_bbox",
+    "block_purple": "bbox:mask_bbox",
+    "block_red": "bbox:mask_bbox",
+    "block_yellow": "bbox:mask_bbox",
+    "bowl_green": "bbox:mask_bbox",
+    "bowl_orange": "bbox:mask_bbox",
+    "bowl_white": "bbox:mask_bbox",
+    "bowl_yellow": "bbox:mask_bbox",
+    "green_drawer": "bbox:vlm_bbox",
+    "rack": "bbox:vlm_bbox+surface:numpy-pillow-adaptive-fixture-surfaces-v1",
+    "table": "bbox:vlm_bbox+surface:numpy-pillow-adaptive-color-v1",
+    "yellow_drawer": "bbox:vlm_bbox"
+  },
+  "observation_semantic_sha256": "297f35a4f2da64ef2a8936285719aaf1da1e15531a01d6925d99b41e1434982a",
+  "schema_version": "unidomain-relation-review-quality-v1",
+  "strong_bbox_entity_ids": [
+    "block_blue",
+    "block_green",
+    "block_orange",
+    "block_purple",
+    "block_red",
+    "block_yellow",
+    "bowl_green",
+    "bowl_orange",
+    "bowl_white",
+    "bowl_yellow"
+  ],
+  "strong_surface_entity_ids": [
+    "rack",
+    "table"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "physemrepair-experiment-config-v1",
+  "_target_": "physemrepair.workspace.PhySemRepairWorkspace",
+  "name": "failure15_gpt41",
+  "method_config": "configs/method/physemrepair_strict.json",
+  "task_config": "configs/task/failure15.json",
+  "llm": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1",
+    "temperature": 0.0,
+    "api_key_env": "VVEAI_KEY",
+    "base_url_env": "VVEAI_BASE"
+  },
+  "planner": {
+    "kind": "fast_downward",
+    "executable_env": "FAST_DOWNWARD_PATH"
+  },
+  "runner": {
+    "_target_": "physemrepair.runner.Failure15Runner",
+    "output": "outputs/failure15_gpt41",
+    "workers": 2,
+    "resume": "reuse_completed"
+  }
+}

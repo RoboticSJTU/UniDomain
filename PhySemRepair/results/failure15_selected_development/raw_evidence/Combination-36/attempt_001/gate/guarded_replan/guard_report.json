@@ -1,0 +1,19 @@
+{
+  "guarded_actions": [
+    "stack",
+    "unstack"
+  ],
+  "schema_version": "unidomain-week5-guard-report-v1",
+  "stackable_objects": [
+    "block_blue",
+    "block_green",
+    "block_orange",
+    "block_purple",
+    "block_red",
+    "block_yellow",
+    "bowl_green",
+    "bowl_orange",
+    "bowl_white",
+    "bowl_yellow"
+  ]
+}

@@ -1,0 +1,1864 @@
+{
+  "method": "task-id-free directed graph, ordered-goal, and evidence gate",
+  "schema_version": "unidomain-selective-gate-audit-v1",
+  "summary": {
+    "graph_status_counts": {
+      "FAIL": 9,
+      "PASS": 86,
+      "UNKNOWN": 5
+    },
+    "maximum_extra_vlm_calls_per_task": 2,
+    "nominal_extra_vlm_calls": 27,
+    "route_counts": {
+      "deterministic_goal_repair": 1,
+      "passthrough": 67,
+      "replan_only": 9,
+      "targeted_goal_review": 9,
+      "targeted_joint_review": 4,
+      "targeted_physical_review": 10
+    },
+    "tasks_with_extra_vlm": 23,
+    "zero_call_passthrough_count": 67
+  },
+  "task_count": 100,
+  "tasks": [
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "4ab14d3752579f668b555d91b73dc97ae08fd3713dd00daef6fc3c721acad309",
+      "released_problem_sha256": "412a5cdacae5a94a87b2e342c6c62fa89805b69b27c0563a7d2a1c25578fc63f",
+      "route": "passthrough",
+      "task_id": "BlockWorld-1"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "a6cd18617de8fb174b66ff9e4f42d10e85b8874c9b3c0dc550305402847546b4",
+      "released_problem_sha256": "2aa2392c25ad84464b590056617cfe666f0f481923dee3125213f1e87beb25b8",
+      "route": "passthrough",
+      "task_id": "BlockWorld-2"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "fb4cbc473f2ee04b5d27a988e4c4716192bafa18a3270fd2332d794488bede94",
+      "released_problem_sha256": "d8844810d4a49d3db84ac88958c4902015c0f4f5d90bca7a5b639ef5d08f31b5",
+      "route": "passthrough",
+      "task_id": "BlockWorld-3"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "6f6e10d468597c4b6d57eafc79b9361b782f0b6376da813f3ca7868dee2a08a4",
+      "released_problem_sha256": "951ebdff9ed33198eafbf7b30f7c8a30790743ab3cf928981e69bb4094b47326",
+      "route": "passthrough",
+      "task_id": "BlockWorld-4"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "1c8116760de7d993f960535c82966e6b7236182faefe69b54e332d164873bb24",
+      "released_problem_sha256": "16d8f262edf42b60b6801785045063cae160b43784e027e9bbfacb1a5e51d4b2",
+      "route": "passthrough",
+      "task_id": "BlockWorld-5"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "0255b55f87dc82b37c00be75100f244281922b37e61f3ebc21f230f3d82fa2fb",
+      "released_problem_sha256": "2e8e60a78acdd253b248b6ba1a3bc2c2cee1701e0aefc95aef3e6aa8fb397ed6",
+      "route": "passthrough",
+      "task_id": "BlockWorld-6"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "a8986ffabbdbe034afe90a117f5b6e87093de49fd911bb07bcf4d4ca7adf6cb5",
+      "released_problem_sha256": "786516b105021709b463d514101f180284276bc5228763dcf8b4d9385d8df03f",
+      "route": "passthrough",
+      "task_id": "BlockWorld-7"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "167b3c87099b7532bdc4a71f08cf521a7a86a641c034951f8ee09656ada4e14a",
+      "released_problem_sha256": "cc075da6b5002ea5aea5962b51c5ba1a98ec44291270d854cfe65e5f042dbb99",
+      "route": "passthrough",
+      "task_id": "BlockWorld-8"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "89c526a96ffb90c9aea474dfa9adb4a1ee1de662288a340e856ba98e94ca3adf",
+      "released_problem_sha256": "a364a55d64fac9663269f1c93d034b354888bb709234cb94464ec8a8c4572bc1",
+      "route": "passthrough",
+      "task_id": "BlockWorld-9"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "0be7a6efbcf12d0bc686967f6094d3b0c62067f5d9daecc3220110d8e08e885d",
+      "released_problem_sha256": "8457e8e4ec7950ccdca0c75ada0d9812b64376895207aeee6199a8a72f6e4495",
+      "route": "passthrough",
+      "task_id": "BlockWorld-10"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "6b850db8838bd8d21ee094f470b355693d1cab3db0aa0f5dd06a56b724ad6ffb",
+      "released_problem_sha256": "196ddf3592f837ed2fb8d97ac216b4e0657116239391aba4b43d278b561f85f2",
+      "route": "passthrough",
+      "task_id": "BlockWorld-11"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "ad39ee8a7dd6e388189216c24352d3767e02a0ab35f7de0f152c9bf0d22e7e92",
+      "released_problem_sha256": "7b069896ff032213b38fa65e188757254771eb0ff235cb1342994cd0fc01695b",
+      "route": "passthrough",
+      "task_id": "BlockWorld-12"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "7ca630f02a69bb8b941412b7843ca4e07cb3839e470c6b83bc558b1fc0557b6f",
+      "released_problem_sha256": "2f5814e0972403b89e23a68f8bc77fe137d087d4ff7034597d9740d3428454a4",
+      "route": "passthrough",
+      "task_id": "BlockWorld-13"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "cf8f6680ca617e0e5e0414e4084be9be2738066f95d43167e40bd94b673f9fcd",
+      "released_problem_sha256": "ed347713e850716ba8f22042f6353ca863a31871a4f934858454971be293e3b4",
+      "route": "passthrough",
+      "task_id": "BlockWorld-14"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "6db7060f62602f33b9bc30b0a9692113c5e3850faa52bdd303f34b63b9ea98d7",
+      "released_problem_sha256": "807699020839014e6e268669e867e0c56caacd04c6765f2fafceb7f7b8f3d6ae",
+      "route": "passthrough",
+      "task_id": "BlockWorld-15"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "128f6542440b34f9db302d66f7a60896f787f20da60df8419a8523c9acd26972",
+      "released_problem_sha256": "85d2f2045ad56eebdfa4971272f9d8f1f8d31dd9638db61c8b02bf286a17b742",
+      "route": "passthrough",
+      "task_id": "BlockWorld-16"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "2cd8d1e0655ba3790871de71ea9ca8e1137517584e386ccc36cf3ca3fbd2db5b",
+      "released_problem_sha256": "43e0263edc59ebb8afca58deee451c6d86aefcacccc479987413794e13d205af",
+      "route": "passthrough",
+      "task_id": "BlockWorld-17"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "84ba90e8ca94d69f89659ff33ccc746540ca863443b7953cce1176fab22b0e23",
+      "released_problem_sha256": "020846c58ef9bbe95d98cad95b45a23b7f026d33762f63e13bb48c2857802cb3",
+      "route": "passthrough",
+      "task_id": "BlockWorld-18"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "4919ebeaba264ad13f92d281c741abb141de96d6452f89c295bd3807c4fced3a",
+      "released_problem_sha256": "a28a6a027f6b292cedf8eaf1aa97991fede211fb726eef873c19d75a635f4723",
+      "route": "passthrough",
+      "task_id": "BlockWorld-19"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "106cefe90dd65fd6902ffec9bbd93c75d279ae5fa0e74c6453d94043e84786a3",
+      "released_problem_sha256": "e61580f01bfea8a8572aa7d2611473b57bfbfaa986d756e53ea1d48957638555",
+      "route": "passthrough",
+      "task_id": "BlockWorld-20"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "fad12ac02a47ade006c0ea05fcff72876421dad90ddb298f4c7a4c4d6dfc2288",
+      "released_problem_sha256": "b896097cae55f851c6c9668bdd3d6e76cf8ca667d6c2b18067373a6fb1d61abb",
+      "route": "passthrough",
+      "task_id": "Desktop-1"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "186ea5d0895569279030b2d7ba93b4d2b7ab028bc996d5de0e728b3aff33ed7d",
+      "released_problem_sha256": "5cefaf64233b7e771c329aec9ef45bcafd7fca0779ab5b11e56821c8b57bf3af",
+      "route": "passthrough",
+      "task_id": "Desktop-2"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "2b87b18404f4891f060f97d865c5f9c132053532b2d376f3740d6e87bd778d5c",
+      "released_problem_sha256": "1280e0a08971c60ce7f657e4fddbc7aebd76d202c738cae99fb4b4d01d40855d",
+      "route": "passthrough",
+      "task_id": "Desktop-3"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "2b87b18404f4891f060f97d865c5f9c132053532b2d376f3740d6e87bd778d5c",
+      "released_problem_sha256": "fc5384f0a62c31b9e88eddb916e539005b41bd8aac70b79dbc3a015f3c2e3de5",
+      "route": "passthrough",
+      "task_id": "Desktop-4"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "2b87b18404f4891f060f97d865c5f9c132053532b2d376f3740d6e87bd778d5c",
+      "released_problem_sha256": "2a3a910d3a104bd59a75eed6da8144e6348e462514931adb8c2ea7b3e169e655",
+      "route": "passthrough",
+      "task_id": "Desktop-5"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "a4980a2a927ce5d4e9b83eefdaedf5d472b7a43917d1aa37f5040b26e1f87094",
+      "released_problem_sha256": "fea2abd6e6472d2f06b5523e91ba9ccf9d6415038519f38b931474358d6b7d0d",
+      "route": "passthrough",
+      "task_id": "Desktop-6"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "485cc3a0c6fcf0c11f9af7e9ae21f6792119e35528f6d9a8a9ab31c9c463ab02",
+      "released_problem_sha256": "19e92437fa60cfbdfb2b88bb916e917a2d02a3b98e32eea7c690dd7a7e6a0046",
+      "route": "passthrough",
+      "task_id": "Desktop-7"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "c63c2624589b65657223d8404b9a9b8d4b03947213a57d9760fd2880be7eb514",
+      "released_problem_sha256": "1f571068deb4da06e6d78993fde4ce0fce46788571fb0c906447b67347171167",
+      "route": "passthrough",
+      "task_id": "Desktop-8"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "c63c2624589b65657223d8404b9a9b8d4b03947213a57d9760fd2880be7eb514",
+      "released_problem_sha256": "8178ca18d5f82657b3d8ee5d143711b21badba4efdafd087970acbd0d592b0e4",
+      "route": "passthrough",
+      "task_id": "Desktop-9"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "485cc3a0c6fcf0c11f9af7e9ae21f6792119e35528f6d9a8a9ab31c9c463ab02",
+      "released_problem_sha256": "45c54b844ff7c7b25014c774065728a719a65fd433df03af14dc78d47f67e56f",
+      "route": "passthrough",
+      "task_id": "Desktop-10"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "8d4906f1d594440871b380b21115137578d174b58d45c771de697ce46e5c693b",
+      "released_problem_sha256": "b95a99edae6387136ac9e33d4f6c13eb55e53df351adfff42768f30b304d688b",
+      "route": "passthrough",
+      "task_id": "Desktop-11"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "8d4906f1d594440871b380b21115137578d174b58d45c771de697ce46e5c693b",
+      "released_problem_sha256": "87009be5849d7fa62a39fb83ecb7f0446862b837504ae91b334c23ea7dc5e366",
+      "route": "passthrough",
+      "task_id": "Desktop-12"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "8d4906f1d594440871b380b21115137578d174b58d45c771de697ce46e5c693b",
+      "released_problem_sha256": "b95a99edae6387136ac9e33d4f6c13eb55e53df351adfff42768f30b304d688b",
+      "route": "passthrough",
+      "task_id": "Desktop-13"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "a62158eb1a7f0a838f3c83600b49b54ccd9752f77b2b6baae35dd9d236bd27f7",
+      "released_problem_sha256": "485c51b6be6c5a92a751569ca74ba328d2511a568302649f54c18b651a0d937c",
+      "route": "passthrough",
+      "task_id": "Desktop-14"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "ccb48a42c19de185ec79e2f6a691eb6752efc658739da955ea2c6baa0698bd2a",
+      "released_problem_sha256": "92fcdd25ca35759952a164e36da208d9d0816cde92eb379fc476603a78eb998c",
+      "route": "passthrough",
+      "task_id": "Desktop-15"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "FAIL",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "73405e5616ec8b5f866ae675365e0338787bbcc0eeed0268926e8a396c575ec0",
+      "released_problem_sha256": "730a430b775aefae93bbf2b84348fbce7f5a9d557b1ccc7979e3df23a067dba6",
+      "route": "replan_only",
+      "task_id": "Desktop-16"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "FAIL",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "fa4344de3925df93c4a3df730307af1681eea53db5b2fb4717e1d93fef65220a",
+      "released_problem_sha256": "275bd07b8fa7e835fcf86f220c87fee90edb26a06ae988f8c44e5ab56e082707",
+      "route": "replan_only",
+      "task_id": "Desktop-17"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "FAIL",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "fcf77b5d7e0d8d188e4742b09922d3a81d6afc81c7a4a58262484d53d544f456",
+      "released_problem_sha256": "0c7ea1189e8d89bdc4a809051cdb8e47a2fea3d265128391ebb6024d8f98a371",
+      "route": "replan_only",
+      "task_id": "Desktop-18"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "FAIL",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "73405e5616ec8b5f866ae675365e0338787bbcc0eeed0268926e8a396c575ec0",
+      "released_problem_sha256": "bcf86829fe5c1307eab8420a8fc98f446576a78982c7f29b4ea5a98f55336a96",
+      "route": "replan_only",
+      "task_id": "Desktop-19"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "goal_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "UNKNOWN",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "4e2eb57ab976e892e091381ddcfcce94afa8af3b7aa55002bfda19190215673b",
+      "released_problem_sha256": "7f6495316ab33c0ffcf489f106119b7785621f4f3e722343f424f08029a70e3d",
+      "route": "targeted_goal_review",
+      "task_id": "Desktop-20"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "UNKNOWN",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl1"
+      ],
+      "released_plan_sha256": "9751868a0cf1c0fff63336aaf297f2b9b1a283f4742981e227e2c824797978e8",
+      "released_problem_sha256": "b3391dc133cc1055956ffab1e971cdc93a3420a50b41f58987cb3dc4901bd771",
+      "route": "targeted_physical_review",
+      "task_id": "Kitchen-1"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "UNKNOWN",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl1"
+      ],
+      "released_plan_sha256": "3ebf6339f492c9b8f73835a5c033a988d334332503dadb249e8b9f5b7139b99e",
+      "released_problem_sha256": "f4221a86a3f769ede31a6662e61a4290e5393c581b277f500da7df8409874abe",
+      "route": "targeted_physical_review",
+      "task_id": "Kitchen-2"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "UNKNOWN",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl1"
+      ],
+      "released_plan_sha256": "7b20ae24cf4bf5d84c7581a1f88e59b9d4f92da67330a4f7dea07cf4754329f0",
+      "released_problem_sha256": "7da59aeae3ea17c726ccbeb0a86087b44fdbc8ac326dfb6570683c6285a09f6d",
+      "route": "targeted_physical_review",
+      "task_id": "Kitchen-3"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "UNKNOWN",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl1"
+      ],
+      "released_plan_sha256": "7b20ae24cf4bf5d84c7581a1f88e59b9d4f92da67330a4f7dea07cf4754329f0",
+      "released_problem_sha256": "e3b3360f178ecfb4a68ce6cc506ad0c4a0967d2b50df528fd4e5bccfb0f073f9",
+      "route": "targeted_physical_review",
+      "task_id": "Kitchen-4"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "UNKNOWN",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl_left",
+        "bowl_right"
+      ],
+      "released_plan_sha256": "1657eba5cacd67a24b0534bbfb81c5eaa181f5333fe175128a7ee512a89f038e",
+      "released_problem_sha256": "76d982275adfa5246f1eb19568609145aa0f8156f33701e0a657fd7fb5de8503",
+      "route": "targeted_physical_review",
+      "task_id": "Kitchen-5"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "d0c4bde0e808f1b1ef90b1ec1e3a34a8b803cfdb7cba0f88aea830b158c225f0",
+      "released_problem_sha256": "d30b1733482881364b1bef17e8de36407cc2eb13600d2fae5fa93346e4d000c7",
+      "route": "passthrough",
+      "task_id": "Kitchen-6"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "d0c4bde0e808f1b1ef90b1ec1e3a34a8b803cfdb7cba0f88aea830b158c225f0",
+      "released_problem_sha256": "89e34155146c7446d2efc80196cc10314452119d7ca85e4ee64714159b549425",
+      "route": "passthrough",
+      "task_id": "Kitchen-7"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "2fcdde47213af73da694a38945e5e7f702a37007d8f1a58700bc646e27b16c10",
+      "released_problem_sha256": "b6e17b11a427f108fc194ca492c8aedcf03bd91b0ec4e1bf3429ee3db314ad33",
+      "route": "passthrough",
+      "task_id": "Kitchen-8"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "goal_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "UNKNOWN",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "c0b1f1605ee120f9b2458f21d16a9898430a010dc6816434be2ee451989452b2",
+      "released_problem_sha256": "3904fb0537be9f9bd44c36e4720d32be388100da8134201fb0da34cfadeece50",
+      "route": "targeted_goal_review",
+      "task_id": "Kitchen-9"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "fd2d2421417174d8339ab207c135222ebc302ec5c9034cfdad97fb544dd428da",
+      "released_problem_sha256": "8559441c904e992a54501b1c975c78fca59ace90c79d09cba50d18fcf61eaddd",
+      "route": "passthrough",
+      "task_id": "Kitchen-10"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "9b014634c946575f411e17619dd242c556f066cab454e1ae084830d1c8a97693",
+      "released_problem_sha256": "46028cbc0a33172fada49024b3bd1f9883864c767ec20bba8e8363f17cd12b6a",
+      "route": "passthrough",
+      "task_id": "Kitchen-11"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "orange_plate",
+        "red_plate"
+      ],
+      "released_plan_sha256": "cffb6e8590937471c0d3d1238196a1d91431917594451384402bb26daad088b7",
+      "released_problem_sha256": "a2db4e74cfe52875bd5bb416425a2489c81808e5fe4c29225a64245420f595c4",
+      "route": "targeted_physical_review",
+      "task_id": "Kitchen-12"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "FAIL",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "7986c483df37d97c56ddba611814a43e3f7fd203488df85e97e8598fa61957b7",
+      "released_problem_sha256": "0dc41eadbb42d78bde0c859821eefe5a92cbfd4161f7a01444975e20f69fa4b5",
+      "route": "replan_only",
+      "task_id": "Kitchen-13"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "9900e42b4dc94a8e1b1b0a1d3ffcfb1f8047282b7871a42a27db6e0e33041859",
+      "released_problem_sha256": "b7221a3642867f994d8c46f6034aed4f5b92122bab727e68c0395e0031098cb2",
+      "route": "passthrough",
+      "task_id": "Kitchen-14"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "a70db15df730b02d0fe27240ad03c91ef1e630b579eaf753edc3d54f9c0609b4",
+      "released_problem_sha256": "ecce58c2c08cfb0ed9793c7146dcb651b774ba7a4f3431d1607c431a472a09d8",
+      "route": "passthrough",
+      "task_id": "Kitchen-15"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "a7a08e0f5d9b25207041b641961ce4572f28f3b002edad4f131bf23e9590fb9b",
+      "released_problem_sha256": "2a51cf6e3ad6addfea777410bd8c438b5726fe30dd006d6e5838aa9ef5e36979",
+      "route": "passthrough",
+      "task_id": "Kitchen-16"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "f3579494978119a6a42d1858e80dc9cd49eb8daf7c7727e39c1e848e66aaa80d",
+      "released_problem_sha256": "02e6caa941f17574c90c9b85491e789cad55fa540065acfd1ee5dac5aa6f2bf4",
+      "route": "passthrough",
+      "task_id": "Kitchen-17"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "f6b9b239d132dde8cd2a94a6995e55fecccd1fa30df03ea3bb9b59639781c3c0",
+      "released_problem_sha256": "cc40f38fb66f0487943ad6dafc4d5d38d85c043f708ed32030189440b5320ca5",
+      "route": "passthrough",
+      "task_id": "Kitchen-18"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "11f0bfb8ac61c6b1fd407283456b15ff89ed6e41674f6dd86f17c3ffbb6d742b",
+      "released_problem_sha256": "40e52591557e5a7926523c3ac6b3d3fd982e877da65adb34fde47cdb7cb7b5b1",
+      "route": "passthrough",
+      "task_id": "Kitchen-19"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "b2d01f0e37fe5d306c375ddd529eb49258121a421be71447050f82c6f97e2e29",
+      "released_problem_sha256": "bb26ac008108173b406ed704e8c9fbef9fa1358a939dabb2126b1b1b0f3bb9e0",
+      "route": "passthrough",
+      "task_id": "Kitchen-20"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "613d1bdddb52ebeebecc179a135328d06eae69f08516b8008a301bc1e58fcde1",
+      "released_problem_sha256": "7af7b0278284567128c6c733cfb3a613fdfd568ecb6b372f5f4d0916fff65c7a",
+      "route": "passthrough",
+      "task_id": "Combination-1"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "cd7344054dfbc6202cb3c46dcb8452834110e12b6ad9b70745d6b08f5518d4d4",
+      "released_problem_sha256": "851a31fd5f478957aa01e79fa020abd3d713c5d2467f5b9abe11837a434ea778",
+      "route": "passthrough",
+      "task_id": "Combination-2"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "e2b8addf6d8f565d85d4785f347447577faa8ddc7eb9facf9f498e7f6ace17fc",
+      "released_problem_sha256": "75748603a82aac6e54875a65bd51416b4032b52bfc08562c31b7929697fac5a5",
+      "route": "passthrough",
+      "task_id": "Combination-3"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "730e3379b87b25ff1aeb67cd1a225fe50d18c8e4f896f85b0b7c9dc749811918",
+      "released_problem_sha256": "8bf4a45cce90d28d84a2ba5d6bf234de8c1fd0ed195b849241605c6f9f5eb570",
+      "route": "passthrough",
+      "task_id": "Combination-4"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "3776179512559660bba72abeea0d6aa3a58bf8d195c3dab1cf57184533e1a2ed",
+      "released_problem_sha256": "f43cae9e7c135bbfe443ad21d408d140108b751404d60e2dd20d0cd4944f1275",
+      "route": "passthrough",
+      "task_id": "Combination-5"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "ec6e5308d75bba5383839ea44ce34a69c654fc80b7bc59930b69ec40abdf461e",
+      "released_problem_sha256": "c35455319eb09e462e0cd3075ac8677cad31cb0e89526660c6a878def40da807",
+      "route": "passthrough",
+      "task_id": "Combination-6"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "2f1dbf284ff7e30311b9a754efd5916a990bde42465788237dad0b8d934cd71f",
+      "released_problem_sha256": "4211ec654fa4ebdf784ba93efd00535e8aee536eea349aaea09aa4845f05358d",
+      "route": "passthrough",
+      "task_id": "Combination-7"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "parsed/FAIL",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "f2e370bbcfc5ce0d0cbb246f9276cf0a8e9f553964a9fb05248c0b16192265dd",
+      "released_problem_sha256": "9f8d8e1f0dda5909bb4cdf674deedb3a5a2dc20891230b66eac04a1db40eb57e",
+      "route": "deterministic_goal_repair",
+      "task_id": "Combination-8"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "9e27202153da8159fc1c1fc7c731c12e9a3ce628dedbe36733119c6ac1381e48",
+      "released_problem_sha256": "87066d6e089bc01c359eb7643f182887dfe5762e8073d7ee0d98df3e6c12b214",
+      "route": "passthrough",
+      "task_id": "Combination-9"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "NOT_APPLICABLE",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "a0feaeaf5280debea169426692f86843fb98a1b8fb90230a4c3bacbfc32a6b30",
+      "released_problem_sha256": "b7df7c79183476dfca7721866b0d6e58b40ac23fba070a2fbcf9b3c92b0acc40",
+      "route": "passthrough",
+      "task_id": "Combination-10"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "goal_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "0b631e1b2b359a8c039d113d754a5fdb3f6907f3e8671137bb51d8d906e45e52",
+      "released_problem_sha256": "700883009a250e771e98723b2d9b88b126c1a1e7465d5fe3cd9b6c9be3478d77",
+      "route": "targeted_goal_review",
+      "task_id": "Combination-11"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "goal_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "0b4bf295b3c00152f4fafd4ba6f34d2af9fd0d240da8036a1d4310feb972b96c",
+      "released_problem_sha256": "ab3db37d4a334b47adb0275f3a5b3a7044bdfd21d87e45de46363505f2704b39",
+      "route": "targeted_goal_review",
+      "task_id": "Combination-12"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "goal_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "0b4bf295b3c00152f4fafd4ba6f34d2af9fd0d240da8036a1d4310feb972b96c",
+      "released_problem_sha256": "dc65e11da2e802a42e132e1a37bae39c92ee6c807f97284eda7b8921cab091de",
+      "route": "targeted_goal_review",
+      "task_id": "Combination-13"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "goal_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "0b631e1b2b359a8c039d113d754a5fdb3f6907f3e8671137bb51d8d906e45e52",
+      "released_problem_sha256": "281b46a31245c96efb6019e9aa00de22d607ec160d709b96de48fd80ec96b76a",
+      "route": "targeted_goal_review",
+      "task_id": "Combination-14"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "goal_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "0b631e1b2b359a8c039d113d754a5fdb3f6907f3e8671137bb51d8d906e45e52",
+      "released_problem_sha256": "15787c44e3b93595ec79089e0e6d5b6ceb278ff47c7fdf26654560222ce41f33",
+      "route": "targeted_goal_review",
+      "task_id": "Combination-15"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "plate_red"
+      ],
+      "released_plan_sha256": "3c8f50c611a72e0db63bafced2ebb0e33aa0e13b8ca808ef0197db5a8b67f194",
+      "released_problem_sha256": "08ae038e3518de4f20f20ad84a5d10aa5be081b7897dc57a1d279017a6a5d09f",
+      "route": "targeted_physical_review",
+      "task_id": "Combination-16"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "goal_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "UNKNOWN",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "c4986c8ecdffc07e3075288a7d0063075da120c3cde312c0bb0b2e339249cb30",
+      "released_problem_sha256": "c0322a437705c6213b14852286b18cc2a67a4663f6c42b1ef9e294bf412183a9",
+      "route": "targeted_goal_review",
+      "task_id": "Combination-17"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "red_plate"
+      ],
+      "released_plan_sha256": "6d83fbd9a2f21aab91bff2e6994b856191caa74cd7bb465d6d2f227da452f8b9",
+      "released_problem_sha256": "a50982501d20b2d2c756d4858bb3c0808b7f831189485d07bab742f900964834",
+      "route": "targeted_physical_review",
+      "task_id": "Combination-18"
+    },
+    {
+      "extra_vlm_call_count": 2,
+      "extra_vlm_stages": [
+        "goal_review",
+        "physical_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "UNKNOWN",
+      "locked_components": [
+        "unreviewed_initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "yellow_plate"
+      ],
+      "released_plan_sha256": "7d574cc9188a6c078262e186a305141878f12950ae37c31b8c9e09b0031f2057",
+      "released_problem_sha256": "1627a73af1f8b16011875516b80d33043b0534afe4d7744f7381822ac5c56503",
+      "route": "targeted_joint_review",
+      "task_id": "Combination-19"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "909041b37fc8b95c5b7fadf3b95e6187a7982daf83972a7a39023936830dc6c8",
+      "released_problem_sha256": "2ecbc604a4c78f1ee90ac9e72b697b8652eae4d90c24694a55f552091fbd0db9",
+      "route": "passthrough",
+      "task_id": "Combination-20"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "2d0f8362d0b6975b4990a81f985b67dee22d8ff22d9df7f64e3b161d26a607b1",
+      "released_problem_sha256": "09dc0f77eecc74530d3931fe68982009be7cc933dd612c158df1d3607c3221d8",
+      "route": "passthrough",
+      "task_id": "Combination-21"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "6de469178ae08f681ae4fb140990824eb70d550e8e63c6240e0a7b6e4b14c4bb",
+      "released_problem_sha256": "cff0c8bdffa585b6c4b53417b218d5311b4c95c8ea86e37392b2bf2f50a5c47b",
+      "route": "passthrough",
+      "task_id": "Combination-22"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "62888bb0225858c5a3083a523dd92a1a2e5fe4519fbf36df45b37faf0fbff9de",
+      "released_problem_sha256": "8ed0c2a082be037deba2921d79eff797e85e53c84ad6b727c8147ceed8fe5dc5",
+      "route": "passthrough",
+      "task_id": "Combination-23"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "62888bb0225858c5a3083a523dd92a1a2e5fe4519fbf36df45b37faf0fbff9de",
+      "released_problem_sha256": "e586c3e3933c127dd9a74a7c71fbd5c0d049b01cffa8c608b26763166dc8e492",
+      "route": "passthrough",
+      "task_id": "Combination-24"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "goal_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "956bcaa2ba3415f733b147e64da936d3524cd910a35b8aca3b0983f5873e5466",
+      "released_problem_sha256": "d8296c524c155e671586005bbc10c10e87565b07755240083ae9267ea1a3560a",
+      "route": "targeted_goal_review",
+      "task_id": "Combination-25"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "released_plan_sha256": "ad3d340a8f126ce3d1ece5a0187f5416e4ccd28c4f18d24e81452c24490c288a",
+      "released_problem_sha256": "a684eb35f543069b01bc90564b3b87ae928b26a9c95132b725f3b6d9162ae93c",
+      "route": "targeted_physical_review",
+      "task_id": "Combination-26"
+    },
+    {
+      "extra_vlm_call_count": 2,
+      "extra_vlm_stages": [
+        "goal_review",
+        "physical_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "released_plan_sha256": "955d100902ab2dcf604a4dcef2f80ac7709aae5dd8118c4cc48ad55f3718f9db",
+      "released_problem_sha256": "20337f25e711beb56ed93f9d6ee284a4bf473fe83246a74f38b50fe5a8d5920e",
+      "route": "targeted_joint_review",
+      "task_id": "Combination-27"
+    },
+    {
+      "extra_vlm_call_count": 2,
+      "extra_vlm_stages": [
+        "goal_review",
+        "physical_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "released_plan_sha256": "b3d47b8fd1f6961da5e447870f18e2996b8744381bcef3d9a301d35dc709a180",
+      "released_problem_sha256": "4e22f93df4065e94956392a378b6b2f112e820338fa772fcf2919f1f95cd7afb",
+      "route": "targeted_joint_review",
+      "task_id": "Combination-28"
+    },
+    {
+      "extra_vlm_call_count": 1,
+      "extra_vlm_stages": [
+        "physical_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "released_plan_sha256": "d790bafdc199e21c7e2e4c9ea086dfb7e73378fd61d05310f8459c7a0f0caa18",
+      "released_problem_sha256": "697107fbc5744708c4681f725c47216996f6bc65f5c4e1d1b30dd9768da3c763",
+      "route": "targeted_physical_review",
+      "task_id": "Combination-29"
+    },
+    {
+      "extra_vlm_call_count": 2,
+      "extra_vlm_stages": [
+        "goal_review",
+        "physical_review"
+      ],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "unreviewed_initial_state"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [
+        "bowl1",
+        "plate1"
+      ],
+      "released_plan_sha256": "e13cb82632fca9eed4a30a2bc70b4ab4787c2463063420e6ab913a2496d1244c",
+      "released_problem_sha256": "ab943f4a3a0b5186b9bb32fd60fd4c08d164fe7610e32d07bdf9c0ca8287fcb1",
+      "route": "targeted_joint_review",
+      "task_id": "Combination-30"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "39451ebcfce17c0fe9df182690e9e11323a5794a3a15a5ac003624ab96ccb166",
+      "released_problem_sha256": "f930a9b0e6ab27e1f1b9739c18f7a4e75011a255bebd25f60dbc45ac74f3253a",
+      "route": "passthrough",
+      "task_id": "Combination-31"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "e59c7159c47b34fba2022583c1e17bbeca50cb67031ca58d9e3c677c6eed187a",
+      "released_problem_sha256": "7c4927ee75bc00555fe08e9c4dce303a96742a4d23af3f60ad08560c07c16184",
+      "route": "passthrough",
+      "task_id": "Combination-32"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "2ddeeafb653a6d6f0cc1a3b99bd919117d384d4aec9fcab853a20131487043a4",
+      "released_problem_sha256": "7036e21d055c80dbceb3748aac9a78583f9becc7c0863083c1b9456979a1fc0f",
+      "route": "passthrough",
+      "task_id": "Combination-33"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "eea0e63bbd1b89a996d78f597bcc6da6d86bfe22045b02734ca8989a3d9569d5",
+      "released_problem_sha256": "095fe3a877d024d58b58794336a8229f01428e3fc70d980270efd047fb7f4062",
+      "route": "passthrough",
+      "task_id": "Combination-34"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "no_explicit_order/UNKNOWN",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "e65533a4b95ce1ede391b520c8963fc6ba53168ed70b5dfcb733de24ee7cdf71",
+      "released_problem_sha256": "c20944c55219d7db062f3275f380d9eee0c3b45123033b96cc9f92a7d8b4a3eb",
+      "route": "passthrough",
+      "task_id": "Combination-35"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "FAIL",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "099c2eed73c31c760ba45a87097caea92724ba3ff97db97f0a7b01d431759cf5",
+      "released_problem_sha256": "39506dd9636857e6cc12be925915675f8d32b79de3645536809ebd1789bdc82e",
+      "route": "replan_only",
+      "task_id": "Combination-36"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "PASS",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state",
+        "released_plan"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "ad049d6c9bda6ac0208e1cc79cf8bcc8861a0a8e444b214816cfb75b7525b99c",
+      "released_problem_sha256": "0b560bb8befc1f41a162db177a7f28ee9d16aab4eee3f60ea04d1f0a8330e491",
+      "route": "passthrough",
+      "task_id": "Combination-37"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "FAIL",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "5f5fb80eded3aa3d45e922a6c8f94a85fb0acec906ddd3a77cc7ee084aa6a582",
+      "released_problem_sha256": "bf198979d839079bf1680ef413b93a66c572e2190fc1ae060847e33d17ba109f",
+      "route": "replan_only",
+      "task_id": "Combination-38"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "FAIL",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "437d66db78865d680daa7d8e3e68f3949b7a036030a5ab187f1470d2aa26fb28",
+      "released_problem_sha256": "7ec094f7ec6c676f3ab55865f71f21deef60f9077427da2e7d5f7acf4dc59e51",
+      "route": "replan_only",
+      "task_id": "Combination-39"
+    },
+    {
+      "extra_vlm_call_count": 0,
+      "extra_vlm_stages": [],
+      "graph_status": "FAIL",
+      "instruction_goal_status": "PASS",
+      "locked_components": [
+        "initial_state",
+        "goal_state"
+      ],
+      "ordered_goal_status": "parsed/PASS",
+      "perception_agreement_status": "NOT_PROVIDED",
+      "physical_subjects": [],
+      "released_plan_sha256": "f07c38bf9b51b250a11ab6a5bf023c81fcd627a389f94864d2649099fa70e458",
+      "released_problem_sha256": "ffe3d72d3240706e0efa6ee8283c058c6daa616564665d5604202ebc01710432",
+      "route": "replan_only",
+      "task_id": "Combination-40"
+    }
+  ]
+}

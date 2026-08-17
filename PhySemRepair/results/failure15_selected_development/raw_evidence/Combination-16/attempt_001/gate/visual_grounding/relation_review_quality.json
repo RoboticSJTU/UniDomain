@@ -1,0 +1,15 @@
+{
+  "evidence_basis": {
+    "blue_bowl": "bbox:vlm_bbox",
+    "egg": "bbox:vlm_bbox",
+    "left_rack": "bbox:vlm_bbox",
+    "red_plate": "bbox:vlm_bbox",
+    "right_rack": "bbox:vlm_bbox",
+    "table": "bbox:vlm_bbox",
+    "yellow_book": "bbox:vlm_bbox"
+  },
+  "observation_semantic_sha256": "4e26174033b0d9dddf750e2f3247334e01f7741dcbc6e99a285293ea60934ef4",
+  "schema_version": "unidomain-relation-review-quality-v1",
+  "strong_bbox_entity_ids": [],
+  "strong_surface_entity_ids": []
+}

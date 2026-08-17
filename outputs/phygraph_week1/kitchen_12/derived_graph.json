@@ -1,0 +1,60 @@
+{
+  "support_parent": {
+    "bowl1": "table1",
+    "orange_plate": "rack1",
+    "rack1": "table1",
+    "red_plate": "rack1"
+  },
+  "support_ancestors": {
+    "robot": [],
+    "table1": [],
+    "rack1": [
+      "table1"
+    ],
+    "bowl1": [
+      "table1"
+    ],
+    "red_plate": [
+      "rack1",
+      "table1"
+    ],
+    "orange_plate": [
+      "rack1",
+      "table1"
+    ],
+    "jujube1": [],
+    "walnut1": []
+  },
+  "top_free": [
+    "bowl1",
+    "jujube1",
+    "orange_plate",
+    "red_plate",
+    "robot",
+    "walnut1"
+  ],
+  "top_free_truth": {
+    "robot": "true",
+    "table1": "false",
+    "rack1": "false",
+    "bowl1": "true",
+    "red_plate": "true",
+    "orange_plate": "true",
+    "jujube1": "true",
+    "walnut1": "true"
+  },
+  "stack_accessible": [
+    "bowl1",
+    "rack1"
+  ],
+  "stack_accessible_truth": {
+    "robot": "false",
+    "table1": "false",
+    "rack1": "true",
+    "bowl1": "true",
+    "red_plate": "false",
+    "orange_plate": "false",
+    "jujube1": "false",
+    "walnut1": "false"
+  }
+}

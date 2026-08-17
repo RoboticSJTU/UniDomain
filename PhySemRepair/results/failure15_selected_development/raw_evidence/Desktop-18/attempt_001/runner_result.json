@@ -1,0 +1,46 @@
+{
+  "accepted": true,
+  "arm": "physical_graph_with_gate",
+  "attempt": 1,
+  "call_accounting": {
+    "semantic_review_vlm_calls": 0,
+    "total_extra_vlm_calls": 0,
+    "visual_grounding_vlm_calls": 0
+  },
+  "disposition": "verified_guarded_replan",
+  "finished_at_utc": "2026-07-27T08:01:46.704908+00:00",
+  "gate_result": {
+    "path": "outputs/failure15_repro_20260727/gate_v2_gpt41/tasks/Desktop-18/attempt_001/gate/result.json",
+    "sha256": "25636c0de7509793a8e5cd7ce23f982702e5b51eabcb6e210f3817017b2a08c0",
+    "size_bytes": 859
+  },
+  "gate_route": "replan_only",
+  "published_solution": {
+    "path": "outputs/failure15_repro_20260727/gate_v2_gpt41/tasks/Desktop-18/attempt_001/solution.txt",
+    "sha256": "bf88c0fa4d9fbaf5ec2e1c25f7a9186febb7f74dfef59667ec1937d5d139a3d5",
+    "size_bytes": 288
+  },
+  "release_mode": "four_certificate",
+  "schema_version": "unidomain-failure15-paired-result-v1",
+  "solution_found": true,
+  "source_artifacts": {
+    "first_pass": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Desktop-18/attempt_001/perception_passes/filter_00.json",
+      "sha256": "3c5ed6fdbdf6340471ab94d06e8955fe9e983c1cb52e87ec9f13f222e3d5fd55",
+      "size_bytes": 617
+    },
+    "problem": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Desktop-18/attempt_001/results-0/problem.json",
+      "sha256": "f3e97d5de4697293d66c2074281037a872505b86aec9b41db3ddc570c40c556b",
+      "size_bytes": 666
+    },
+    "solution": {
+      "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Desktop-18/attempt_001/solution.txt",
+      "sha256": "98aca6f9308abadc04585be217713149ddd591fefbe49757f1352e6234c01e3c",
+      "size_bytes": 211
+    }
+  },
+  "started_at_utc": "2026-07-27T08:01:44.633873+00:00",
+  "state": "completed",
+  "task_id": "Desktop-18"
+}

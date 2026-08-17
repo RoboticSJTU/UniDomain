@@ -1,0 +1,21 @@
+{
+  "agent_response": {
+    "path": "attempt_02_agent_response.txt",
+    "sha256": "c8d97a52fce82dfae7bb2146de76c2e3af5b37202312d5ebdab77d21fba32921"
+  },
+  "attempt": 2,
+  "attempt_prompt": {
+    "path": "attempt_02_prompt.txt",
+    "sha256": "85e2ba7f1998830d12de60b2cff73cbad24d4ac007b5498a4fafefb61d54f38d"
+  },
+  "latency_seconds": 11.418423614,
+  "status": "semantic_error",
+  "validated_candidate": {
+    "path": "attempt_02_validated_candidate.json",
+    "sha256": "6de6820a48f7a1a503330ef08c43a7833d7da89e55b782f52479bd88bc6316dc"
+  },
+  "validation_error_count": 1,
+  "validation_feedback": [
+    "goal ambiguous: The instruction refers to 'the white book' and 'the pink book', but the visible books are yellow, white, and blue. There is no book with a clearly pink cover or spine, and two books (Book of Jam and A Table in Paris) have white spines. It is ambiguous which book is meant by 'the white book' and which by 'the pink book'."
+  ]
+}

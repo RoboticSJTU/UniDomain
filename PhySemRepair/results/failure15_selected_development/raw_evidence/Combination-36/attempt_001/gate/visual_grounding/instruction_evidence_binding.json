@@ -1,0 +1,8 @@
+{
+  "compilation_semantic_sha256": "14af10dbd2c6b31365fb3da3017005ef8a94ed930b2a315a4c085892b45f854c",
+  "deferred_identity_claim_ids": [],
+  "full_request_semantic_sha256": "ba6e8b60f59f3547bab091cfdc61afe86743d307878b826b885dadc8ac197fc9",
+  "records": {},
+  "schema_version": "unidomain-instruction-evidence-binding-v1",
+  "supported_relation_claim_ids": []
+}

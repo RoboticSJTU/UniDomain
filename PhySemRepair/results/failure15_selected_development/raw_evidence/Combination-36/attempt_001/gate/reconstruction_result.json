@@ -1,0 +1,269 @@
+{
+  "blockers": [],
+  "change_log": [
+    "reconstructed_direct_locations:6",
+    "added_visible_fixtures:0",
+    "regenerated_clear_for_causal_subgraph"
+  ],
+  "problem": {
+    "goal": [
+      {
+        "arguments": [
+          "block_yellow",
+          "yellow_drawer"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_purple",
+          "yellow_drawer"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_green",
+          "yellow_drawer"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_red",
+          "yellow_drawer"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_orange",
+          "yellow_drawer"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_blue",
+          "yellow_drawer"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "bowl_green",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      },
+      {
+        "arguments": [
+          "bowl_white",
+          "bowl_green"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "bowl_yellow",
+          "bowl_white"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "bowl_orange",
+          "bowl_yellow"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "bowl_orange"
+        ],
+        "negated": false,
+        "predicate": "clear"
+      }
+    ],
+    "init": [
+      {
+        "arguments": [
+          "bowl_green"
+        ],
+        "negated": false,
+        "predicate": "bowl"
+      },
+      {
+        "arguments": [
+          "bowl_orange"
+        ],
+        "negated": false,
+        "predicate": "bowl"
+      },
+      {
+        "arguments": [
+          "bowl_white"
+        ],
+        "negated": false,
+        "predicate": "bowl"
+      },
+      {
+        "arguments": [
+          "bowl_yellow"
+        ],
+        "negated": false,
+        "predicate": "bowl"
+      },
+      {
+        "arguments": [
+          "block_red"
+        ],
+        "negated": false,
+        "predicate": "clear"
+      },
+      {
+        "arguments": [
+          "block_yellow"
+        ],
+        "negated": false,
+        "predicate": "clear"
+      },
+      {
+        "arguments": [
+          "yellow_drawer"
+        ],
+        "negated": false,
+        "predicate": "drawer"
+      },
+      {
+        "arguments": [
+          "robot"
+        ],
+        "negated": false,
+        "predicate": "hand_free"
+      },
+      {
+        "arguments": [
+          "block_orange",
+          "block_blue"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block_purple",
+          "block_green"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block_red",
+          "block_orange"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "block_yellow",
+          "block_purple"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "bowl_green",
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      },
+      {
+        "arguments": [
+          "bowl_orange",
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      },
+      {
+        "arguments": [
+          "bowl_white",
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      },
+      {
+        "arguments": [
+          "bowl_yellow",
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      },
+      {
+        "arguments": [
+          "block_blue",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      },
+      {
+        "arguments": [
+          "block_green",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      },
+      {
+        "arguments": [
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "rack"
+      },
+      {
+        "arguments": [
+          "table"
+        ],
+        "negated": false,
+        "predicate": "table"
+      }
+    ],
+    "objects": [
+      "robot",
+      "yellow_drawer",
+      "table",
+      "rack",
+      "bowl_orange",
+      "bowl_yellow",
+      "bowl_white",
+      "bowl_green",
+      "block_yellow",
+      "block_purple",
+      "block_green",
+      "block_red",
+      "block_orange",
+      "block_blue"
+    ]
+  },
+  "schema_version": "unidomain-reconstruction-result-v1",
+  "status": "reconstructed"
+}

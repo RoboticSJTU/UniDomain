@@ -1,0 +1,63 @@
+{
+  "entities": [
+    {
+      "evidence_role": "required",
+      "object_id": "blue_bowl",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "egg",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "left_rack",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "red_plate",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "right_rack",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "table",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "yellow_book",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "f85c9a482f807aed58eff1c0b0439c8364927278c1b80a890415c028f5cb4d6e",
+    "width": 1920
+  },
+  "schema_version": "unidomain-visual-region-request-v1"
+}

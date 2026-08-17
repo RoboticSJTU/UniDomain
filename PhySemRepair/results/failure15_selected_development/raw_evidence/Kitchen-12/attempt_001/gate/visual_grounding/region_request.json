@@ -1,0 +1,63 @@
+{
+  "entities": [
+    {
+      "evidence_role": "required",
+      "object_id": "bowl",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "jujube",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "orange_plate",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "rack",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "red_plate",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "table",
+      "request_support_surfaces": true,
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "evidence_role": "required",
+      "object_id": "walnut",
+      "request_support_surfaces": false,
+      "type_predicates": []
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920
+  },
+  "schema_version": "unidomain-visual-region-request-v1"
+}

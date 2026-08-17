@@ -14,6 +14,7 @@ Architecture Position:
 import random
 import re
 from collections import Counter
+from pathlib import Path
 from typing import List, Set
 
 from unidomain.configs.constants import File
@@ -48,8 +49,9 @@ def _remove_undefined_init_in_problem(domain_path: Paths, problem_path: Paths) -
             get_predicate_name(k) for k in predicates.keys()
         }
 
-    # Regex to safely capture the predicate name: (name ...
-    pattern = re.compile(r"\(([\w-]+)")
+    # Capture the real predicate in both positive and explicit-negative literals.
+    # Examples: ``(table table1)`` -> table; ``(not (is_open drawer1))`` -> is_open.
+    pattern = re.compile(r"^\(\s*(?:not\s+\(\s*)?([\w-]+)")
 
     # Check whether predicates in "init" are defined in domain file
     new_inits = []
@@ -98,7 +100,11 @@ def _ensembling(results: List[Paths]) -> Paths:
     for result_path in results:
         plan_steps = parse_plans(result_path)
         cost = len(plan_steps)
-        if plan_steps:
+        plan_text = Path(result_path).read_text(encoding="utf-8")
+        is_zero_step_plan = bool(
+            re.search(r"^\s*;\s*cost\s*=\s*0\b", plan_text, re.MULTILINE)
+        )
+        if plan_steps or is_zero_step_plan:
             valid_results.append((result_path, cost))
             costs.append(cost)
 

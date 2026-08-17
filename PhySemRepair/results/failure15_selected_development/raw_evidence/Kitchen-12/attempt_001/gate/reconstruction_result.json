@@ -1,0 +1,131 @@
+{
+  "blockers": [],
+  "change_log": [
+    "reconstructed_direct_locations:3",
+    "added_visible_fixtures:0",
+    "regenerated_clear_for_causal_subgraph"
+  ],
+  "problem": {
+    "goal": [
+      {
+        "arguments": [
+          "jujube",
+          "red_plate"
+        ],
+        "negated": false,
+        "predicate": "on_plate"
+      },
+      {
+        "arguments": [
+          "walnut",
+          "orange_plate"
+        ],
+        "negated": false,
+        "predicate": "on_plate"
+      }
+    ],
+    "init": [
+      {
+        "arguments": [
+          "bowl"
+        ],
+        "negated": false,
+        "predicate": "bowl"
+      },
+      {
+        "arguments": [
+          "bowl"
+        ],
+        "negated": false,
+        "predicate": "clear"
+      },
+      {
+        "arguments": [
+          "robot"
+        ],
+        "negated": false,
+        "predicate": "hand_free"
+      },
+      {
+        "arguments": [
+          "jujube",
+          "bowl"
+        ],
+        "negated": false,
+        "predicate": "in_bowl"
+      },
+      {
+        "arguments": [
+          "walnut",
+          "bowl"
+        ],
+        "negated": false,
+        "predicate": "in_bowl"
+      },
+      {
+        "arguments": [
+          "orange_plate",
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      },
+      {
+        "arguments": [
+          "red_plate",
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      },
+      {
+        "arguments": [
+          "bowl",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      },
+      {
+        "arguments": [
+          "orange_plate"
+        ],
+        "negated": false,
+        "predicate": "plate"
+      },
+      {
+        "arguments": [
+          "red_plate"
+        ],
+        "negated": false,
+        "predicate": "plate"
+      },
+      {
+        "arguments": [
+          "rack"
+        ],
+        "negated": false,
+        "predicate": "rack"
+      },
+      {
+        "arguments": [
+          "table"
+        ],
+        "negated": false,
+        "predicate": "table"
+      }
+    ],
+    "objects": [
+      "robot",
+      "walnut",
+      "jujube",
+      "bowl",
+      "red_plate",
+      "orange_plate",
+      "rack",
+      "table"
+    ]
+  },
+  "schema_version": "unidomain-reconstruction-result-v1",
+  "status": "reconstructed"
+}

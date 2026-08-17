@@ -1,0 +1,321 @@
+{
+  "graph_certificate": {
+    "checked_goal_edge_count": 10,
+    "checked_step_count": 21,
+    "final_graph": {
+      "edges": [
+        {
+          "child": "block_blue",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_green",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_orange",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_purple",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_red",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_yellow",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "bowl_green",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "bowl_orange",
+          "mode": "direct_support",
+          "parent": "bowl_yellow",
+          "predicate": "on"
+        },
+        {
+          "child": "bowl_white",
+          "mode": "direct_support",
+          "parent": "bowl_green",
+          "predicate": "on"
+        },
+        {
+          "child": "bowl_yellow",
+          "mode": "direct_support",
+          "parent": "bowl_white",
+          "predicate": "on"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block_blue": [],
+        "block_green": [],
+        "block_orange": [],
+        "block_purple": [],
+        "block_red": [],
+        "block_yellow": [],
+        "bowl_green": [
+          "bowl"
+        ],
+        "bowl_orange": [
+          "bowl"
+        ],
+        "bowl_white": [
+          "bowl"
+        ],
+        "bowl_yellow": [
+          "bowl"
+        ],
+        "drawer_green": [
+          "drawer"
+        ],
+        "drawer_orange": [
+          "drawer"
+        ],
+        "rack": [
+          "rack"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ]
+      },
+      "objects": [
+        "robot",
+        "table",
+        "drawer_green",
+        "drawer_orange",
+        "rack",
+        "bowl_orange",
+        "bowl_yellow",
+        "bowl_white",
+        "bowl_green",
+        "block_yellow",
+        "block_purple",
+        "block_green",
+        "block_red",
+        "block_orange",
+        "block_blue"
+      ],
+      "unknown_locations": []
+    },
+    "goal": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "ignored_nonphysical_goal_count": 1,
+    "initial": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "initial_graph": {
+      "edges": [
+        {
+          "child": "bowl_orange",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_yellow",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_white",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_green",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "block_yellow",
+          "mode": "direct_support",
+          "parent": "block_purple",
+          "predicate": "on"
+        },
+        {
+          "child": "block_purple",
+          "mode": "direct_support",
+          "parent": "block_green",
+          "predicate": "on"
+        },
+        {
+          "child": "block_green",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_red",
+          "mode": "direct_support",
+          "parent": "block_orange",
+          "predicate": "on"
+        },
+        {
+          "child": "block_orange",
+          "mode": "direct_support",
+          "parent": "block_blue",
+          "predicate": "on"
+        },
+        {
+          "child": "block_blue",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block_blue": [],
+        "block_green": [],
+        "block_orange": [],
+        "block_purple": [],
+        "block_red": [],
+        "block_yellow": [],
+        "bowl_green": [
+          "bowl"
+        ],
+        "bowl_orange": [
+          "bowl"
+        ],
+        "bowl_white": [
+          "bowl"
+        ],
+        "bowl_yellow": [
+          "bowl"
+        ],
+        "drawer_green": [
+          "drawer"
+        ],
+        "drawer_orange": [
+          "drawer"
+        ],
+        "rack": [
+          "rack"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ]
+      },
+      "objects": [
+        "robot",
+        "table",
+        "drawer_green",
+        "drawer_orange",
+        "rack",
+        "bowl_orange",
+        "bowl_yellow",
+        "bowl_white",
+        "bowl_green",
+        "block_yellow",
+        "block_purple",
+        "block_green",
+        "block_red",
+        "block_orange",
+        "block_blue"
+      ],
+      "unknown_locations": []
+    },
+    "replay": {
+      "issues": [
+        {
+          "action": "(stack robot bowl_orange bowl_yellow)",
+          "code": "stack_target_outside_stack_context",
+          "evidence": [
+            "(on_rack bowl_yellow rack)"
+          ],
+          "explanation": "The stack target is in on_rack, outside the contracted stack context.",
+          "phase": "plan_replay",
+          "step_index": 4,
+          "subjects": [
+            "bowl_yellow",
+            "bowl_yellow",
+            "rack"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": "(pick_from_rack robot bowl_yellow rack)",
+          "code": "move_parent_with_physical_children",
+          "evidence": [
+            "(on bowl_orange bowl_yellow)"
+          ],
+          "explanation": "The plan moves an object while it still has physical children.",
+          "phase": "plan_replay",
+          "step_index": 7,
+          "subjects": [
+            "bowl_yellow",
+            "bowl_orange"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "status": "FAIL"
+    },
+    "schema_version": "unidomain-graph-plan-certificate-v1",
+    "status": "FAIL"
+  },
+  "physical_invariant_validation": {
+    "checked_step_count": 21,
+    "issues": [
+      {
+        "action": "(pick_from_rack robot bowl_yellow rack)",
+        "code": "move_support_with_direct_child",
+        "explanation": "bowl_yellow still directly supports ['bowl_orange']; moving it would move or strand an attached stack child.",
+        "step_index": 7,
+        "subjects": [
+          "bowl_yellow",
+          "bowl_orange"
+        ]
+      },
+      {
+        "action": "(stack robot bowl_yellow bowl_white)",
+        "code": "move_support_with_direct_child",
+        "explanation": "bowl_yellow still directly supports ['bowl_orange']; moving it would move or strand an attached stack child.",
+        "step_index": 8,
+        "subjects": [
+          "bowl_yellow",
+          "bowl_orange"
+        ]
+      }
+    ],
+    "schema_version": "unidomain-plan-invariant-validation-v1",
+    "valid": false
+  },
+  "symbolic_plan_validation": {
+    "executed_step_count": 21,
+    "final_state_atom_count": 22,
+    "goal_checked": true,
+    "issues": [],
+    "plan_step_count": 21,
+    "schema_version": "unidomain-symbolic-plan-validation-v1",
+    "valid": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "accepted_attempt": 3,
+  "attempts": [
+    {
+      "path": "attempt_01_record.json",
+      "sha256": "af898df6a7f17545fc801bad76e1713ae0f8598cf79da6ec2bfef7a48d327600"
+    },
+    {
+      "path": "attempt_02_record.json",
+      "sha256": "8023ce316ce280a67a1deefb2d68283ebf7f1c3f3e777cc16508e8fb281c3bbc"
+    },
+    {
+      "path": "attempt_03_record.json",
+      "sha256": "b3395241404a1ca0ac510dbf399faa44e17b3d7fb4bd2d4601e919009863a51f"
+    }
+  ],
+  "image_sha256": "a4e1718f3d055413d9d23da705eaa1ddc8ed8b90ecd9aa67b03c12f9bdc06100",
+  "input": {
+    "path": "inference_view.json",
+    "sha256": "9f7265efa8aedceaf5a533ef69f6fe2685d9d1c4e53a5579b9d1c99064b2191c"
+  },
+  "latency_seconds": 60.30406037,
+  "model": "gpt-4.1",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "f94bfd7d6f1f0f3fbad65ec1beae5a5ed0fe0278e7540676bc8777909448bfb8"
+  },
+  "sampling": {
+    "temperature": 0.0
+  },
+  "schema": {
+    "path": "schema.json",
+    "sha256": "379c441ada5f4d00bbabfe07de49f50690b1c411d8c11bc84e14896c9361e4b0"
+  },
+  "schema_version": "unidomain-structured-stage-run-v1",
+  "validated": {
+    "path": "validated.json",
+    "sha256": "501a2da1ab8dd5d72c1293b1ad606888e9bac7009b3f6418c78841f0975d7d77"
+  }
+}

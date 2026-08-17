@@ -1,0 +1,126 @@
+{
+  "schema_version": "unidomain-physical-state-review-v1",
+  "added_fixtures": [],
+  "ordered_support_chains": [
+    {
+      "top_to_bottom": [
+        "block_yellow",
+        "block_purple",
+        "block_green"
+      ],
+      "root_kind": "direct_support",
+      "root_target": "table",
+      "confidence": 0.98,
+      "visible_evidence": "The yellow block is stacked directly on the purple block, which is stacked directly on the green block, all forming a vertical stack on the table surface."
+    },
+    {
+      "top_to_bottom": [
+        "block_red",
+        "block_orange",
+        "block_blue"
+      ],
+      "root_kind": "direct_support",
+      "root_target": "table",
+      "confidence": 0.98,
+      "visible_evidence": "The red block is stacked directly on the orange block, which is stacked directly on the blue block, all forming a vertical stack on the table surface."
+    }
+  ],
+  "decisions": [
+    {
+      "subject": "block_yellow",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "block_purple",
+      "confidence": 0.98,
+      "visible_evidence": "The yellow block is visibly resting directly on top of the purple block in a vertical stack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.2,
+          "visible_evidence": "The yellow block is above the table but is separated by the purple block."
+        }
+      ]
+    },
+    {
+      "subject": "block_purple",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "block_green",
+      "confidence": 0.98,
+      "visible_evidence": "The purple block is visibly resting directly on top of the green block in a vertical stack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.2,
+          "visible_evidence": "The purple block is above the table but is separated by the green block."
+        }
+      ]
+    },
+    {
+      "subject": "block_green",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "table",
+      "confidence": 0.98,
+      "visible_evidence": "The green block is at the bottom of the left stack and is in direct contact with the table surface.",
+      "alternatives": [
+        {
+          "kind": "floor_support",
+          "target": null,
+          "confidence": 0.1,
+          "visible_evidence": "The green block is not in contact with the floor but with the table."
+        }
+      ]
+    },
+    {
+      "subject": "block_red",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "block_orange",
+      "confidence": 0.98,
+      "visible_evidence": "The red block is visibly resting directly on top of the orange block in a vertical stack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.2,
+          "visible_evidence": "The red block is above the table but is separated by the orange block."
+        }
+      ]
+    },
+    {
+      "subject": "block_orange",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "block_blue",
+      "confidence": 0.98,
+      "visible_evidence": "The orange block is visibly resting directly on top of the blue block in a vertical stack.",
+      "alternatives": [
+        {
+          "kind": "direct_support",
+          "target": "table",
+          "confidence": 0.2,
+          "visible_evidence": "The orange block is above the table but is separated by the blue block."
+        }
+      ]
+    },
+    {
+      "subject": "block_blue",
+      "status": "resolved",
+      "kind": "direct_support",
+      "target": "table",
+      "confidence": 0.98,
+      "visible_evidence": "The blue block is at the bottom of the right stack and is in direct contact with the table surface.",
+      "alternatives": [
+        {
+          "kind": "floor_support",
+          "target": null,
+          "confidence": 0.1,
+          "visible_evidence": "The blue block is not in contact with the floor but with the table."
+        }
+      ]
+    }
+  ]
+}

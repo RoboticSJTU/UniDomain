@@ -1,0 +1,6 @@
+(remove_lid robot1 lid1 pot1)
+(pick_from_pot robot1 lotus_root1 pot1)
+(put_in_bowl robot1 lotus_root1 bowl1 table1)
+(pick_from_pot robot1 vegetable1 pot1)
+(place_on_table robot1 vegetable1 table1)
+; cost = 5 (unit cost)

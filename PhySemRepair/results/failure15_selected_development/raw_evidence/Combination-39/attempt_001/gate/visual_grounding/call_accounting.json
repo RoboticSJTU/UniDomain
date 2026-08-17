@@ -1,0 +1,55 @@
+{
+  "actual_vlm_calls": 1,
+  "certificate_status": "UNKNOWN",
+  "coordinate_grid_used": true,
+  "evidence_certificate_status": "UNKNOWN",
+  "full_geometry_certificate_status": "FAIL",
+  "geometry_certificate_status": "FAIL",
+  "image_derivation": {
+    "coordinate_grid_source_normalized_sha256": "1eec1e77aac43ec931fb34b4a3f3ad8c1dc4dac4563a69475f533ed32a149b0c",
+    "inference_image": {
+      "height": 1440,
+      "sha256": "7410c7293759be922554cacfe0b837e1b212eaf08ec021463c31377b32f27c34",
+      "width": 1920
+    },
+    "normalized_image": {
+      "height": 1440,
+      "sha256": "1eec1e77aac43ec931fb34b4a3f3ad8c1dc4dac4563a69475f533ed32a149b0c",
+      "width": 1920
+    },
+    "source_image_sha256": "0a31d83603e0bb8ff0d571ff2a26740657107ac50e0e694beb1e6bf5c5c0812b"
+  },
+  "instruction_deferred_identity_claim_count": 0,
+  "instruction_supported_relation_claim_count": 0,
+  "region_stage_artifacts": {
+    "inference_view": {
+      "path": "region_stage/inference_view.json",
+      "sha256": "49e86ba87c1edf8705d3fc695f8a0bd16e8aeea20c2ff3a597935e234169861b"
+    },
+    "prompt": {
+      "path": "region_stage/prompt.txt",
+      "sha256": "aa7a528ed07ac342ddecb2cbde03272d86d76c2ef16ab3c621995dcac41468cf"
+    },
+    "schema": {
+      "path": "region_stage/schema.json",
+      "sha256": "8b3e79bb203f57b62c6296909a121a9d7e3095209c0a313b11081f0f62c38a1b"
+    },
+    "stage_manifest": {
+      "path": "region_stage/stage_manifest.json",
+      "sha256": "452649fc8c21e6275eff2a6a07ae70bccac1edb4db59f4d275f8b9c841d77a5d"
+    }
+  },
+  "region_vlm_calls": 1,
+  "relation_fusion_applied": false,
+  "relation_graph_vlm_calls": 0,
+  "relation_review_eligibility": {
+    "eligible_claim_ids": [],
+    "reason": "nonpass_claim_not_rack_depth_eligible",
+    "schema_version": "unidomain-visual-relation-eligibility-v1",
+    "should_run_relation_review": false
+  },
+  "relation_review_quality_bound": true,
+  "schema_version": "unidomain-visual-grounding-accounting-v1",
+  "semantic_review_vlm_calls_included": false,
+  "visual_certificate_status": "FAIL"
+}

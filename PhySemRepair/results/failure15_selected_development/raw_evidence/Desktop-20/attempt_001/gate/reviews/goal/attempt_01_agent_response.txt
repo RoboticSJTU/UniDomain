@@ -1,0 +1,45 @@
+{
+  "schema_version": "unidomain-goal-state-review-v1",
+  "status": "ambiguous",
+  "confidence": 0.7,
+  "ambiguity_reasons": [
+    "The instruction refers to 'the white book' and 'the pink book', but the visible books are yellow, white, and blue. There is no book with a clearly pink cover or spine, and two books (Book of Jam and A Table in Paris) have white spines. It is ambiguous which book is meant by 'the white book' and which by 'the pink book'."
+  ],
+  "goal": [
+    {
+      "predicate": "on_table",
+      "arguments": [
+        "tissue",
+        "table"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "literal": {
+        "predicate": "on_table",
+        "arguments": [
+          "tissue",
+          "table"
+        ]
+      },
+      "instruction_span": "Put it on the table",
+      "argument_groundings": [
+        {
+          "argument_index": 0,
+          "object_id": "tissue",
+          "referring_expression": "it",
+          "basis": "instruction_identifier",
+          "evidence": "The instruction refers to 'a tissue in the yellow drawer' and then 'Put it on the table', so 'it' refers to 'tissue'."
+        },
+        {
+          "argument_index": 1,
+          "object_id": "table",
+          "referring_expression": "the table",
+          "basis": "symbolic_type",
+          "evidence": "The entity roster contains 'table' with type 'table'."
+        }
+      ]
+    }
+  ]
+}

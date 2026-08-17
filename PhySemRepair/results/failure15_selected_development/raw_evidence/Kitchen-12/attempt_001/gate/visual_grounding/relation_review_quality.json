@@ -1,0 +1,15 @@
+{
+  "evidence_basis": {
+    "bowl": "bbox:vlm_bbox",
+    "jujube": "bbox:vlm_bbox",
+    "orange_plate": "bbox:vlm_bbox",
+    "rack": "bbox:vlm_bbox",
+    "red_plate": "bbox:vlm_bbox",
+    "table": "bbox:vlm_bbox",
+    "walnut": "bbox:vlm_bbox"
+  },
+  "observation_semantic_sha256": "a8ca6b0ec6a07bf2cf1a411a47b63a0d951018ef16375644ef65c392cc5774fe",
+  "schema_version": "unidomain-relation-review-quality-v1",
+  "strong_bbox_entity_ids": [],
+  "strong_surface_entity_ids": []
+}

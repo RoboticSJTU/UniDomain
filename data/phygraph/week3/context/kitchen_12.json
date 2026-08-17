@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1",
+  "scene_id": "kitchen_12",
+  "source_task": "Kitchen-12",
+  "goal": "(and (on_plate jujube1 red_plate) (on_plate walnut1 orange_plate))",
+  "visible_inventory_complete": true,
+  "visible_inventory_provenance": "closed_inventory_benchmark_protocol",
+  "held_candidates_complete": true,
+  "held_candidates_provenance": "benchmark_initial_hand_protocol",
+  "hand_state_provenance": "benchmark_protocol",
+  "supplemental_entities": [
+    {"id": "robot", "category": "robot", "provenance": "known_robot", "observed": false}
+  ]
+}

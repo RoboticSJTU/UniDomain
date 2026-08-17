@@ -1,0 +1,26 @@
+(define (problem problem_name)
+       (:domain domain_name)
+       (:objects
+			vegetable1 bowl_right pot1 robot1 egg1 table1 bowl_left lid1
+       )
+       (:init
+			(clear pot1)
+			(hand_free robot1)
+			(on_table bowl_right table1)
+			(clear bowl_right)
+			(on_table pot1 table1)
+			(bowl bowl_right)
+			(clear bowl_left)
+			(table table1)
+			(on_table bowl_left table1)
+			(in_pot vegetable1 pot1)
+			(pot pot1)
+			(in_pot egg1 pot1)
+			(bowl bowl_left)
+			(on lid1 pot1)
+			(lid lid1)
+       )
+       (:goal
+            (and (in_bowl egg1 bowl_left) (in_bowl vegetable1 bowl_right))
+       )
+)

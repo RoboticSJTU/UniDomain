@@ -1,0 +1,130 @@
+{
+  "schema_version": "unidomain-visual-grounding-observation-draft-v1",
+  "image": {
+    "sha256": "a477ddd24d0ba4a342e9da2fa741022d8bd444a3e00fa85e5904390db9cd731d",
+    "width": 1920,
+    "height": 1440
+  },
+  "gravity_axis": "positive_y",
+  "floor_surfaces": [],
+  "entities": [
+    {
+      "object_id": "corn",
+      "status": "VISIBLE",
+      "confidence": 0.98,
+      "bbox": {
+        "x_min": 690,
+        "y_min": 790,
+        "x_max": 760,
+        "y_max": 860
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["yellow corn-shaped object in bowl"]
+    },
+    {
+      "object_id": "green_bowl",
+      "status": "VISIBLE",
+      "confidence": 0.99,
+      "bbox": {
+        "x_min": 650,
+        "y_min": 760,
+        "x_max": 820,
+        "y_max": 900
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 670, "y": 890 },
+          "end": { "x": 800, "y": 900 }
+        }
+      ],
+      "visible_cues": ["green-rimmed bowl with white interior"]
+    },
+    {
+      "object_id": "left_rack",
+      "status": "VISIBLE",
+      "confidence": 0.97,
+      "bbox": {
+        "x_min": 120,
+        "y_min": 270,
+        "x_max": 350,
+        "y_max": 470
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 140, "y": 450 },
+          "end": { "x": 320, "y": 470 }
+        }
+      ],
+      "visible_cues": ["white metal rack holding books"]
+    },
+    {
+      "object_id": "plate_rack",
+      "status": "VISIBLE",
+      "confidence": 0.99,
+      "bbox": {
+        "x_min": 510,
+        "y_min": 320,
+        "x_max": 900,
+        "y_max": 540
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 540, "y": 520 },
+          "end": { "x": 880, "y": 540 }
+        }
+      ],
+      "visible_cues": ["black metal rack holding plates"]
+    },
+    {
+      "object_id": "table",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 0,
+        "y_min": 0,
+        "x_max": 1000,
+        "y_max": 1000
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["green tablecloth covering the table"]
+    },
+    {
+      "object_id": "white_book",
+      "status": "VISIBLE",
+      "confidence": 0.99,
+      "bbox": {
+        "x_min": 220,
+        "y_min": 670,
+        "x_max": 480,
+        "y_max": 820
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["white book with blue and red text"]
+    },
+    {
+      "object_id": "yellow_plate",
+      "status": "VISIBLE",
+      "confidence": 0.99,
+      "bbox": {
+        "x_min": 820,
+        "y_min": 340,
+        "x_max": 930,
+        "y_max": 500
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 850, "y": 480 },
+          "end": { "x": 920, "y": 490 }
+        }
+      ],
+      "visible_cues": ["yellow plate in rack"]
+    }
+  ]
+}

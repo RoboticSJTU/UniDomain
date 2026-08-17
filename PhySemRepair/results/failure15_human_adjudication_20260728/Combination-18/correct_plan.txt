@@ -1,0 +1,7 @@
+(pick_from_rack robot1 red_plate rack_right)
+(place_on_table robot1 red_plate table1)
+(pick_from_table robot1 book_white table1)
+(place_on_rack robot1 book_white rack_left)
+(pick_from_bowl robot1 corn1 green_bowl)
+(put_on_plate robot1 corn1 red_plate table1)
+; cost = 6 (unit cost)

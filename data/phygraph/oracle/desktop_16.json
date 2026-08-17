@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1",
+  "scene_id": "desktop_16_oracle_fused",
+  "source_task": "Desktop-16",
+  "image": "data/tasks/Desktop/task_16.jpg",
+  "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+  "observation_scope": "oracle_fused",
+  "held_candidates_complete": true,
+  "hand_state_provenance": "benchmark_protocol",
+  "entities": [
+    {"id": "robot1", "categories": ["robot"], "roles": ["robot"], "observed": false, "inventory_provenance": "benchmark_protocol", "roles_complete": true, "incoming_support_complete": true},
+    {"id": "table1", "categories": ["table"], "roles": ["fixture", "surface", "stable_support_root"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "rack1", "categories": ["rack"], "roles": ["fixture", "surface"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "drawer_yellow", "categories": ["drawer"], "roles": ["fixture", "surface", "container"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "drawer_pink", "categories": ["drawer"], "roles": ["fixture", "surface", "container"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "book_white", "categories": ["book"], "roles": ["movable", "surface", "intrinsic_stack_target"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "book_pink", "categories": ["book"], "roles": ["movable", "surface", "intrinsic_stack_target"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "tissue1", "categories": ["tissue"], "roles": ["movable"], "observed": false, "inventory_provenance": "instruction_explicit", "roles_complete": true, "incoming_support_complete": true}
+  ],
+  "relations": [
+    {"kind": "direct_support", "subject": "rack1", "target": "table1", "truth": "true", "planning_relevant": false},
+    {"kind": "direct_support", "subject": "drawer_pink", "target": "table1", "truth": "true", "planning_relevant": false},
+    {"kind": "direct_support", "subject": "drawer_yellow", "target": "drawer_pink", "truth": "true", "planning_relevant": false},
+    {"kind": "direct_support", "subject": "book_white", "target": "rack1", "truth": "true"},
+    {"kind": "direct_support", "subject": "book_pink", "target": "rack1", "truth": "true"},
+    {"kind": "inside", "subject": "tissue1", "target": "drawer_yellow", "truth": "true", "provenance": "instruction_explicit"},
+
+    {"kind": "direct_support", "subject": "book_white", "target": "table1", "truth": "false"},
+    {"kind": "direct_support", "subject": "book_pink", "target": "table1", "truth": "false"}
+  ],
+  "properties": [
+    {"predicate": "is_open", "arguments": ["drawer_yellow"], "truth": "false", "provenance": "oracle_visual"},
+    {"predicate": "is_open", "arguments": ["drawer_pink"], "truth": "false", "provenance": "oracle_visual"}
+  ],
+  "goal": "(and (on_table tissue1 table1) (on book_white book_pink))"
+}

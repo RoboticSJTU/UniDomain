@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1",
+  "catalog_id": "phygraph_category_roles_v1",
+  "knowledge_source": "project_development_ontology",
+  "claim_scope": "smoke_test_only",
+  "construction_note": "Built from UniDomain category semantics after inspecting the three development scenes; this is a PDDL-specific smoke-test baseline, not an external ontology or evidence of category-level generalization.",
+  "categories": {
+    "robot": {"roles": ["robot"], "roles_complete": true},
+    "table": {"roles": ["fixture", "surface", "stable_support_root"], "roles_complete": true},
+    "rack": {"roles": ["fixture", "surface"], "roles_complete": true},
+    "drawer": {"roles": ["fixture", "surface", "container"], "roles_complete": true},
+    "book": {"roles": ["movable", "surface", "intrinsic_stack_target"], "roles_complete": true},
+    "bowl": {"roles": ["movable", "surface", "container"], "roles_complete": true},
+    "plate": {"roles": ["movable", "surface"], "roles_complete": true},
+    "egg": {"roles": ["movable"], "roles_complete": true},
+    "jujube": {"roles": ["movable"], "roles_complete": true},
+    "walnut": {"roles": ["movable"], "roles_complete": true},
+    "tissue": {"roles": ["movable"], "roles_complete": true}
+  },
+  "unknown_category_roles": [],
+  "unknown_category_roles_complete": false
+}

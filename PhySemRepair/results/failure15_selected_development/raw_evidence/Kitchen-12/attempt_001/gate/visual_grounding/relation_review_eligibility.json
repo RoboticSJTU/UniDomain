@@ -1,0 +1,10 @@
+{
+  "eligible_claim_ids": [
+    "relation:on_table:bowl:table",
+    "relation:on_rack:orange_plate:rack",
+    "relation:on_rack:red_plate:rack"
+  ],
+  "reason": "eligible",
+  "schema_version": "unidomain-visual-relation-eligibility-v1",
+  "should_run_relation_review": true
+}

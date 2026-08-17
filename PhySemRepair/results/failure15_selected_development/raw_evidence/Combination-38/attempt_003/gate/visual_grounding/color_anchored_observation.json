@@ -1,0 +1,262 @@
+{
+  "entities": [
+    {
+      "bbox": {
+        "x_max": 491.6666666666667,
+        "x_min": 445.8333333333333,
+        "y_max": 669.4444444444445,
+        "y_min": 613.8888888888889
+      },
+      "confidence": 0.9624188405774835,
+      "object_id": "block_blue",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved blue.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 420.8333333333333,
+        "x_min": 375.0,
+        "y_max": 669.4444444444445,
+        "y_min": 619.4444444444445
+      },
+      "confidence": 0.9342391233933647,
+      "object_id": "block_green",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved green.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 491.6666666666667,
+        "x_min": 452.0833333333333,
+        "y_max": 611.1111111111111,
+        "y_min": 558.3333333333334
+      },
+      "confidence": 0.8934196213123198,
+      "object_id": "block_orange",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved orange.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 414.5833333333333,
+        "x_min": 368.75,
+        "y_max": 619.4444444444445,
+        "y_min": 563.8888888888889
+      },
+      "confidence": 0.9342391233933647,
+      "object_id": "block_purple",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved purple.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 489.5833333333333,
+        "x_min": 443.75,
+        "y_max": 558.3333333333334,
+        "y_min": 475.0
+      },
+      "confidence": 0.8558600784234915,
+      "object_id": "block_red",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved red.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 410.4166666666667,
+        "x_min": 362.5,
+        "y_max": 563.8888888888889,
+        "y_min": 480.55555555555554
+      },
+      "confidence": 0.9507848195683966,
+      "object_id": "block_yellow",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved yellow.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 870.8333333333334,
+        "x_min": 787.5,
+        "y_max": 369.44444444444446,
+        "y_min": 200.0
+      },
+      "confidence": 0.917296622088749,
+      "object_id": "bowl_green",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved green.",
+        "The selected component agrees with the independently estimated bowl scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": null,
+      "confidence": 0.0,
+      "object_id": "bowl_orange",
+      "region_source": null,
+      "status": "AMBIGUOUS",
+      "support_surfaces": [],
+      "visible_cues": [
+        "bowl_orange has a unique bowl color component, but its gravity-axis extent is only 0.49 of the family reference; the full object bottom is not pixel-anchored."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 783.3333333333334,
+        "x_min": 695.8333333333334,
+        "y_max": 369.44444444444446,
+        "y_min": 211.11111111111111
+      },
+      "confidence": 0.9342391233933647,
+      "object_id": "bowl_white",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Exactly one unused nested-Otsu low-saturation component completes the resolved bowl row (scale_log=0.251, row_offset=0.098, saturation_ratio=0.170).",
+        "The selected component agrees with the independently estimated bowl scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 697.9166666666666,
+        "x_min": 629.1666666666666,
+        "y_max": 358.3333333333333,
+        "y_min": 188.88888888888889
+      },
+      "confidence": 0.9226957150384975,
+      "object_id": "bowl_yellow",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved yellow.",
+        "The selected component agrees with the independently estimated bowl scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 331.25,
+        "x_min": 27.083333333333332,
+        "y_max": 613.8888888888889,
+        "y_min": 369.44444444444446
+      },
+      "confidence": 0.905313743982285,
+      "object_id": "drawer_green",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved green.",
+        "The selected component agrees with the independently estimated drawer scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 900.0,
+        "x_min": 500.0,
+        "y_max": 600.0,
+        "y_min": 400.0
+      },
+      "confidence": 1.0,
+      "object_id": "rack1",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 880.0,
+            "y": 600.0
+          },
+          "start": {
+            "x": 520.0,
+            "y": 600.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "black metal",
+        "rack structure",
+        "holds bowls"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 1000.0,
+        "x_min": 0.0,
+        "y_max": 1000.0,
+        "y_min": 400.0
+      },
+      "confidence": 1.0,
+      "object_id": "table",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 1000.0,
+            "y": 1000.0
+          },
+          "start": {
+            "x": 0.0,
+            "y": 1000.0
+          }
+        },
+        {
+          "end": {
+            "x": 491.6666666666667,
+            "y": 669.4444444444445
+          },
+          "start": {
+            "x": 375.0,
+            "y": 669.4444444444445
+          }
+        }
+      ],
+      "visible_cues": [
+        "white surface",
+        "horizontal",
+        "all objects rest on it"
+      ]
+    }
+  ],
+  "floor_surfaces": [],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "d8fd11eae5557e33b24d2415852457024957ea47f8999555de2b88747f5f1bf7",
+    "width": 1920
+  },
+  "producer": "gpt-4.1+numpy-pillow-adaptive-color-v1",
+  "schema_version": "unidomain-visual-grounding-observation-v1"
+}

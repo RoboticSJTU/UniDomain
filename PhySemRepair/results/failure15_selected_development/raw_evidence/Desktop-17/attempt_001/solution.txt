@@ -1,0 +1,8 @@
+(open_drawer robot yellow_drawer)
+(pick_from_drawer robot tissue yellow_drawer)
+(place_on_table robot tissue table)
+(pick_from_rack robot pink_book rack)
+(place_on_table robot pink_book table)
+(pick_from_rack robot white_book rack)
+(stack robot white_book pink_book)
+; cost = 7 (unit cost)

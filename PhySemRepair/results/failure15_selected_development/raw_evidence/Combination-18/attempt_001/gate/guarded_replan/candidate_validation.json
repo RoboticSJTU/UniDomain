@@ -1,0 +1,160 @@
+{
+  "graph_certificate": {
+    "checked_goal_edge_count": 2,
+    "checked_step_count": 6,
+    "final_graph": {
+      "edges": [
+        {
+          "child": "corn",
+          "mode": "direct_support",
+          "parent": "red_plate",
+          "predicate": "on_plate"
+        },
+        {
+          "child": "green_bowl",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "left_rack",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "red_plate",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "white_book",
+          "mode": "direct_support",
+          "parent": "left_rack",
+          "predicate": "on_rack"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "corn": [],
+        "green_bowl": [
+          "bowl"
+        ],
+        "left_rack": [
+          "rack"
+        ],
+        "red_plate": [
+          "plate"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ],
+        "white_book": []
+      },
+      "objects": [
+        "robot",
+        "corn",
+        "green_bowl",
+        "red_plate",
+        "white_book",
+        "left_rack",
+        "table"
+      ],
+      "unknown_locations": []
+    },
+    "goal": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "ignored_nonphysical_goal_count": 0,
+    "initial": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "initial_graph": {
+      "edges": [
+        {
+          "child": "corn",
+          "mode": "inside",
+          "parent": "green_bowl",
+          "predicate": "in_bowl"
+        },
+        {
+          "child": "red_plate",
+          "mode": "direct_support",
+          "parent": "left_rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "green_bowl",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "left_rack",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "white_book",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "corn": [],
+        "green_bowl": [
+          "bowl"
+        ],
+        "left_rack": [
+          "rack"
+        ],
+        "red_plate": [
+          "plate"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ],
+        "white_book": []
+      },
+      "objects": [
+        "robot",
+        "corn",
+        "green_bowl",
+        "red_plate",
+        "white_book",
+        "left_rack",
+        "table"
+      ],
+      "unknown_locations": []
+    },
+    "replay": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "schema_version": "unidomain-graph-plan-certificate-v1",
+    "status": "PASS"
+  },
+  "physical_invariant_validation": {
+    "checked_step_count": 6,
+    "issues": [],
+    "schema_version": "unidomain-plan-invariant-validation-v1",
+    "valid": true
+  },
+  "symbolic_plan_validation": {
+    "executed_step_count": 6,
+    "final_state_atom_count": 13,
+    "goal_checked": true,
+    "issues": [],
+    "plan_step_count": 6,
+    "schema_version": "unidomain-symbolic-plan-validation-v1",
+    "valid": true
+  }
+}

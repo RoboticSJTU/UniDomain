@@ -1,0 +1,6 @@
+{
+  "eligible_claim_ids": [],
+  "reason": "nonpass_claim_not_rack_depth_eligible",
+  "schema_version": "unidomain-visual-relation-eligibility-v1",
+  "should_run_relation_review": false
+}

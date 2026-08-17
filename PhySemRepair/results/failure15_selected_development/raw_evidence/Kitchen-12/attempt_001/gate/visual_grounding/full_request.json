@@ -1,0 +1,177 @@
+{
+  "applicability": "REQUIRED",
+  "claims": [
+    {
+      "claim_id": "identity:bowl",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "bowl",
+      "target": null
+    },
+    {
+      "claim_id": "identity:jujube",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "jujube",
+      "target": null
+    },
+    {
+      "claim_id": "identity:orange_plate",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "orange_plate",
+      "target": null
+    },
+    {
+      "claim_id": "identity:rack",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "rack",
+      "target": null
+    },
+    {
+      "claim_id": "identity:red_plate",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "red_plate",
+      "target": null
+    },
+    {
+      "claim_id": "identity:table",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "table",
+      "target": null
+    },
+    {
+      "claim_id": "identity:walnut",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "walnut",
+      "target": null
+    },
+    {
+      "claim_id": "relation:on_table:bowl:table",
+      "kind": "direct_support",
+      "predicate": "on_table",
+      "provenance": "candidate_initial",
+      "subject": "bowl",
+      "target": "table"
+    },
+    {
+      "claim_id": "relation:in_bowl:jujube:bowl",
+      "kind": "inside",
+      "predicate": "in_bowl",
+      "provenance": "candidate_initial",
+      "subject": "jujube",
+      "target": "bowl"
+    },
+    {
+      "claim_id": "relation:on_rack:orange_plate:rack",
+      "kind": "direct_support",
+      "predicate": "on_rack",
+      "provenance": "candidate_initial",
+      "subject": "orange_plate",
+      "target": "rack"
+    },
+    {
+      "claim_id": "relation:on_rack:red_plate:rack",
+      "kind": "direct_support",
+      "predicate": "on_rack",
+      "provenance": "candidate_initial",
+      "subject": "red_plate",
+      "target": "rack"
+    },
+    {
+      "claim_id": "relation:in_bowl:walnut:bowl",
+      "kind": "inside",
+      "predicate": "in_bowl",
+      "provenance": "candidate_initial",
+      "subject": "walnut",
+      "target": "bowl"
+    }
+  ],
+  "entities": [
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "bowl",
+      "required_identity": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "jujube",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "orange_plate",
+      "required_identity": true,
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "rack",
+      "required_identity": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "red_plate",
+      "required_identity": true,
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "table",
+      "required_identity": true,
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "walnut",
+      "required_identity": true,
+      "type_predicates": []
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920
+  },
+  "reason": "non-passthrough candidate requires pixel evidence for action-critical initial relations",
+  "schema_version": "unidomain-visual-grounding-request-v1"
+}

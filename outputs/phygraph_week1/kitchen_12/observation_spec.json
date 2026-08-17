@@ -1,0 +1,391 @@
+{
+  "schema_version": "0.1",
+  "category_predicates": [
+    "table",
+    "rack",
+    "pot",
+    "drawer",
+    "bowl",
+    "cup",
+    "lid",
+    "scoop",
+    "holder",
+    "plate",
+    "remote",
+    "tap",
+    "rod",
+    "sink",
+    "box",
+    "bin",
+    "bed",
+    "bedspread",
+    "chair",
+    "couch",
+    "counter",
+    "board",
+    "pack",
+    "whiteboard_stand",
+    "stove",
+    "storage_box",
+    "trash_chute",
+    "wall"
+  ],
+  "support_rules": [
+    {
+      "target_category": "table",
+      "predicate": "on_table",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "rack",
+      "predicate": "on_rack",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "plate",
+      "predicate": "on_plate",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "pot",
+      "predicate": "on",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [
+        "lid"
+      ],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "board",
+      "predicate": "on_board",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "chair",
+      "predicate": "on_chair_seat",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "couch",
+      "predicate": "on_couch",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "counter",
+      "predicate": "on_counter",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "floor",
+      "predicate": "on_floor",
+      "arguments": [
+        "subject"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "stove",
+      "predicate": "on_stove",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "sink",
+      "predicate": "on_sink",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [
+        "holder"
+      ],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "bed",
+      "predicate": "on_bed",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "whiteboard_stand",
+      "predicate": "on_whiteboard_stand",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    }
+  ],
+  "containment_rules": [
+    {
+      "target_category": "drawer",
+      "predicate": "in_drawer",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "pot",
+      "predicate": "in_pot",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "bowl",
+      "predicate": "in_bowl",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "cup",
+      "predicate": "in_cup",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "bin",
+      "predicate": "in_bin",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "box",
+      "predicate": "in_box",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "storage_box",
+      "predicate": "in_box",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "pack",
+      "predicate": "in_pack",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "holder",
+      "predicate": "in_holder",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    },
+    {
+      "target_category": "sink",
+      "predicate": "in_sink",
+      "arguments": [
+        "subject",
+        "target"
+      ],
+      "subject_categories": [],
+      "required_subject_roles": [
+        "movable"
+      ],
+      "forbidden_subject_roles": []
+    }
+  ],
+  "generic_support_rule": {
+    "target_role": "intrinsic_stack_target",
+    "predicate": "on",
+    "arguments": [
+      "subject",
+      "target"
+    ]
+  },
+  "holding_predicate": "holding",
+  "hand_free_predicate": "hand_free",
+  "clear_rule": {
+    "enabled": true,
+    "predicate": "clear",
+    "subject_role": "movable",
+    "maintain_action_invariant": true,
+    "exclusive_support_predicates": [
+      "on",
+      "on_plate"
+    ]
+  },
+  "static_affordances": [
+    {
+      "predicate": "intrinsic_stack_target",
+      "entity_role": "intrinsic_stack_target",
+      "action_guards": [
+        {
+          "action": "stack",
+          "parameter": "?o2"
+        }
+      ]
+    },
+    {
+      "predicate": "stable_support_root",
+      "entity_role": "stable_support_root",
+      "action_guards": []
+    }
+  ],
+  "stack_context_guards": [
+    {
+      "action": "stack",
+      "target_parameter": "?o2",
+      "root_role": "stable_support_root",
+      "root_predicate": "stable_support_root",
+      "bridge_role": "intrinsic_stack_target",
+      "bridge_predicate": "intrinsic_stack_target",
+      "context_predicate": "valid_stack_context",
+      "unary_base_location_predicates": [
+        "on_floor"
+      ]
+    }
+  ],
+  "emit_explicit_negative_properties": true
+}

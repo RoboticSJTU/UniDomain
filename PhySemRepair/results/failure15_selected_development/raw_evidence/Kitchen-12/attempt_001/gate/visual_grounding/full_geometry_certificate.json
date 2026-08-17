@@ -1,0 +1,209 @@
+{
+  "applicability": "REQUIRED",
+  "checked_claim_count": 12,
+  "claim_ids": [
+    "identity:bowl",
+    "identity:jujube",
+    "identity:orange_plate",
+    "identity:rack",
+    "identity:red_plate",
+    "identity:table",
+    "identity:walnut",
+    "relation:on_table:bowl:table",
+    "relation:in_bowl:jujube:bowl",
+    "relation:on_rack:orange_plate:rack",
+    "relation:on_rack:red_plate:rack",
+    "relation:in_bowl:walnut:bowl"
+  ],
+  "claim_results": [
+    {
+      "claim_id": "identity:bowl",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:jujube",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:orange_plate",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:rack",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:red_plate",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:table",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:walnut",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_table:bowl:table",
+      "issues": [
+        {
+          "claim_id": "relation:on_table:bowl:table",
+          "code": "support_contact_gap_too_large",
+          "explanation": "The visible child boundary is too far from the claimed direct support surface.",
+          "measurements": {
+            "contact_gap": 390.0,
+            "direction_delta": 485.0,
+            "orthogonal_overlap": 1.0
+          },
+          "subjects": [
+            "bowl",
+            "table"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "measurements": {
+        "contact_gap": 390.0,
+        "direction_delta": 485.0,
+        "orthogonal_overlap": 1.0
+      },
+      "status": "FAIL"
+    },
+    {
+      "claim_id": "relation:in_bowl:jujube:bowl",
+      "issues": [
+        {
+          "claim_id": "relation:in_bowl:jujube:bowl",
+          "code": "containment_depth_unverified",
+          "explanation": "2D bounding-box containment cannot distinguish an object inside the container from one projected in front of it.",
+          "measurements": {
+            "child_center_gravity": 525.0,
+            "child_center_perpendicular": -145.0,
+            "inside_subject_overlap": 1.0
+          },
+          "subjects": [
+            "jujube",
+            "bowl"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {
+        "child_center_gravity": 525.0,
+        "child_center_perpendicular": -145.0,
+        "inside_subject_overlap": 1.0
+      },
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:on_rack:orange_plate:rack",
+      "issues": [
+        {
+          "claim_id": "relation:on_rack:orange_plate:rack",
+          "code": "rack_depth_or_contact_unverified",
+          "explanation": "The visible regions do not provide local rack-contact or occlusion evidence for depth membership.",
+          "measurements": {
+            "rack_contact_coverage": 1.0,
+            "rack_contact_gap": 100.0,
+            "rack_orthogonal_center_inside": 1.0,
+            "rack_subject_overlap": 1.0
+          },
+          "subjects": [
+            "orange_plate",
+            "rack"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {
+        "rack_contact_coverage": 1.0,
+        "rack_contact_gap": 100.0,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 1.0
+      },
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:on_rack:red_plate:rack",
+      "issues": [
+        {
+          "claim_id": "relation:on_rack:red_plate:rack",
+          "code": "rack_depth_or_contact_unverified",
+          "explanation": "The visible regions do not provide local rack-contact or occlusion evidence for depth membership.",
+          "measurements": {
+            "rack_contact_coverage": 1.0,
+            "rack_contact_gap": 100.0,
+            "rack_orthogonal_center_inside": 1.0,
+            "rack_subject_overlap": 1.0
+          },
+          "subjects": [
+            "red_plate",
+            "rack"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {
+        "rack_contact_coverage": 1.0,
+        "rack_contact_gap": 100.0,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 1.0
+      },
+      "status": "UNKNOWN"
+    },
+    {
+      "claim_id": "relation:in_bowl:walnut:bowl",
+      "issues": [
+        {
+          "claim_id": "relation:in_bowl:walnut:bowl",
+          "code": "containment_depth_unverified",
+          "explanation": "2D bounding-box containment cannot distinguish an object inside the container from one projected in front of it.",
+          "measurements": {
+            "child_center_gravity": 525.0,
+            "child_center_perpendicular": -205.0,
+            "inside_subject_overlap": 1.0
+          },
+          "subjects": [
+            "walnut",
+            "bowl"
+          ],
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "measurements": {
+        "child_center_gravity": 525.0,
+        "child_center_perpendicular": -205.0,
+        "inside_subject_overlap": 1.0
+      },
+      "status": "UNKNOWN"
+    }
+  ],
+  "image_receipt": {
+    "height": 1440,
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920
+  },
+  "issues": [],
+  "policy_id": "unidomain_visual_2d_support_v1",
+  "policy_sha256": "d650c30eb3473c66cc771867ee06f6a345cce71873ba731513a52c1acd011e70",
+  "relation_observation_semantic_sha256": null,
+  "relation_upgraded_claim_ids": [],
+  "request_sha256": "dfb5f5cbcd26b92005738bb81336aa241fa7321696b39e569673fa7cfa8d0fcc",
+  "schema_version": "unidomain-visual-grounding-certificate-v1",
+  "status": "FAIL"
+}

@@ -1,0 +1,42 @@
+{
+  "manifest_version": "0.1",
+  "annotation_version": "week1-oracle-v1",
+  "created_on": "2026-07-22",
+  "annotation_protocol": "Manual Oracle transcription into the validated physical-graph schema; no VLM output is used as ground truth.",
+  "source_assets_redistributed": false,
+  "real_scenes": [
+    {
+      "fixture": "oracle/combination_16.json",
+      "task": "Combination-16",
+      "image": "data/tasks/Combination/task_16.jpg",
+      "image_sha256": "5976d336106a45d669c18873988e2a13d6f4dfb0db85aea5bcc0e5cb651d002d",
+      "evidence_scope": "oracle_fused"
+    },
+    {
+      "fixture": "oracle/desktop_16.json",
+      "task": "Desktop-16",
+      "image": "data/tasks/Desktop/task_16.jpg",
+      "image_sha256": "f0c0704a7896851ea93e63d20c0a91f3837454089ad84ee92cee75fb9c72d620",
+      "evidence_scope": "oracle_fused"
+    },
+    {
+      "fixture": "oracle/desktop_16_image_only.json",
+      "task": "Desktop-16",
+      "image": "data/tasks/Desktop/task_16.jpg",
+      "image_sha256": "f0c0704a7896851ea93e63d20c0a91f3837454089ad84ee92cee75fb9c72d620",
+      "evidence_scope": "image_only"
+    },
+    {
+      "fixture": "oracle/kitchen_12.json",
+      "task": "Kitchen-12",
+      "image": "data/tasks/Kitchen/task_12.jpg",
+      "image_sha256": "a4e1718f3d055413d9d23da705eaa1ddc8ed8b90ecd9aa67b03c12f9bdc06100",
+      "evidence_scope": "oracle_fused"
+    }
+  ],
+  "synthetic_fixtures": [
+    "oracle/held_synthetic.json",
+    "oracle/stack_chain_synthetic.json",
+    "oracle/unknown_location_synthetic.json"
+  ]
+}

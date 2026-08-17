@@ -1,0 +1,17 @@
+{
+  "agent_response": {
+    "path": "attempt_01_agent_response.txt",
+    "sha256": "48ef7627f5ca4956caccd2d9036fb465b4c8256761a12568ddfa82bc69b4c1e8"
+  },
+  "attempt": 1,
+  "attempt_prompt": {
+    "path": "attempt_01_prompt.txt",
+    "sha256": "8acdeb52b45d130859a8e9572f6d97e1548768d849c9d7fba6c3e9575a55f16f"
+  },
+  "latency_seconds": 22.930816655,
+  "status": "valid",
+  "validated": {
+    "path": "validated.json",
+    "sha256": "190c0513a3525c30e3af1b8b5bd830b2c89dbc2d9d7f0275c0376a92da056269"
+  }
+}

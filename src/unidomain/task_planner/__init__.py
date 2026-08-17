@@ -42,5 +42,16 @@ Component Descriptions
 """
 
 from unidomain.task_planner.pipeline import task_planner_batch_pipeline, task_planner_pipeline
+from unidomain.task_planner.week5 import (
+    Week5PlanOutcome,
+    Week5ReviewRequiredError,
+    run_verification_gated_repair,
+)
 
-__all__ = ["task_planner_pipeline", "task_planner_batch_pipeline"]
+__all__ = [
+    "Week5PlanOutcome",
+    "Week5ReviewRequiredError",
+    "run_verification_gated_repair",
+    "task_planner_batch_pipeline",
+    "task_planner_pipeline",
+]

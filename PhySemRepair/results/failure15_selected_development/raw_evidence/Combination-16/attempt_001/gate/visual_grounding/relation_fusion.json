@@ -1,0 +1,211 @@
+{
+  "base_certificate_semantic_sha256": "e4f518c3f1e92b206fe7ba464c00c197675e7ebc4a4b823d16b8b44343d9dc73",
+  "base_observation_semantic_sha256": "4e26174033b0d9dddf750e2f3247334e01f7741dcbc6e99a285293ea60934ef4",
+  "eligible_claims": [
+    {
+      "candidate_claim": {
+        "child_id": "blue_bowl",
+        "claim_id": "relation:on_table:blue_bowl:table",
+        "parent_id": "table",
+        "relation_kind": "direct_support"
+      },
+      "independent_evidence": {
+        "claim_id": "relation:on_table:blue_bowl:table",
+        "observed_confidence": 1.0,
+        "observed_evidence_kind": "visible_contact",
+        "observed_parent_id": "table",
+        "observed_relation_kind": "direct_support",
+        "reason": "strong_independent_evidence",
+        "schema_version": "unidomain-independent-relation-evidence-v1",
+        "status": "PASS"
+      },
+      "issue_codes": [
+        "support_contact_gap_too_large"
+      ],
+      "original_status": "FAIL",
+      "upgraded": true,
+      "weak_geometry": true
+    },
+    {
+      "candidate_claim": {
+        "child_id": "red_plate",
+        "claim_id": "relation:on_rack:red_plate:right_rack",
+        "parent_id": "right_rack",
+        "relation_kind": "rack_membership"
+      },
+      "independent_evidence": {
+        "claim_id": "relation:on_rack:red_plate:right_rack",
+        "observed_confidence": 1.0,
+        "observed_evidence_kind": "rack_slot",
+        "observed_parent_id": "right_rack",
+        "observed_relation_kind": "rack_membership",
+        "reason": "strong_independent_evidence",
+        "schema_version": "unidomain-independent-relation-evidence-v1",
+        "status": "PASS"
+      },
+      "issue_codes": [
+        "rack_depth_or_contact_unverified"
+      ],
+      "original_status": "UNKNOWN",
+      "upgraded": true,
+      "weak_geometry": false
+    },
+    {
+      "candidate_claim": {
+        "child_id": "yellow_book",
+        "claim_id": "relation:on_table:yellow_book:table",
+        "parent_id": "table",
+        "relation_kind": "direct_support"
+      },
+      "independent_evidence": {
+        "claim_id": "relation:on_table:yellow_book:table",
+        "observed_confidence": 1.0,
+        "observed_evidence_kind": "visible_contact",
+        "observed_parent_id": "table",
+        "observed_relation_kind": "direct_support",
+        "reason": "strong_independent_evidence",
+        "schema_version": "unidomain-independent-relation-evidence-v1",
+        "status": "PASS"
+      },
+      "issue_codes": [
+        "support_contact_gap_too_large"
+      ],
+      "original_status": "FAIL",
+      "upgraded": true,
+      "weak_geometry": true
+    }
+  ],
+  "final_certificate": {
+    "applicability": "REQUIRED",
+    "checked_claim_count": 10,
+    "claim_ids": [
+      "identity:blue_bowl",
+      "identity:egg",
+      "identity:left_rack",
+      "identity:red_plate",
+      "identity:right_rack",
+      "identity:table",
+      "identity:yellow_book",
+      "relation:on_table:blue_bowl:table",
+      "relation:on_rack:red_plate:right_rack",
+      "relation:on_table:yellow_book:table"
+    ],
+    "claim_results": [
+      {
+        "claim_id": "identity:blue_bowl",
+        "issues": [],
+        "measurements": {},
+        "status": "PASS"
+      },
+      {
+        "claim_id": "identity:egg",
+        "issues": [],
+        "measurements": {},
+        "status": "PASS"
+      },
+      {
+        "claim_id": "identity:left_rack",
+        "issues": [],
+        "measurements": {},
+        "status": "PASS"
+      },
+      {
+        "claim_id": "identity:red_plate",
+        "issues": [],
+        "measurements": {},
+        "status": "PASS"
+      },
+      {
+        "claim_id": "identity:right_rack",
+        "issues": [],
+        "measurements": {},
+        "status": "PASS"
+      },
+      {
+        "claim_id": "identity:table",
+        "issues": [],
+        "measurements": {},
+        "status": "PASS"
+      },
+      {
+        "claim_id": "identity:yellow_book",
+        "issues": [],
+        "measurements": {},
+        "status": "PASS"
+      },
+      {
+        "claim_id": "relation:on_table:blue_bowl:table",
+        "issues": [],
+        "measurements": {
+          "contact_gap": 100.0,
+          "direction_delta": 170.0,
+          "orthogonal_overlap": 1.0
+        },
+        "status": "PASS"
+      },
+      {
+        "claim_id": "relation:on_rack:red_plate:right_rack",
+        "issues": [],
+        "measurements": {
+          "rack_contact_coverage": 1.0,
+          "rack_contact_gap": 50.0,
+          "rack_orthogonal_center_inside": 1.0,
+          "rack_subject_overlap": 1.0
+        },
+        "status": "PASS"
+      },
+      {
+        "claim_id": "relation:on_table:yellow_book:table",
+        "issues": [],
+        "measurements": {
+          "contact_gap": 130.0,
+          "direction_delta": 200.0,
+          "orthogonal_overlap": 1.0
+        },
+        "status": "PASS"
+      }
+    ],
+    "image_receipt": {
+      "height": 1440,
+      "sha256": "f85c9a482f807aed58eff1c0b0439c8364927278c1b80a890415c028f5cb4d6e",
+      "width": 1920
+    },
+    "issues": [],
+    "policy_id": "unidomain_visual_2d_support_v1",
+    "policy_sha256": "d650c30eb3473c66cc771867ee06f6a345cce71873ba731513a52c1acd011e70",
+    "relation_observation_semantic_sha256": "b5057f8c16855f0f32fdbff1d45271a998c8e9b9520d2b3443b8febfe0ba8337",
+    "relation_upgraded_claim_ids": [
+      "relation:on_table:blue_bowl:table",
+      "relation:on_rack:red_plate:right_rack",
+      "relation:on_table:yellow_book:table"
+    ],
+    "request_sha256": "0a64831c8ffa698fe3814fa637e9133552a6f14bef3d1ab4028f37658633787f",
+    "schema_version": "unidomain-visual-grounding-certificate-v2",
+    "status": "PASS"
+  },
+  "final_certificate_status": "PASS",
+  "min_relation_confidence": 0.9,
+  "original_certificate_status": "FAIL",
+  "policy_sha256": "d650c30eb3473c66cc771867ee06f6a345cce71873ba731513a52c1acd011e70",
+  "precall_eligibility": {
+    "eligible_claim_ids": [
+      "relation:on_table:blue_bowl:table",
+      "relation:on_rack:red_plate:right_rack",
+      "relation:on_table:yellow_book:table"
+    ],
+    "reason": "eligible",
+    "schema_version": "unidomain-visual-relation-eligibility-v1",
+    "should_run_relation_review": true
+  },
+  "quality_context_semantic_sha256": "71eea55ef65c144b661a9d3ef03c49148fc327dd5c21144a3567be7f9871f7c4",
+  "relation_context_issues": [],
+  "relation_context_valid": true,
+  "relation_observation_semantic_sha256": "b5057f8c16855f0f32fdbff1d45271a998c8e9b9520d2b3443b8febfe0ba8337",
+  "request_sha256": "0a64831c8ffa698fe3814fa637e9133552a6f14bef3d1ab4028f37658633787f",
+  "schema_version": "unidomain-visual-relation-fusion-v2",
+  "upgraded_claim_ids": [
+    "relation:on_table:blue_bowl:table",
+    "relation:on_rack:red_plate:right_rack",
+    "relation:on_table:yellow_book:table"
+  ]
+}

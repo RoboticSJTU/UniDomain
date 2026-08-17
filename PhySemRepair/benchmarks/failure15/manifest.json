@@ -1,0 +1,143 @@
+{
+  "schema_version": "physemrepair-failure15-benchmark-v1",
+  "benchmark_id": "failure15",
+  "task_count": 15,
+  "meta_domain": "meta_domain.json",
+  "tasks": [
+    {
+      "task_id": "Desktop-16",
+      "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+      "image": "images/Desktop-16.jpg",
+      "first_pass_problem": "frozen_inputs/Desktop-16/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Desktop-16/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Desktop-16/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Desktop-17",
+      "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+      "image": "images/Desktop-17.jpg",
+      "first_pass_problem": "frozen_inputs/Desktop-17/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Desktop-17/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Desktop-17/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Desktop-18",
+      "instruction": "There is a tissue in the green drawer. Put it on the table and put the white book on the pink book.",
+      "image": "images/Desktop-18.jpg",
+      "first_pass_problem": "frozen_inputs/Desktop-18/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Desktop-18/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Desktop-18/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Desktop-19",
+      "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+      "image": "images/Desktop-19.jpg",
+      "first_pass_problem": "frozen_inputs/Desktop-19/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Desktop-19/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Desktop-19/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Desktop-20",
+      "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+      "image": "images/Desktop-20.jpg",
+      "first_pass_problem": "frozen_inputs/Desktop-20/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Desktop-20/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Desktop-20/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Kitchen-12",
+      "instruction": "There are a walnut and a jujube in the bowl. Put the jujube on the red plate and put the walnut on the orange plate.",
+      "image": "images/Kitchen-12.jpg",
+      "first_pass_problem": "frozen_inputs/Kitchen-12/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Kitchen-12/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Kitchen-12/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Kitchen-13",
+      "instruction": "There are a jujube and a corn in the bowl. Put the jujube on the red plate and put the corn on the blue plate.",
+      "image": "images/Kitchen-13.jpg",
+      "first_pass_problem": "frozen_inputs/Kitchen-13/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Kitchen-13/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Kitchen-13/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Combination-8",
+      "instruction": "Block 8 is in the drawer. Arrange all blocks in a single stack on the table (from top to bottom): 1, 2, 3, 4, 5, 6, 7, 8.",
+      "image": "images/Combination-8.jpg",
+      "first_pass_problem": "frozen_inputs/Combination-8/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Combination-8/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Combination-8/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Combination-16",
+      "instruction": "There is an egg in the blue bowl. Put the egg on the red plate and put the yellow book on the left rack.",
+      "image": "images/Combination-16.jpg",
+      "first_pass_problem": "frozen_inputs/Combination-16/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Combination-16/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Combination-16/baseline_plan.txt",
+      "solution_found": false
+    },
+    {
+      "task_id": "Combination-18",
+      "instruction": "There is a corn in the green bowl. Put the corn on the red plate and put the white book on the left rack.",
+      "image": "images/Combination-18.jpg",
+      "first_pass_problem": "frozen_inputs/Combination-18/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Combination-18/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Combination-18/baseline_plan.txt",
+      "solution_found": false
+    },
+    {
+      "task_id": "Combination-19",
+      "instruction": "There is a corn in the green bowl. Put the corn on the yellow plate and put the white book on the left rack.",
+      "image": "images/Combination-19.jpg",
+      "first_pass_problem": "frozen_inputs/Combination-19/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Combination-19/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Combination-19/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Combination-36",
+      "instruction": "Put all blocks in the yellow drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green.",
+      "image": "images/Combination-36.jpg",
+      "first_pass_problem": "frozen_inputs/Combination-36/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Combination-36/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Combination-36/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Combination-38",
+      "instruction": "Put all blocks in the green drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green.",
+      "image": "images/Combination-38.jpg",
+      "first_pass_problem": "frozen_inputs/Combination-38/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Combination-38/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Combination-38/baseline_plan.txt",
+      "solution_found": false
+    },
+    {
+      "task_id": "Combination-39",
+      "instruction": "Put all blocks in the green drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green.",
+      "image": "images/Combination-39.jpg",
+      "first_pass_problem": "frozen_inputs/Combination-39/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Combination-39/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Combination-39/baseline_plan.txt",
+      "solution_found": true
+    },
+    {
+      "task_id": "Combination-40",
+      "instruction": "Put all blocks in the yellow drawer. Stack all bowls on the table (from top to bottom): orange, yellow, white, green.",
+      "image": "images/Combination-40.jpg",
+      "first_pass_problem": "frozen_inputs/Combination-40/perception_pass_1.json",
+      "baseline_problem": "frozen_inputs/Combination-40/baseline_problem.json",
+      "baseline_plan": "frozen_inputs/Combination-40/baseline_plan.txt",
+      "solution_found": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "entities": [
+    {
+      "object_id": "corn",
+      "type_predicates": []
+    },
+    {
+      "object_id": "green_bowl",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "left_rack",
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "object_id": "red_plate",
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "object_id": "table",
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "object_id": "white_book",
+      "type_predicates": []
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "16812825d1ea35e175057184706b19008ecb538c40941dbd4b0c97327a94b538",
+    "width": 1920
+  },
+  "schema_version": "unidomain-relation-graph-request-v1"
+}

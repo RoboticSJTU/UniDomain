@@ -1,0 +1,33 @@
+{
+  "facts": [
+    {
+      "argument_groundings": [
+        {
+          "argument_index": 0,
+          "basis": "symbolic_identifier_or_type_exact",
+          "object_id": "egg",
+          "phrase": "an egg"
+        },
+        {
+          "argument_index": 1,
+          "basis": "symbolic_identifier_or_type_exact",
+          "object_id": "blue_bowl",
+          "phrase": "the blue bowl"
+        }
+      ],
+      "atom": {
+        "arguments": [
+          "egg",
+          "blue_bowl"
+        ],
+        "negated": false,
+        "predicate": "in_bowl"
+      },
+      "source_span": "There is an egg in the blue bowl"
+    }
+  ],
+  "instruction": "There is an egg in the blue bowl. Put the egg on the red plate and put the yellow book on the left rack.",
+  "instruction_sha256": "b5f200115fbd9f637069962007d49c15a3c2b02d5eec8b1fd78d260912b30e1d",
+  "schema_version": "unidomain-instruction-initial-compilation-v1",
+  "unresolved_spans": []
+}

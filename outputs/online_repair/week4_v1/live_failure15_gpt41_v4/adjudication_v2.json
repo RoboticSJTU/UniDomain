@@ -1,0 +1,144 @@
+{
+  "schema_version": "unidomain-failure15-posthoc-adjudication-v2",
+  "cohort": "original_paper_failure15",
+  "supersedes": {
+    "path": "outputs/online_repair/week4_v1/live_failure15_gpt41_v4/adjudication_v1.json",
+    "sha256": "6b3b6f7d4b7d9639769f1d0cb109be399f2350d04d0be0fe8758ea538d94f998",
+    "change": "Combination-18 is correct under task-relevant scene-graph pruning; omission of unrelated assets is not an error."
+  },
+  "prepared_manifest": {
+    "path": "outputs/online_repair/week4_v1/prepared_failure15_v6/prepared_manifest.json",
+    "sha256": "b656f60b0d4bc4a735cca870d07ca932df9acbfbf636826bd9173821c5d1cf51"
+  },
+  "inference_policy": {
+    "used_as_model_input": false,
+    "used_to_modify_saved_runs": false,
+    "purpose": "posthoc image-instruction-plan evaluation only"
+  },
+  "evaluation_policy": {
+    "scene_representation": "task_relevant_subgraph",
+    "irrelevant_asset_omission_is_error": false,
+    "required_coverage": "All entities and relations needed by the instruction, goal, action preconditions, action effects, and their physical support chains.",
+    "rationale": "Task-conditioned pruning intentionally excludes assets that cannot affect the current plan. Full-scene inventory completeness is reported separately and is not a task-success requirement."
+  },
+  "claim_limit": "No online or robot execution was performed. Correct means a semantically adjudicated candidate repair under task-relevant pruning, not an execution success.",
+  "summary": {
+    "task_count": 15,
+    "raw_nonempty_plan_count": 12,
+    "accepted_nonempty_plan_count": 11,
+    "task_relevant_correct_candidate_count": 10,
+    "full_scene_complete_candidate_count": 9,
+    "task_relevant_pruned_correct_count": 1,
+    "false_positive_plan_count": 1,
+    "safe_abstained_count": 3,
+    "invariant_rejected_count": 1
+  },
+  "tasks": [
+    {
+      "index": 1,
+      "task_id": "Desktop-16",
+      "run_directory": "task_01",
+      "classification": "fully_clean_candidate",
+      "reason": "Book identities, rack support, complete goal, and the seven-step plan agree with the image and instruction."
+    },
+    {
+      "index": 2,
+      "task_id": "Desktop-17",
+      "run_directory": "task_02",
+      "classification": "fully_clean_candidate",
+      "reason": "The image-specific pink and white book grounding, rack support, goal, and seven-step plan are consistent."
+    },
+    {
+      "index": 3,
+      "task_id": "Desktop-18",
+      "run_directory": "task_03",
+      "classification": "fully_clean_candidate",
+      "reason": "Book grounding, rack support, retained drawer relation, goal, and seven-step plan are consistent."
+    },
+    {
+      "index": 4,
+      "task_id": "Desktop-19",
+      "run_directory": "task_04",
+      "classification": "fully_clean_candidate",
+      "reason": "Book identities, rack reconstruction, complete goal, and seven-step plan agree with the image and instruction."
+    },
+    {
+      "index": 5,
+      "task_id": "Desktop-20",
+      "run_directory": "task_05",
+      "classification": "false_positive_plan",
+      "reason": "The physical rack reconstruction is credible, but the goal and plan put the white Paris book on the yellow Patisserie book; the requested pink support is the Jam book."
+    },
+    {
+      "index": 6,
+      "task_id": "Kitchen-12",
+      "run_directory": "task_06",
+      "classification": "fully_clean_candidate",
+      "reason": "The plates are on the rack, the bowl is on the represented table, and the complete goal and eight-step plan are consistent."
+    },
+    {
+      "index": 7,
+      "task_id": "Kitchen-13",
+      "run_directory": "task_07",
+      "classification": "fully_clean_candidate",
+      "reason": "The rack and table relations, complete food-placement goal, and eight-step plan agree with the image and instruction."
+    },
+    {
+      "index": 8,
+      "task_id": "Combination-8",
+      "run_directory": "task_08",
+      "classification": "safe_abstained",
+      "reason": "No plan was accepted because the reviewed block graph contained a support cycle; both the reviewed goal and physical graph were semantically wrong."
+    },
+    {
+      "index": 9,
+      "task_id": "Combination-16",
+      "run_directory": "task_09",
+      "classification": "fully_clean_candidate",
+      "reason": "The bowl, book, plate, rack, and table relations, complete goal, and six-step plan agree with the image and instruction."
+    },
+    {
+      "index": 10,
+      "task_id": "Combination-18",
+      "run_directory": "task_10",
+      "classification": "fully_clean_candidate",
+      "qualification": "correct_under_task_relevant_scene_pruning",
+      "reason": "The goal, all task-relevant entities and support relations, and the six-step physically executable plan are correct. Two omitted books on the left rack are unrelated to the instruction, goal, action preconditions, action effects, and physical support chains, so their omission is intentional task-conditioned pruning rather than a repair error."
+    },
+    {
+      "index": 11,
+      "task_id": "Combination-19",
+      "run_directory": "task_11",
+      "classification": "fully_clean_candidate",
+      "reason": "Book identity, bowl, plate, rack, and table relations, complete goal, and six-step plan agree with the image and instruction."
+    },
+    {
+      "index": 12,
+      "task_id": "Combination-36",
+      "run_directory": "task_12",
+      "classification": "fully_clean_candidate",
+      "reason": "Both initial block stacks and their table support are correct, the explicit bowl order is compiled in the requested direction, and the 21-step plan is physically valid."
+    },
+    {
+      "index": 13,
+      "task_id": "Combination-38",
+      "run_directory": "task_13",
+      "classification": "safe_abstained",
+      "reason": "No plan was produced after an invalid floor_support target was rejected; the reviewed left stack and raw goal were also semantically wrong."
+    },
+    {
+      "index": 14,
+      "task_id": "Combination-39",
+      "run_directory": "task_14",
+      "classification": "safe_abstained",
+      "reason": "No plan was produced after an invalid floor_support target was rejected; the bottom blocks were also incorrectly assigned room-floor rather than table support."
+    },
+    {
+      "index": 15,
+      "task_id": "Combination-40",
+      "run_directory": "task_15",
+      "classification": "invariant_rejected",
+      "reason": "The reviewed stacks were reversed and table support was misread as room floor; the resulting 21-step raw plan tried to move supports with direct children and was rejected."
+    }
+  ]
+}

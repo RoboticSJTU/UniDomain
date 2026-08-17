@@ -1,0 +1,231 @@
+{
+  "applicability": "REQUIRED",
+  "checked_claim_count": 23,
+  "claim_ids": [
+    "identity:block_blue",
+    "identity:block_green",
+    "identity:block_orange",
+    "identity:block_purple",
+    "identity:block_red",
+    "identity:block_yellow",
+    "identity:bowl_green",
+    "identity:bowl_orange",
+    "identity:bowl_white",
+    "identity:bowl_yellow",
+    "identity:rack",
+    "identity:table",
+    "identity:yellow_drawer",
+    "relation:on_table:block_blue:table",
+    "relation:on_table:block_green:table",
+    "relation:on:block_orange:block_blue",
+    "relation:on:block_purple:block_green",
+    "relation:on:block_red:block_orange",
+    "relation:on:block_yellow:block_purple",
+    "relation:on_rack:bowl_green:rack",
+    "relation:on_rack:bowl_orange:rack",
+    "relation:on_rack:bowl_white:rack",
+    "relation:on_rack:bowl_yellow:rack"
+  ],
+  "claim_results": [
+    {
+      "claim_id": "identity:block_blue",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_green",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_orange",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_purple",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_red",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:block_yellow",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:bowl_green",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:bowl_orange",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:bowl_white",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:bowl_yellow",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:rack",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:table",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:yellow_drawer",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_table:block_blue:table",
+      "issues": [],
+      "measurements": {
+        "contact_gap": 0.0,
+        "direction_delta": 27.77777777777783,
+        "orthogonal_overlap": 1.0
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_table:block_green:table",
+      "issues": [],
+      "measurements": {
+        "contact_gap": 0.0,
+        "direction_delta": 25.0,
+        "orthogonal_overlap": 1.0
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on:block_orange:block_blue",
+      "issues": [],
+      "measurements": {
+        "contact_gap": 0.0,
+        "direction_delta": 55.55555555555543,
+        "orthogonal_overlap": 0.9523809523809541
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on:block_purple:block_green",
+      "issues": [],
+      "measurements": {
+        "contact_gap": 2.7777777777778283,
+        "direction_delta": 55.55555555555566,
+        "orthogonal_overlap": 0.9047619047619057
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on:block_red:block_orange",
+      "issues": [],
+      "measurements": {
+        "contact_gap": 0.0,
+        "direction_delta": 65.27777777777783,
+        "orthogonal_overlap": 1.0
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on:block_yellow:block_purple",
+      "issues": [],
+      "measurements": {
+        "contact_gap": 2.7777777777777146,
+        "direction_delta": 66.66666666666652,
+        "orthogonal_overlap": 0.9090909090909086
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_green:rack",
+      "issues": [],
+      "measurements": {
+        "rack_contact_coverage": 0.0,
+        "rack_contact_gap": 2.7777777777777715,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 0.07857142857142861
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_orange:rack",
+      "issues": [],
+      "measurements": {
+        "rack_contact_coverage": 0.0,
+        "rack_contact_gap": 2.7777777777777715,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 0.025000000000000158
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_white:rack",
+      "issues": [],
+      "measurements": {
+        "rack_contact_coverage": 0.0,
+        "rack_contact_gap": 5.555555555555543,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 0.1450980392156862
+      },
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_yellow:rack",
+      "issues": [],
+      "measurements": {
+        "rack_contact_coverage": 0.0,
+        "rack_contact_gap": 2.7777777777777715,
+        "rack_orthogonal_center_inside": 1.0,
+        "rack_subject_overlap": 0.02413793103448291
+      },
+      "status": "PASS"
+    }
+  ],
+  "image_receipt": {
+    "height": 1440,
+    "sha256": "38c304fd97f9913dca2bd70adff0618a4376740bc4ec06a4c329cfe3223d5916",
+    "width": 1920
+  },
+  "issues": [],
+  "policy_id": "unidomain_visual_2d_support_v1",
+  "policy_sha256": "d650c30eb3473c66cc771867ee06f6a345cce71873ba731513a52c1acd011e70",
+  "relation_observation_semantic_sha256": "21a5001916930dc5bc6f01807aa4fee69e163e719b3e79c7daf0bac563737f6b",
+  "relation_upgraded_claim_ids": [
+    "relation:on_rack:bowl_green:rack",
+    "relation:on_rack:bowl_orange:rack",
+    "relation:on_rack:bowl_white:rack",
+    "relation:on_rack:bowl_yellow:rack"
+  ],
+  "request_sha256": "c645a4ca659a830fc800f438864286031da63e85115016bb37b3a10cacd18e26",
+  "schema_version": "unidomain-visual-grounding-certificate-v2",
+  "status": "PASS"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1",
+  "scene_id": "combination_16_oracle",
+  "source_task": "Combination-16",
+  "image": "data/tasks/Combination/task_16.jpg",
+  "instruction": "There is an egg in the blue bowl. Put the egg on the red plate and put the yellow book on the left rack.",
+  "observation_scope": "oracle_fused",
+  "held_candidates_complete": true,
+  "hand_state_provenance": "benchmark_protocol",
+  "entities": [
+    {"id": "robot1", "categories": ["robot"], "roles": ["robot"], "observed": false, "inventory_provenance": "benchmark_protocol", "roles_complete": true, "incoming_support_complete": true},
+    {"id": "table1", "categories": ["table"], "roles": ["fixture", "surface", "stable_support_root"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "rack_left", "categories": ["rack"], "roles": ["fixture", "surface"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "rack_right", "categories": ["rack"], "roles": ["fixture", "surface"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "book_bread", "categories": ["book"], "roles": ["movable", "surface", "intrinsic_stack_target"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "book_jam", "categories": ["book"], "roles": ["movable", "surface", "intrinsic_stack_target"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "book_yellow", "categories": ["book"], "roles": ["movable", "surface", "intrinsic_stack_target"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "bowl_blue", "categories": ["bowl"], "roles": ["movable", "surface", "container"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "plate_yellow", "categories": ["plate"], "roles": ["movable", "surface"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "plate_red", "categories": ["plate"], "roles": ["movable", "surface"], "roles_complete": true, "incoming_support_complete": true},
+    {"id": "egg1", "categories": ["egg"], "roles": ["movable"], "roles_complete": true, "incoming_support_complete": true}
+  ],
+  "relations": [
+    {"kind": "direct_support", "subject": "rack_left", "target": "table1", "truth": "true", "planning_relevant": false},
+    {"kind": "direct_support", "subject": "rack_right", "target": "table1", "truth": "true", "planning_relevant": false},
+    {"kind": "direct_support", "subject": "book_bread", "target": "rack_left", "truth": "true"},
+    {"kind": "direct_support", "subject": "book_jam", "target": "rack_left", "truth": "true"},
+    {"kind": "direct_support", "subject": "book_yellow", "target": "table1", "truth": "true"},
+    {"kind": "direct_support", "subject": "bowl_blue", "target": "table1", "truth": "true"},
+    {"kind": "direct_support", "subject": "plate_yellow", "target": "rack_right", "truth": "true"},
+    {"kind": "direct_support", "subject": "plate_red", "target": "rack_right", "truth": "true"},
+    {"kind": "inside", "subject": "egg1", "target": "bowl_blue", "truth": "true"},
+
+    {"kind": "direct_support", "subject": "book_bread", "target": "table1", "truth": "false"},
+    {"kind": "direct_support", "subject": "book_jam", "target": "table1", "truth": "false"},
+    {"kind": "direct_support", "subject": "plate_yellow", "target": "table1", "truth": "false"},
+    {"kind": "direct_support", "subject": "plate_red", "target": "table1", "truth": "false"}
+  ],
+  "properties": [],
+  "goal": "(and (on_plate egg1 plate_red) (on_rack book_yellow rack_left))"
+}

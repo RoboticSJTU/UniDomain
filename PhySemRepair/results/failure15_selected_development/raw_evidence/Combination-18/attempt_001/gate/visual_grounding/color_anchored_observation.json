@@ -1,0 +1,153 @@
+{
+  "entities": [
+    {
+      "bbox": {
+        "x_max": 782.0,
+        "x_min": 713.0,
+        "y_max": 841.0,
+        "y_min": 765.0
+      },
+      "confidence": 1.0,
+      "object_id": "corn",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "yellow corn-shaped object in bowl"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 822.0,
+        "x_min": 670.0,
+        "y_max": 872.0,
+        "y_min": 747.0
+      },
+      "confidence": 1.0,
+      "object_id": "green_bowl",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 802.0,
+            "y": 872.0
+          },
+          "start": {
+            "x": 690.0,
+            "y": 872.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "round bowl with green rim"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 410.0,
+        "x_min": 110.0,
+        "y_max": 420.0,
+        "y_min": 234.0
+      },
+      "confidence": 1.0,
+      "object_id": "left_rack",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 400.0,
+            "y": 420.0
+          },
+          "start": {
+            "x": 120.0,
+            "y": 420.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "white metal rack holding books"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 920.0,
+        "x_min": 835.0,
+        "y_max": 480.0,
+        "y_min": 320.0
+      },
+      "confidence": 1.0,
+      "object_id": "red_plate",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 900.0,
+            "y": 480.0
+          },
+          "start": {
+            "x": 870.0,
+            "y": 480.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "red plate in black rack"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 1000.0,
+        "x_min": 0.0,
+        "y_max": 1000.0,
+        "y_min": 0.0
+      },
+      "confidence": 1.0,
+      "object_id": "table",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [
+        {
+          "end": {
+            "x": 1000.0,
+            "y": 1000.0
+          },
+          "start": {
+            "x": 0.0,
+            "y": 1000.0
+          }
+        }
+      ],
+      "visible_cues": [
+        "green tablecloth covering flat surface"
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 570.0,
+        "x_min": 246.0,
+        "y_max": 800.0,
+        "y_min": 635.0
+      },
+      "confidence": 1.0,
+      "object_id": "white_book",
+      "region_source": "vlm_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "white book with blue and red text"
+      ]
+    }
+  ],
+  "floor_surfaces": [],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "16812825d1ea35e175057184706b19008ecb538c40941dbd4b0c97327a94b538",
+    "width": 1920
+  },
+  "producer": "gpt-4.1",
+  "schema_version": "unidomain-visual-grounding-observation-v1"
+}

@@ -1,0 +1,33 @@
+{
+  "discharged_claim_ids": [],
+  "full_geometry_certificate_semantic_sha256": "6f77f3c46dee8b05e77cd96b50dcf4432cf3d9fcac6e10ec1f8dc00105d04c76",
+  "full_request_semantic_sha256": "53e344fa77f22969186da5a92fe75fc1315f72d3bc77bd063054d47100692ddb",
+  "retained_claim_ids": [
+    "identity:block_blue",
+    "identity:block_green",
+    "identity:block_orange",
+    "identity:block_purple",
+    "identity:block_red",
+    "identity:block_yellow",
+    "identity:bowl_green",
+    "identity:bowl_orange",
+    "identity:bowl_white",
+    "identity:bowl_yellow",
+    "identity:drawer_green",
+    "identity:rack1",
+    "identity:table",
+    "relation:on:block_blue:drawer_green",
+    "relation:on:block_green:drawer_green",
+    "relation:on:block_orange:block_blue",
+    "relation:on:block_purple:block_green",
+    "relation:on:block_red:block_orange",
+    "relation:on:block_yellow:block_purple",
+    "relation:on_rack:bowl_green:rack1",
+    "relation:on_rack:bowl_orange:rack1",
+    "relation:on_rack:bowl_white:rack1",
+    "relation:on_rack:bowl_yellow:rack1"
+  ],
+  "schema_version": "unidomain-evidence-projection-v1",
+  "visual_certificate_semantic_sha256": "6f77f3c46dee8b05e77cd96b50dcf4432cf3d9fcac6e10ec1f8dc00105d04c76",
+  "visual_request_semantic_sha256": "53e344fa77f22969186da5a92fe75fc1315f72d3bc77bd063054d47100692ddb"
+}

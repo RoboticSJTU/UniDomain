@@ -1,0 +1,503 @@
+{
+  "deterministic_goal": null,
+  "deterministic_initial": null,
+  "extra_vlm_stages": [
+    "physical_review"
+  ],
+  "graph_certificate": {
+    "checked_goal_edge_count": 10,
+    "checked_step_count": 21,
+    "final_graph": {
+      "edges": [
+        {
+          "child": "block_blue",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_green",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_orange",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_purple",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_red",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "block_yellow",
+          "mode": "inside",
+          "parent": "drawer_green",
+          "predicate": "in_drawer"
+        },
+        {
+          "child": "bowl_green",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "bowl_orange",
+          "mode": "direct_support",
+          "parent": "bowl_yellow",
+          "predicate": "on"
+        },
+        {
+          "child": "bowl_white",
+          "mode": "direct_support",
+          "parent": "bowl_green",
+          "predicate": "on"
+        },
+        {
+          "child": "bowl_yellow",
+          "mode": "direct_support",
+          "parent": "bowl_white",
+          "predicate": "on"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block_blue": [],
+        "block_green": [],
+        "block_orange": [],
+        "block_purple": [],
+        "block_red": [],
+        "block_yellow": [],
+        "bowl_green": [
+          "bowl"
+        ],
+        "bowl_orange": [
+          "bowl"
+        ],
+        "bowl_white": [
+          "bowl"
+        ],
+        "bowl_yellow": [
+          "bowl"
+        ],
+        "drawer_green": [
+          "drawer"
+        ],
+        "drawer_orange": [
+          "drawer"
+        ],
+        "rack": [
+          "rack"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ]
+      },
+      "objects": [
+        "robot",
+        "table",
+        "drawer_green",
+        "drawer_orange",
+        "rack",
+        "bowl_orange",
+        "bowl_yellow",
+        "bowl_white",
+        "bowl_green",
+        "block_yellow",
+        "block_purple",
+        "block_green",
+        "block_red",
+        "block_orange",
+        "block_blue"
+      ],
+      "unknown_locations": []
+    },
+    "goal": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "ignored_nonphysical_goal_count": 1,
+    "initial": {
+      "issues": [],
+      "status": "PASS"
+    },
+    "initial_graph": {
+      "edges": [
+        {
+          "child": "bowl_orange",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_yellow",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_white",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "bowl_green",
+          "mode": "direct_support",
+          "parent": "rack",
+          "predicate": "on_rack"
+        },
+        {
+          "child": "block_yellow",
+          "mode": "direct_support",
+          "parent": "block_purple",
+          "predicate": "on"
+        },
+        {
+          "child": "block_purple",
+          "mode": "direct_support",
+          "parent": "block_green",
+          "predicate": "on"
+        },
+        {
+          "child": "block_green",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        },
+        {
+          "child": "block_red",
+          "mode": "direct_support",
+          "parent": "block_orange",
+          "predicate": "on"
+        },
+        {
+          "child": "block_orange",
+          "mode": "direct_support",
+          "parent": "block_blue",
+          "predicate": "on"
+        },
+        {
+          "child": "block_blue",
+          "mode": "direct_support",
+          "parent": "table",
+          "predicate": "on_table"
+        }
+      ],
+      "malformed_location_atoms": [],
+      "object_types": {
+        "block_blue": [],
+        "block_green": [],
+        "block_orange": [],
+        "block_purple": [],
+        "block_red": [],
+        "block_yellow": [],
+        "bowl_green": [
+          "bowl"
+        ],
+        "bowl_orange": [
+          "bowl"
+        ],
+        "bowl_white": [
+          "bowl"
+        ],
+        "bowl_yellow": [
+          "bowl"
+        ],
+        "drawer_green": [
+          "drawer"
+        ],
+        "drawer_orange": [
+          "drawer"
+        ],
+        "rack": [
+          "rack"
+        ],
+        "robot": [],
+        "table": [
+          "table"
+        ]
+      },
+      "objects": [
+        "robot",
+        "table",
+        "drawer_green",
+        "drawer_orange",
+        "rack",
+        "bowl_orange",
+        "bowl_yellow",
+        "bowl_white",
+        "bowl_green",
+        "block_yellow",
+        "block_purple",
+        "block_green",
+        "block_red",
+        "block_orange",
+        "block_blue"
+      ],
+      "unknown_locations": []
+    },
+    "replay": {
+      "issues": [
+        {
+          "action": "(stack robot bowl_orange bowl_yellow)",
+          "code": "stack_target_outside_stack_context",
+          "evidence": [
+            "(on_rack bowl_yellow rack)"
+          ],
+          "explanation": "The stack target is in on_rack, outside the contracted stack context.",
+          "phase": "plan_replay",
+          "step_index": 4,
+          "subjects": [
+            "bowl_yellow",
+            "bowl_yellow",
+            "rack"
+          ],
+          "verdict": "FAIL"
+        },
+        {
+          "action": "(pick_from_rack robot bowl_yellow rack)",
+          "code": "move_parent_with_physical_children",
+          "evidence": [
+            "(on bowl_orange bowl_yellow)"
+          ],
+          "explanation": "The plan moves an object while it still has physical children.",
+          "phase": "plan_replay",
+          "step_index": 7,
+          "subjects": [
+            "bowl_yellow",
+            "bowl_orange"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "status": "FAIL"
+    },
+    "schema_version": "unidomain-graph-plan-certificate-v1",
+    "status": "FAIL"
+  },
+  "instruction_goal_certificate": {
+    "expected_location_goal": [
+      {
+        "arguments": [
+          "block_blue",
+          "drawer_green"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_green",
+          "drawer_green"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_orange",
+          "drawer_green"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_purple",
+          "drawer_green"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_red",
+          "drawer_green"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      },
+      {
+        "arguments": [
+          "block_yellow",
+          "drawer_green"
+        ],
+        "negated": false,
+        "predicate": "in_drawer"
+      }
+    ],
+    "missing_location_goal": [],
+    "reasons": [
+      "every deterministically grounded final placement directive matches the PDDL goal"
+    ],
+    "status": "PASS",
+    "unexpected_location_goal": []
+  },
+  "locked_components": [
+    "unreviewed_initial_state",
+    "goal_state"
+  ],
+  "ordered_goal_certificate": {
+    "conflicting_goal_edges": [],
+    "expected_goal_edges": [
+      {
+        "arguments": [
+          "bowl_orange",
+          "bowl_yellow"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "bowl_yellow",
+          "bowl_white"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "bowl_white",
+          "bowl_green"
+        ],
+        "negated": false,
+        "predicate": "on"
+      },
+      {
+        "arguments": [
+          "bowl_green",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      }
+    ],
+    "failure_kind": null,
+    "missing_goal_edges": [],
+    "parse_status": "parsed",
+    "reasons": [
+      "released goal exactly covers every ordered support edge"
+    ],
+    "reversed_stack_labels": [],
+    "stacks": [
+      {
+        "direction": "top_to_bottom",
+        "expected_edges": [
+          {
+            "arguments": [
+              "bowl_orange",
+              "bowl_yellow"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "bowl_yellow",
+              "bowl_white"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "bowl_white",
+              "bowl_green"
+            ],
+            "negated": false,
+            "predicate": "on"
+          },
+          {
+            "arguments": [
+              "bowl_green",
+              "table"
+            ],
+            "negated": false,
+            "predicate": "on_table"
+          }
+        ],
+        "item_tokens": [
+          "orange",
+          "yellow",
+          "white",
+          "green"
+        ],
+        "label": null,
+        "object_ids": [
+          "bowl_orange",
+          "bowl_yellow",
+          "bowl_white",
+          "bowl_green"
+        ],
+        "root_object": "table",
+        "source_span": "(from top to bottom): orange, yellow, white, green"
+      }
+    ],
+    "verdict": "PASS"
+  },
+  "perception_agreement": {
+    "agreed_subjects": [
+      "block_blue",
+      "block_green",
+      "block_orange",
+      "block_purple",
+      "bowl_green",
+      "bowl_orange",
+      "bowl_white",
+      "bowl_yellow"
+    ],
+    "critical_subjects": [
+      "block_blue",
+      "block_green",
+      "block_orange",
+      "block_purple",
+      "block_red",
+      "block_yellow",
+      "bowl_green",
+      "bowl_orange",
+      "bowl_white",
+      "bowl_yellow"
+    ],
+    "disagreement_subjects": [
+      "block_red",
+      "block_yellow"
+    ],
+    "missing_subjects": [],
+    "reasons": [
+      "the two normal UniDomain passes disagree on direct parents: block_red, block_yellow"
+    ],
+    "status": "DISAGREE"
+  },
+  "physical_subjects": [
+    "block_blue",
+    "block_green",
+    "block_orange",
+    "block_purple",
+    "block_red",
+    "block_yellow"
+  ],
+  "projected_graph_certificate": null,
+  "reasons": [
+    "source graph certificate: FAIL",
+    "ordered goal certificate: parsed/PASS",
+    "instruction-goal certificate: PASS",
+    "perception agreement: DISAGREE",
+    "physical review is limited to: block_blue, block_green, block_orange, block_purple, block_red, block_yellow"
+  ],
+  "route": "targeted_physical_review",
+  "schema_version": "unidomain-selective-repair-gate-v1",
+  "support_projection_changes": []
+}

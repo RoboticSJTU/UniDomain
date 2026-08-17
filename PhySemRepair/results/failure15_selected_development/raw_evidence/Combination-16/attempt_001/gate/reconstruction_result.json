@@ -1,0 +1,123 @@
+{
+  "blockers": [],
+  "change_log": [
+    "reconstructed_direct_locations:1",
+    "added_visible_fixtures:0",
+    "regenerated_clear_for_causal_subgraph"
+  ],
+  "problem": {
+    "goal": [
+      {
+        "arguments": [
+          "egg",
+          "red_plate"
+        ],
+        "negated": false,
+        "predicate": "on_plate"
+      },
+      {
+        "arguments": [
+          "yellow_book",
+          "left_rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      }
+    ],
+    "init": [
+      {
+        "arguments": [
+          "blue_bowl"
+        ],
+        "negated": false,
+        "predicate": "bowl"
+      },
+      {
+        "arguments": [
+          "yellow_book"
+        ],
+        "negated": false,
+        "predicate": "clear"
+      },
+      {
+        "arguments": [
+          "robot"
+        ],
+        "negated": false,
+        "predicate": "hand_free"
+      },
+      {
+        "arguments": [
+          "egg",
+          "blue_bowl"
+        ],
+        "negated": false,
+        "predicate": "in_bowl"
+      },
+      {
+        "arguments": [
+          "red_plate",
+          "right_rack"
+        ],
+        "negated": false,
+        "predicate": "on_rack"
+      },
+      {
+        "arguments": [
+          "blue_bowl",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      },
+      {
+        "arguments": [
+          "yellow_book",
+          "table"
+        ],
+        "negated": false,
+        "predicate": "on_table"
+      },
+      {
+        "arguments": [
+          "red_plate"
+        ],
+        "negated": false,
+        "predicate": "plate"
+      },
+      {
+        "arguments": [
+          "left_rack"
+        ],
+        "negated": false,
+        "predicate": "rack"
+      },
+      {
+        "arguments": [
+          "right_rack"
+        ],
+        "negated": false,
+        "predicate": "rack"
+      },
+      {
+        "arguments": [
+          "table"
+        ],
+        "negated": false,
+        "predicate": "table"
+      }
+    ],
+    "objects": [
+      "robot",
+      "egg",
+      "blue_bowl",
+      "red_plate",
+      "yellow_book",
+      "table",
+      "left_rack",
+      "right_rack"
+    ]
+  },
+  "schema_version": "unidomain-reconstruction-result-v1",
+  "status": "reconstructed"
+}

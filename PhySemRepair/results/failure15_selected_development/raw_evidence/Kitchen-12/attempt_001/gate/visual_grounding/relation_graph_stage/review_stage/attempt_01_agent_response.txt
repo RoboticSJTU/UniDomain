@@ -1,0 +1,81 @@
+{
+  "schema_version": "unidomain-relation-graph-observation-draft-v1",
+  "image": {
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920,
+    "height": 1440
+  },
+  "gravity_axis": "positive_y",
+  "assignments": [
+    {
+      "child_id": "bowl",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "evidence_kind": "visible_contact",
+      "evidence_cues": ["bowl base visibly touching green surface"],
+      "competing_parent_ids": []
+    },
+    {
+      "child_id": "jujube",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "bowl",
+      "relation_kind": "inside",
+      "evidence_kind": "enclosure",
+      "evidence_cues": ["jujube visibly enclosed by bowl"],
+      "competing_parent_ids": []
+    },
+    {
+      "child_id": "orange_plate",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "rack",
+      "relation_kind": "rack_membership",
+      "evidence_kind": "rack_slot",
+      "evidence_cues": ["orange plate visibly slotted in rack"],
+      "competing_parent_ids": []
+    },
+    {
+      "child_id": "rack",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "table",
+      "relation_kind": "direct_support",
+      "evidence_kind": "visible_contact",
+      "evidence_cues": ["rack base visibly touching green surface"],
+      "competing_parent_ids": []
+    },
+    {
+      "child_id": "red_plate",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "rack",
+      "relation_kind": "rack_membership",
+      "evidence_kind": "rack_slot",
+      "evidence_cues": ["red plate visibly slotted in rack"],
+      "competing_parent_ids": []
+    },
+    {
+      "child_id": "table",
+      "status": "UNOBSERVED",
+      "confidence": 1.0,
+      "parent_id": null,
+      "relation_kind": null,
+      "evidence_kind": null,
+      "evidence_cues": [],
+      "competing_parent_ids": []
+    },
+    {
+      "child_id": "walnut",
+      "status": "RESOLVED",
+      "confidence": 0.98,
+      "parent_id": "bowl",
+      "relation_kind": "inside",
+      "evidence_kind": "enclosure",
+      "evidence_cues": ["walnut visibly enclosed by bowl"],
+      "competing_parent_ids": []
+    }
+  ]
+}

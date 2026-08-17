@@ -1,0 +1,7 @@
+{
+    "nums_llm_call": 3,
+    "input_tokens": 8327,
+    "output_tokens": 1854,
+    "thinking_time": 92.527049521,
+    "costs": 0.031486
+}

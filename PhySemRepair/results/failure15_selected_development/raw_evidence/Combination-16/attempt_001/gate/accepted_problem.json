@@ -1,0 +1,26 @@
+{
+    "objects": [
+        "robot",
+        "egg",
+        "blue_bowl",
+        "red_plate",
+        "yellow_book",
+        "table",
+        "left_rack",
+        "right_rack"
+    ],
+    "init": [
+        "(bowl blue_bowl)",
+        "(clear yellow_book)",
+        "(hand_free robot)",
+        "(in_bowl egg blue_bowl)",
+        "(on_rack red_plate right_rack)",
+        "(on_table blue_bowl table)",
+        "(on_table yellow_book table)",
+        "(plate red_plate)",
+        "(rack left_rack)",
+        "(rack right_rack)",
+        "(table table)"
+    ],
+    "goal": "(and (on_plate egg red_plate) (on_rack yellow_book left_rack))"
+}

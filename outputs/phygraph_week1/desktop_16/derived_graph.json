@@ -1,0 +1,63 @@
+{
+  "support_parent": {
+    "book_pink": "rack1",
+    "book_white": "rack1",
+    "drawer_pink": "table1",
+    "drawer_yellow": "drawer_pink",
+    "rack1": "table1"
+  },
+  "support_ancestors": {
+    "robot1": [],
+    "table1": [],
+    "rack1": [
+      "table1"
+    ],
+    "drawer_yellow": [
+      "drawer_pink",
+      "table1"
+    ],
+    "drawer_pink": [
+      "table1"
+    ],
+    "book_white": [
+      "rack1",
+      "table1"
+    ],
+    "book_pink": [
+      "rack1",
+      "table1"
+    ],
+    "tissue1": []
+  },
+  "top_free": [
+    "book_pink",
+    "book_white",
+    "drawer_yellow",
+    "robot1",
+    "tissue1"
+  ],
+  "top_free_truth": {
+    "robot1": "true",
+    "table1": "false",
+    "rack1": "false",
+    "drawer_yellow": "true",
+    "drawer_pink": "false",
+    "book_white": "true",
+    "book_pink": "true",
+    "tissue1": "true"
+  },
+  "stack_accessible": [
+    "drawer_pink",
+    "rack1"
+  ],
+  "stack_accessible_truth": {
+    "robot1": "false",
+    "table1": "false",
+    "rack1": "true",
+    "drawer_yellow": "false",
+    "drawer_pink": "true",
+    "book_white": "false",
+    "book_pink": "false",
+    "tissue1": "false"
+  }
+}

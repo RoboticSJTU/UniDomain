@@ -1,0 +1,297 @@
+{
+  "blockers": [],
+  "config_sha256": "cbf30764743b09ca8eccc9506523681b8d2b00bb4e4de149afc0e479fd851ffa",
+  "diagnostics": [
+    {
+      "assignment_margin": 0.8931226251259736,
+      "candidate_count": 5,
+      "explanation": "Unique adaptive color component under the independent block family model.",
+      "object_id": "block_blue",
+      "selected_score": 1.3317623051709762,
+      "semantic_color": "blue",
+      "semantic_family": "block",
+      "status": "RESOLVED"
+    },
+    {
+      "assignment_margin": 1.0,
+      "candidate_count": 1,
+      "explanation": "Unique adaptive color component under the independent block family model.",
+      "object_id": "block_green",
+      "selected_score": 1.1213394072821719,
+      "semantic_color": "green",
+      "semantic_family": "block",
+      "status": "RESOLVED"
+    },
+    {
+      "assignment_margin": 1.6292603009402238,
+      "candidate_count": 5,
+      "explanation": "Unique adaptive color component under the independent block family model.",
+      "object_id": "block_orange",
+      "selected_score": 1.3083125255951513,
+      "semantic_color": "orange",
+      "semantic_family": "block",
+      "status": "RESOLVED"
+    },
+    {
+      "assignment_margin": 1.0,
+      "candidate_count": 1,
+      "explanation": "Unique adaptive color component under the independent block family model.",
+      "object_id": "block_purple",
+      "selected_score": 1.2160799451867879,
+      "semantic_color": "purple",
+      "semantic_family": "block",
+      "status": "RESOLVED"
+    },
+    {
+      "assignment_margin": 0.8224401714994609,
+      "candidate_count": 2,
+      "explanation": "Unique adaptive color component under the independent block family model.",
+      "object_id": "block_red",
+      "selected_score": 1.033847750171073,
+      "semantic_color": "red",
+      "semantic_family": "block",
+      "status": "RESOLVED"
+    },
+    {
+      "assignment_margin": 1.4501020132814304,
+      "candidate_count": 3,
+      "explanation": "Unique adaptive color component under the independent block family model.",
+      "object_id": "block_yellow",
+      "selected_score": 1.1262764553644766,
+      "semantic_color": "yellow",
+      "semantic_family": "block",
+      "status": "RESOLVED"
+    },
+    {
+      "assignment_margin": 0.8386098214797002,
+      "candidate_count": 7,
+      "explanation": "Unique adaptive color component under the independent bowl family model.",
+      "object_id": "bowl_green",
+      "selected_score": 1.098479060720319,
+      "semantic_color": "green",
+      "semantic_family": "bowl",
+      "status": "RESOLVED"
+    },
+    {
+      "assignment_margin": 0.909070248635307,
+      "candidate_count": 10,
+      "explanation": "Unique adaptive color component under the independent bowl family model.",
+      "object_id": "bowl_orange",
+      "selected_score": 1.3180601936749206,
+      "semantic_color": "orange",
+      "semantic_family": "bowl",
+      "status": "RESOLVED"
+    },
+    {
+      "assignment_margin": 1.0,
+      "candidate_count": 1,
+      "explanation": "Exactly one unused nested-Otsu low-saturation component completes the resolved bowl row (scale_log=0.169, row_offset=0.152, saturation_ratio=0.170).",
+      "object_id": "bowl_white",
+      "selected_score": 0.9152615199189692,
+      "semantic_color": "white",
+      "semantic_family": "bowl",
+      "status": "RESOLVED"
+    },
+    {
+      "assignment_margin": 0.9278939856350336,
+      "candidate_count": 11,
+      "explanation": "Unique adaptive color component under the independent bowl family model.",
+      "object_id": "bowl_yellow",
+      "selected_score": 1.3738097365035593,
+      "semantic_color": "yellow",
+      "semantic_family": "bowl",
+      "status": "RESOLVED"
+    }
+  ],
+  "entities": [
+    {
+      "bbox": {
+        "x_max": 533.3333333333334,
+        "x_min": 487.5,
+        "y_max": 675.0,
+        "y_min": 619.4444444444445
+      },
+      "confidence": 0.9269398948043722,
+      "object_id": "block_blue",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved blue.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 464.5833333333333,
+        "x_min": 420.8333333333333,
+        "y_max": 675.0,
+        "y_min": 625.0
+      },
+      "confidence": 0.9342391233933647,
+      "object_id": "block_green",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved green.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 535.4166666666666,
+        "x_min": 491.6666666666667,
+        "y_max": 619.4444444444445,
+        "y_min": 563.8888888888889
+      },
+      "confidence": 0.9588934253069837,
+      "object_id": "block_orange",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved orange.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 460.4166666666667,
+        "x_min": 416.6666666666667,
+        "y_max": 622.2222222222222,
+        "y_min": 566.6666666666666
+      },
+      "confidence": 0.9342391233933647,
+      "object_id": "block_purple",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved purple.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 535.4166666666666,
+        "x_min": 491.6666666666667,
+        "y_max": 563.8888888888889,
+        "y_min": 488.8888888888889
+      },
+      "confidence": 0.9214593739224498,
+      "object_id": "block_red",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved red.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 458.3333333333333,
+        "x_min": 412.5,
+        "y_max": 563.8888888888889,
+        "y_min": 491.6666666666667
+      },
+      "confidence": 0.9543569565283688,
+      "object_id": "block_yellow",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved yellow.",
+        "The selected component agrees with the independently estimated block scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 883.3333333333334,
+        "x_min": 806.25,
+        "y_max": 422.22222222222223,
+        "y_min": 266.6666666666667
+      },
+      "confidence": 0.9227608044730499,
+      "object_id": "bowl_green",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved green.",
+        "The selected component agrees with the independently estimated bowl scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 639.5833333333334,
+        "x_min": 577.0833333333334,
+        "y_max": 413.8888888888889,
+        "y_min": 258.3333333333333
+      },
+      "confidence": 0.9281028555473548,
+      "object_id": "bowl_orange",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved orange.",
+        "The selected component agrees with the independently estimated bowl scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 797.9166666666666,
+        "x_min": 718.75,
+        "y_max": 430.55555555555554,
+        "y_min": 288.8888888888889
+      },
+      "confidence": 0.9342391233933647,
+      "object_id": "bowl_white",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Exactly one unused nested-Otsu low-saturation component completes the resolved bowl row (scale_log=0.169, row_offset=0.152, saturation_ratio=0.170).",
+        "The selected component agrees with the independently estimated bowl scale, shape, and family layout."
+      ]
+    },
+    {
+      "bbox": {
+        "x_max": 720.8333333333334,
+        "x_min": 652.0833333333334,
+        "y_max": 413.8888888888889,
+        "y_min": 252.77777777777777
+      },
+      "confidence": 0.9294415737965596,
+      "object_id": "bowl_yellow",
+      "region_source": "mask_bbox",
+      "status": "VISIBLE",
+      "support_surfaces": [],
+      "visible_cues": [
+        "Image-adaptive saturation separation and nearest basic-color evidence resolved yellow.",
+        "The selected component agrees with the independently estimated bowl scale, shape, and family layout."
+      ]
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "38c304fd97f9913dca2bd70adff0618a4376740bc4ec06a4c329cfe3223d5916",
+    "width": 1920
+  },
+  "producer": "numpy-pillow-adaptive-color-v1",
+  "schema_version": "unidomain-adaptive-color-regions-v1",
+  "status": "RESOLVED",
+  "workspace_support": {
+    "end": {
+      "x": 533.3333333333334,
+      "y": 675.0
+    },
+    "start": {
+      "x": 420.8333333333333,
+      "y": 675.0
+    }
+  }
+}

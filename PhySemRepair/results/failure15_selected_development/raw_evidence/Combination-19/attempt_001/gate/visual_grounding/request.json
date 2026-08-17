@@ -1,0 +1,161 @@
+{
+  "applicability": "REQUIRED",
+  "claims": [
+    {
+      "claim_id": "identity:corn",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "corn",
+      "target": null
+    },
+    {
+      "claim_id": "identity:green_bowl",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "green_bowl",
+      "target": null
+    },
+    {
+      "claim_id": "identity:left_rack",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "left_rack",
+      "target": null
+    },
+    {
+      "claim_id": "identity:plate_rack",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "plate_rack",
+      "target": null
+    },
+    {
+      "claim_id": "identity:table",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "table",
+      "target": null
+    },
+    {
+      "claim_id": "identity:white_book",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "white_book",
+      "target": null
+    },
+    {
+      "claim_id": "identity:yellow_plate",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "yellow_plate",
+      "target": null
+    },
+    {
+      "claim_id": "relation:on_table:green_bowl:table",
+      "kind": "direct_support",
+      "predicate": "on_table",
+      "provenance": "candidate_initial",
+      "subject": "green_bowl",
+      "target": "table"
+    },
+    {
+      "claim_id": "relation:on_table:white_book:table",
+      "kind": "direct_support",
+      "predicate": "on_table",
+      "provenance": "candidate_initial",
+      "subject": "white_book",
+      "target": "table"
+    },
+    {
+      "claim_id": "relation:on_rack:yellow_plate:plate_rack",
+      "kind": "direct_support",
+      "predicate": "on_rack",
+      "provenance": "candidate_initial",
+      "subject": "yellow_plate",
+      "target": "plate_rack"
+    }
+  ],
+  "entities": [
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "corn",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "green_bowl",
+      "required_identity": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "left_rack",
+      "required_identity": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "plate_rack",
+      "required_identity": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "table",
+      "required_identity": true,
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "white_book",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "yellow_plate",
+      "required_identity": true,
+      "type_predicates": [
+        "plate"
+      ]
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "a477ddd24d0ba4a342e9da2fa741022d8bd444a3e00fa85e5904390db9cd731d",
+    "width": 1920
+  },
+  "reason": "Week-7 evidence projection: claims with exact declarative initial-state support are audited by the sidecar certificate; remaining claims require visual evidence.",
+  "schema_version": "unidomain-visual-grounding-request-v1"
+}

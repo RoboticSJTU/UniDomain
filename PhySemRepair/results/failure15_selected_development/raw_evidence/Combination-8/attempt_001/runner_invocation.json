@@ -1,0 +1,32 @@
+{
+  "arm": "physical_graph_with_gate",
+  "attempt": 1,
+  "enable_visual_review": true,
+  "execution_mode": "frozen_base_selective_gate_four_certificate",
+  "image": {
+    "path": "data/tasks/Combination/task_8.jpg",
+    "sha256": "93db207cd063915654d03aecccd9d39d379fe6c865f7c7c9984cb0c8a64dbf54",
+    "size_bytes": 118531
+  },
+  "model": "gpt-4.1",
+  "require_visual_grounding": true,
+  "schema_version": "unidomain-failure15-paired-invocation-v1",
+  "source_first_pass": {
+    "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Combination-8/attempt_001/perception_passes/filter_00.json",
+    "sha256": "f3770593e15a0553f98326e8330dd3b5d3783fd8cb4dcb245752aa8b9e67f68d",
+    "size_bytes": 1049
+  },
+  "source_problem": {
+    "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Combination-8/attempt_001/results-0/problem.json",
+    "sha256": "8bb5d29450aa395952da93c0ca35ced24720ca9749729e53fd896fafe2da20b9",
+    "size_bytes": 840
+  },
+  "source_solution": {
+    "path": "outputs/failure15_repro_20260726/base_original_gpt41/tasks/Combination-8/attempt_001/solution.txt",
+    "sha256": "caf2ca0e1f0c4e485a7639f66632a8af8e864753233ef61b01bd45a7d65e0c86",
+    "size_bytes": 816
+  },
+  "started_at_utc": "2026-07-27T08:01:48.135141+00:00",
+  "task_id": "Combination-8",
+  "temperature": 0.0
+}

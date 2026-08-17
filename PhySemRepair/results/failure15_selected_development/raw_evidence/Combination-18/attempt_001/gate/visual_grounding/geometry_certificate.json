@@ -1,0 +1,142 @@
+{
+  "applicability": "REQUIRED",
+  "checked_claim_count": 9,
+  "claim_ids": [
+    "identity:corn",
+    "identity:green_bowl",
+    "identity:left_rack",
+    "identity:red_plate",
+    "identity:table",
+    "identity:white_book",
+    "relation:on_table:green_bowl:table",
+    "relation:on_rack:red_plate:left_rack",
+    "relation:on_table:white_book:table"
+  ],
+  "claim_results": [
+    {
+      "claim_id": "identity:corn",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:green_bowl",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:left_rack",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:red_plate",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:table",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "identity:white_book",
+      "issues": [],
+      "measurements": {},
+      "status": "PASS"
+    },
+    {
+      "claim_id": "relation:on_table:green_bowl:table",
+      "issues": [
+        {
+          "claim_id": "relation:on_table:green_bowl:table",
+          "code": "support_contact_gap_too_large",
+          "explanation": "The visible child boundary is too far from the claimed direct support surface.",
+          "measurements": {
+            "contact_gap": 128.0,
+            "direction_delta": 190.5,
+            "orthogonal_overlap": 1.0
+          },
+          "subjects": [
+            "green_bowl",
+            "table"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "measurements": {
+        "contact_gap": 128.0,
+        "direction_delta": 190.5,
+        "orthogonal_overlap": 1.0
+      },
+      "status": "FAIL"
+    },
+    {
+      "claim_id": "relation:on_rack:red_plate:left_rack",
+      "issues": [
+        {
+          "claim_id": "relation:on_rack:red_plate:left_rack",
+          "code": "rack_orthogonal_membership_failed",
+          "explanation": "The subject center lies outside the rack span perpendicular to gravity.",
+          "measurements": {
+            "rack_orthogonal_center_inside": 0.0,
+            "rack_subject_overlap": 0.0
+          },
+          "subjects": [
+            "red_plate",
+            "left_rack"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "measurements": {
+        "rack_orthogonal_center_inside": 0.0,
+        "rack_subject_overlap": 0.0
+      },
+      "status": "FAIL"
+    },
+    {
+      "claim_id": "relation:on_table:white_book:table",
+      "issues": [
+        {
+          "claim_id": "relation:on_table:white_book:table",
+          "code": "support_contact_gap_too_large",
+          "explanation": "The visible child boundary is too far from the claimed direct support surface.",
+          "measurements": {
+            "contact_gap": 200.0,
+            "direction_delta": 282.5,
+            "orthogonal_overlap": 1.0
+          },
+          "subjects": [
+            "white_book",
+            "table"
+          ],
+          "verdict": "FAIL"
+        }
+      ],
+      "measurements": {
+        "contact_gap": 200.0,
+        "direction_delta": 282.5,
+        "orthogonal_overlap": 1.0
+      },
+      "status": "FAIL"
+    }
+  ],
+  "image_receipt": {
+    "height": 1440,
+    "sha256": "16812825d1ea35e175057184706b19008ecb538c40941dbd4b0c97327a94b538",
+    "width": 1920
+  },
+  "issues": [],
+  "policy_id": "unidomain_visual_2d_support_v1",
+  "policy_sha256": "d650c30eb3473c66cc771867ee06f6a345cce71873ba731513a52c1acd011e70",
+  "relation_observation_semantic_sha256": null,
+  "relation_upgraded_claim_ids": [],
+  "request_sha256": "73afd104f5b51b21af393754c9cf8f177b7bc0568744d8f87d66c5ded0483cac",
+  "schema_version": "unidomain-visual-grounding-certificate-v1",
+  "status": "FAIL"
+}

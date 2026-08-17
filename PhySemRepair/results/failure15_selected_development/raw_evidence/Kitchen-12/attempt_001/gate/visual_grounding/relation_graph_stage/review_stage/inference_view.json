@@ -1,0 +1,49 @@
+{
+  "entities": [
+    {
+      "object_id": "bowl",
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "object_id": "jujube",
+      "type_predicates": []
+    },
+    {
+      "object_id": "orange_plate",
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "object_id": "rack",
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "object_id": "red_plate",
+      "type_predicates": [
+        "plate"
+      ]
+    },
+    {
+      "object_id": "table",
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "object_id": "walnut",
+      "type_predicates": []
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920
+  },
+  "schema_version": "unidomain-relation-graph-request-v1"
+}

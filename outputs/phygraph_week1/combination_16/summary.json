@@ -1,0 +1,14 @@
+{
+  "pddl_planner_time": 0.66921467,
+  "phygraph": {
+    "scene_id": "combination_16_oracle",
+    "num_objects": 11,
+    "num_init_atoms": 29,
+    "num_known_false": 29,
+    "num_unknown": 0,
+    "num_unmapped_true_relations": 2,
+    "num_unmapped_unknown_relations": 0,
+    "num_unmapped_planning_relevant": 0,
+    "planner_invoked": true
+  }
+}

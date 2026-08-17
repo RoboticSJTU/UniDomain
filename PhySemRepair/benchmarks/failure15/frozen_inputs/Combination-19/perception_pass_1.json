@@ -1,0 +1,31 @@
+{
+    "objects": [
+        "robot",
+        "corn",
+        "green_bowl",
+        "yellow_plate",
+        "table",
+        "white_book",
+        "left_rack",
+        "right_rack"
+    ],
+    "init": [
+        "(table table)",
+        "(bowl green_bowl)",
+        "(plate yellow_plate)",
+        "(rack left_rack)",
+        "(rack right_rack)",
+        "(on_table green_bowl table)",
+        "(on_table white_book table)",
+        "(on_rack book_of_jam left_rack)",
+        "(on_rack book_of_bread left_rack)",
+        "(on_rack pink_plate right_rack)",
+        "(on_rack yellow_plate right_rack)",
+        "(in_bowl corn green_bowl)",
+        "(clear corn)",
+        "(clear white_book)",
+        "(clear yellow_plate)",
+        "(hand_free robot)"
+    ],
+    "goal": "(and \n    (on_plate corn yellow_plate)\n    (on_rack white_book left_rack)\n)"
+}

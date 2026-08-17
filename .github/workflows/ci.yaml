@@ -24,8 +24,7 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install ruff
-        pip install -e .
+        pip install -e ".[dev]"
 
     - name: Lint and Sort Imports with Ruff
       run: |
@@ -35,3 +34,11 @@ jobs:
       run: |
         python -c "import unidomain; print('Successfully imported unidomain!')"
         python -c "from unidomain.services import llm_agent; print('LLM Agent ok')"
+
+    - name: Test PhyGraph compiler (planner-free)
+      run: |
+        pytest -q -m "not planner and not frozen and not dataset" tests/phygraph
+
+    - name: Test verification-gated online repair
+      run: |
+        pytest -q -m "not dataset and not frozen" tests/online_repair

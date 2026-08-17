@@ -1,0 +1,248 @@
+{
+  "schema_version": "unidomain-visual-grounding-observation-draft-v1",
+  "image": {
+    "sha256": "38c304fd97f9913dca2bd70adff0618a4376740bc4ec06a4c329cfe3223d5916",
+    "width": 1920,
+    "height": 1440
+  },
+  "gravity_axis": "positive_y",
+  "entities": [
+    {
+      "object_id": "block_blue",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 570,
+        "y_min": 610,
+        "x_max": 610,
+        "y_max": 690
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["blue color", "rectangular block", "bottom of stack"]
+    },
+    {
+      "object_id": "block_green",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 520,
+        "y_min": 610,
+        "x_max": 560,
+        "y_max": 690
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["green color", "rectangular block", "bottom left of stack"]
+    },
+    {
+      "object_id": "block_orange",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 570,
+        "y_min": 530,
+        "x_max": 610,
+        "y_max": 610
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["orange color", "rectangular block", "top of stack"]
+    },
+    {
+      "object_id": "block_purple",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 520,
+        "y_min": 530,
+        "x_max": 560,
+        "y_max": 610
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["purple color", "rectangular block", "top left of stack"]
+    },
+    {
+      "object_id": "block_red",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 610,
+        "y_min": 610,
+        "x_max": 650,
+        "y_max": 690
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["red color", "rectangular block", "bottom right of stack"]
+    },
+    {
+      "object_id": "block_yellow",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 610,
+        "y_min": 530,
+        "x_max": 650,
+        "y_max": 610
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["yellow color", "rectangular block", "top right of stack"]
+    },
+    {
+      "object_id": "bowl_green",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 800,
+        "y_min": 420,
+        "x_max": 900,
+        "y_max": 540
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 820, "y": 530 },
+          "end": { "x": 890, "y": 530 }
+        }
+      ],
+      "visible_cues": ["green color", "bowl shape", "rightmost bowl"]
+    },
+    {
+      "object_id": "bowl_orange",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 600,
+        "y_min": 420,
+        "x_max": 700,
+        "y_max": 540
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 620, "y": 530 },
+          "end": { "x": 690, "y": 530 }
+        }
+      ],
+      "visible_cues": ["orange color", "bowl shape", "leftmost bowl"]
+    },
+    {
+      "object_id": "bowl_white",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 700,
+        "y_min": 420,
+        "x_max": 800,
+        "y_max": 540
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 720, "y": 530 },
+          "end": { "x": 790, "y": 530 }
+        }
+      ],
+      "visible_cues": ["white color", "bowl shape", "third bowl from left"]
+    },
+    {
+      "object_id": "bowl_yellow",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 700,
+        "y_min": 420,
+        "x_max": 800,
+        "y_max": 540
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 720, "y": 530 },
+          "end": { "x": 790, "y": 530 }
+        }
+      ],
+      "visible_cues": ["yellow color", "bowl shape", "second bowl from left"]
+    },
+    {
+      "object_id": "green_drawer",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 180,
+        "y_min": 520,
+        "x_max": 420,
+        "y_max": 650
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 200, "y": 650 },
+          "end": { "x": 400, "y": 650 }
+        }
+      ],
+      "visible_cues": ["green color", "drawer shape", "bottom drawer"]
+    },
+    {
+      "object_id": "rack",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 570,
+        "y_min": 410,
+        "x_max": 930,
+        "y_max": 600
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 590, "y": 600 },
+          "end": { "x": 910, "y": 600 }
+        }
+      ],
+      "visible_cues": ["black metal", "rack structure", "holds bowls"]
+    },
+    {
+      "object_id": "table",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 0,
+        "y_min": 600,
+        "x_max": 1000,
+        "y_max": 1000
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 0, "y": 600 },
+          "end": { "x": 1000, "y": 600 }
+        }
+      ],
+      "visible_cues": ["white surface", "horizontal", "table"]
+    },
+    {
+      "object_id": "yellow_drawer",
+      "status": "VISIBLE",
+      "confidence": 1.0,
+      "bbox": {
+        "x_min": 180,
+        "y_min": 400,
+        "x_max": 420,
+        "y_max": 520
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 200, "y": 520 },
+          "end": { "x": 400, "y": 520 }
+        }
+      ],
+      "visible_cues": ["yellow color", "drawer shape", "top drawer"]
+    }
+  ],
+  "floor_surfaces": []
+}

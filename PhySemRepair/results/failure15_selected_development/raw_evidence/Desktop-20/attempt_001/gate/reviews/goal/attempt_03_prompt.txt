@@ -1,0 +1,629 @@
+You are an independent robot-task goal grounder.
+
+Use the attached image, the natural-language instruction, and the symbolic
+entity roster below. You are not given the previous PDDL goal or initial state.
+Generate the complete desired goal from scratch; never edit or copy an old
+literal.
+
+First separate current-state context from requested effects. A declarative
+sentence such as "an object is in a drawer" describes the starting scene and is
+not a goal unless the instruction explicitly requests that relation as a
+desired result. Compile all and only requested or desired effects.
+
+For directional relations, preserve argument order exactly. For instructions
+that describe a stack from top to bottom, the top object is the first argument
+of `on`, each following object is its direct support, and the bottom object is
+directly on the named table. Include every requested effect and no unrequested
+current-state fact.
+Prefer the target-type-specific location predicate whenever the roster and
+allowed predicates provide one: for example, support by a plate uses
+`on_plate`, support by a rack uses `on_rack`, and support by a table uses
+`on_table`. Use generic `on` only when no more specific predicate matches the
+target type, including movable-on-movable stacking.
+Do not output operational bookkeeping such as `clear` or `hand_free` unless the
+instruction explicitly requests that state; ordinary placement wording does not
+request those helper predicates.
+
+Object IDs are symbolic labels. Ground color, printed title, side, or other
+references to those exact IDs using visible evidence in the image. When an ID
+encodes a printed title or category, first locate that exact visible entity
+(using OCR when useful), then read its requested color or spatial attribute;
+never infer an object's appearance from its ID. Confidence is limited by the
+least certain argument grounding. If an instruction reference cannot be matched
+reliably, return `ambiguous` instead of guessing. An ambiguous result may retain
+only the literals that are already certain, but must not fill an unresolved
+clause. Every retained literal needs its instruction span and concise grounding
+evidence. `instruction_span` must be a contiguous substring of the supplied
+instruction; capitalization may differ, but words and punctuation may not.
+
+Image visibility is not required for an object that is uniquely identified by
+the instruction and roster. For example, a uniquely named item stated to be
+inside a closed drawer can use `instruction_identifier` even when hidden. Use
+the image only when a visible attribute such as color, title, or side is needed
+to distinguish candidates.
+
+For an explicit ordered stack list, ground every listed reference but do not
+invent a different order. A deterministic compiler will enforce the declared
+top-to-bottom or bottom-to-top direction after grounding.
+
+Input:
+{
+  "allowed_goal_predicates": [
+    {
+      "arity": 1,
+      "description": "b is a bed",
+      "name": "bed"
+    },
+    {
+      "arity": 1,
+      "description": "object ?b is a bedspread",
+      "name": "bedspread"
+    },
+    {
+      "arity": 1,
+      "description": "b is a bin",
+      "name": "bin"
+    },
+    {
+      "arity": 1,
+      "description": "b is a board",
+      "name": "board"
+    },
+    {
+      "arity": 1,
+      "description": "?b is a bowl.",
+      "name": "bowl"
+    },
+    {
+      "arity": 1,
+      "description": "object b is a box",
+      "name": "box"
+    },
+    {
+      "arity": 1,
+      "description": "box b contains content",
+      "name": "box_contains"
+    },
+    {
+      "arity": 1,
+      "description": "object ?t is broken",
+      "name": "broken"
+    },
+    {
+      "arity": 1,
+      "description": "scoop s can be used to scoop from a bowl",
+      "name": "can_scoop_from_bowl"
+    },
+    {
+      "arity": 1,
+      "description": "object o can be used to stir a bowl",
+      "name": "can_stir_bowl"
+    },
+    {
+      "arity": 1,
+      "description": "?c can be used to wipe a bowl",
+      "name": "can_wipe_bowl"
+    },
+    {
+      "arity": 1,
+      "description": "object o can be used to wipe a table",
+      "name": "can_wipe_table"
+    },
+    {
+      "arity": 1,
+      "description": "c is a chair",
+      "name": "chair"
+    },
+    {
+      "arity": 1,
+      "description": "object ?o is clear (nothing on it)",
+      "name": "clear"
+    },
+    {
+      "arity": 1,
+      "description": "bowl b contains content",
+      "name": "contains"
+    },
+    {
+      "arity": 1,
+      "description": "object c is a couch",
+      "name": "couch"
+    },
+    {
+      "arity": 1,
+      "description": "?c is a counter",
+      "name": "counter"
+    },
+    {
+      "arity": 1,
+      "description": "c is a cup or a mug",
+      "name": "cup"
+    },
+    {
+      "arity": 1,
+      "description": "?d is a drawer",
+      "name": "drawer"
+    },
+    {
+      "arity": 1,
+      "description": "object ?o has been emptied",
+      "name": "emptied"
+    },
+    {
+      "arity": 1,
+      "description": "object ?t is fixed",
+      "name": "fixed"
+    },
+    {
+      "arity": 1,
+      "description": "object ?o is folded",
+      "name": "folded"
+    },
+    {
+      "arity": 1,
+      "description": "True if robot r's hand is free, i.e., not holding any object.",
+      "name": "hand_free"
+    },
+    {
+      "arity": 1,
+      "description": "h is a holder",
+      "name": "holder"
+    },
+    {
+      "arity": 2,
+      "description": "Robot r is holding object o (where o can be either an item or a tool).",
+      "name": "holding"
+    },
+    {
+      "arity": 2,
+      "description": "object o is in bin b",
+      "name": "in_bin"
+    },
+    {
+      "arity": 2,
+      "description": "Object ?o is in or inside bowl ?b.",
+      "name": "in_bowl"
+    },
+    {
+      "arity": 2,
+      "description": "object o is in box b",
+      "name": "in_box"
+    },
+    {
+      "arity": 2,
+      "description": "Object o is in cup c, where c can be a cup or a mug.",
+      "name": "in_cup"
+    },
+    {
+      "arity": 2,
+      "description": "object ?o is inside drawer ?d",
+      "name": "in_drawer"
+    },
+    {
+      "arity": 2,
+      "description": "object o is in holder h",
+      "name": "in_holder"
+    },
+    {
+      "arity": 2,
+      "description": "snack s is in pack p",
+      "name": "in_pack"
+    },
+    {
+      "arity": 2,
+      "description": "Object ?o is inside pot ?p, equivalent to 'inside' in the other domain.",
+      "name": "in_pot"
+    },
+    {
+      "arity": 2,
+      "description": "object ?o is in sink ?s, identical to the original .",
+      "name": "in_sink"
+    },
+    {
+      "arity": 1,
+      "description": "object ?o is in a coiled or tangled state",
+      "name": "is_coiled"
+    },
+    {
+      "arity": 1,
+      "description": "Object ?x, which may be a pot, drawer, or any other openable object, is open.",
+      "name": "is_open"
+    },
+    {
+      "arity": 1,
+      "description": "Object o is in the pulled state or has been pulled.",
+      "name": "is_pulled"
+    },
+    {
+      "arity": 1,
+      "description": "bedspread ?b is straightened",
+      "name": "is_straightened"
+    },
+    {
+      "arity": 2,
+      "description": "object ?o is leaning on wall ?w",
+      "name": "leaning_on_wall"
+    },
+    {
+      "arity": 1,
+      "description": "object ?l is a lid",
+      "name": "lid"
+    },
+    {
+      "arity": 2,
+      "description": "object ?o1 is on object ?o2",
+      "name": "on"
+    },
+    {
+      "arity": 2,
+      "description": "object o is on bed b",
+      "name": "on_bed"
+    },
+    {
+      "arity": 2,
+      "description": "object o is on board b",
+      "name": "on_board"
+    },
+    {
+      "arity": 2,
+      "description": "object o is on the seat of chair c",
+      "name": "on_chair_seat"
+    },
+    {
+      "arity": 2,
+      "description": "object o is on couch c",
+      "name": "on_couch"
+    },
+    {
+      "arity": 2,
+      "description": "object ?o is on counter ?c",
+      "name": "on_counter"
+    },
+    {
+      "arity": 1,
+      "description": "object o is on the floor",
+      "name": "on_floor"
+    },
+    {
+      "arity": 2,
+      "description": "Object o is on plate p, representing cases for both snacks and general objects as in the two original .",
+      "name": "on_plate"
+    },
+    {
+      "arity": 2,
+      "description": "object ?o is on rack ?r",
+      "name": "on_rack"
+    },
+    {
+      "arity": 2,
+      "description": "holder h is on sink s",
+      "name": "on_sink"
+    },
+    {
+      "arity": 2,
+      "description": "object ?o is on stove ?s",
+      "name": "on_stove"
+    },
+    {
+      "arity": 2,
+      "description": "Object ?o is on table ?t.",
+      "name": "on_table"
+    },
+    {
+      "arity": 2,
+      "description": "object o is on whiteboard stand s",
+      "name": "on_whiteboard_stand"
+    },
+    {
+      "arity": 1,
+      "description": "object p is a pack",
+      "name": "pack"
+    },
+    {
+      "arity": 1,
+      "description": "object p is a plate",
+      "name": "plate"
+    },
+    {
+      "arity": 1,
+      "description": "Object ?p is a pot.",
+      "name": "pot"
+    },
+    {
+      "arity": 2,
+      "description": "contents from ?from have been poured into ?to",
+      "name": "poured"
+    },
+    {
+      "arity": 1,
+      "description": "object ?o is pressed",
+      "name": "pressed"
+    },
+    {
+      "arity": 1,
+      "description": "object o has been pushed",
+      "name": "pushed"
+    },
+    {
+      "arity": 1,
+      "description": "?r is a rack (including any kind of rack, such as a drying rack).",
+      "name": "rack"
+    },
+    {
+      "arity": 1,
+      "description": "object ?o is a remote",
+      "name": "remote"
+    },
+    {
+      "arity": 1,
+      "description": "object o is a rod",
+      "name": "rod"
+    },
+    {
+      "arity": 1,
+      "description": "object s is a scoop",
+      "name": "scoop"
+    },
+    {
+      "arity": 1,
+      "description": "scoop s contains content",
+      "name": "scoop_contains"
+    },
+    {
+      "arity": 1,
+      "description": "object o is scrunched or deformed",
+      "name": "scrunched"
+    },
+    {
+      "arity": 1,
+      "description": "s is a sink.",
+      "name": "sink"
+    },
+    {
+      "arity": 1,
+      "description": "object o has been slid",
+      "name": "slid"
+    },
+    {
+      "arity": 1,
+      "description": "spacebar on laptop l has been pressed",
+      "name": "spacebar_pressed"
+    },
+    {
+      "arity": 1,
+      "description": "bowl b has been stirred",
+      "name": "stirred"
+    },
+    {
+      "arity": 1,
+      "description": "b is a storage box",
+      "name": "storage_box"
+    },
+    {
+      "arity": 1,
+      "description": "?s is a stove",
+      "name": "stove"
+    },
+    {
+      "arity": 1,
+      "description": "?t is a table.",
+      "name": "table"
+    },
+    {
+      "arity": 1,
+      "description": "object ?t is a tap",
+      "name": "tap"
+    },
+    {
+      "arity": 1,
+      "description": "?t is a trash chute",
+      "name": "trash_chute"
+    },
+    {
+      "arity": 1,
+      "description": "Object ?o is unfolded, i.e., in an extended or spread out state as in the original two .",
+      "name": "unfolded"
+    },
+    {
+      "arity": 1,
+      "description": "?w is a wall",
+      "name": "wall"
+    },
+    {
+      "arity": 1,
+      "description": "s is a whiteboard stand",
+      "name": "whiteboard_stand"
+    },
+    {
+      "arity": 1,
+      "description": "Object ?o is wiped, which can be either a bowl or a table.",
+      "name": "wiped"
+    }
+  ],
+  "entity_roster": [
+    {
+      "object_id": "robot",
+      "type_predicates": []
+    },
+    {
+      "object_id": "tissue",
+      "type_predicates": []
+    },
+    {
+      "object_id": "book_jam",
+      "type_predicates": []
+    },
+    {
+      "object_id": "book_patisserie",
+      "type_predicates": []
+    },
+    {
+      "object_id": "drawer_yellow",
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "object_id": "drawer_orange",
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "object_id": "drawer_teal",
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "object_id": "drawer_blue",
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "object_id": "table",
+      "type_predicates": [
+        "table"
+      ]
+    }
+  ],
+  "instruction": "There is a tissue in the yellow drawer. Put it on the table and put the white book on the pink book.",
+  "schema_version": "unidomain-goal-review-input-v1"
+}
+
+Return exactly one JSON object matching this schema. Do not use Markdown and do
+not add fields:
+{
+  "$defs": {
+    "ArgumentGroundingEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "argument_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "basis": {
+          "enum": [
+            "instruction_identifier",
+            "visible_attribute",
+            "symbolic_type",
+            "scene_reference"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "object_id": {
+          "type": "string"
+        },
+        "referring_expression": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "argument_index",
+        "object_id",
+        "referring_expression",
+        "basis",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Atom": {
+      "additionalProperties": false,
+      "properties": {
+        "arguments": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "negated": {
+          "default": false,
+          "type": "boolean"
+        },
+        "predicate": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "predicate"
+      ],
+      "type": "object"
+    },
+    "GoalLiteralEvidence": {
+      "additionalProperties": false,
+      "description": "Observable language/image evidence for one complete goal literal.",
+      "properties": {
+        "argument_groundings": {
+          "items": {
+            "$ref": "#/$defs/ArgumentGroundingEvidence"
+          },
+          "type": "array"
+        },
+        "instruction_span": {
+          "type": "string"
+        },
+        "literal": {
+          "$ref": "#/$defs/Atom"
+        }
+      },
+      "required": [
+        "literal",
+        "instruction_span",
+        "argument_groundings"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Independent full-goal reconstruction; never an atom-level patch.",
+  "properties": {
+    "ambiguity_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "type": "number"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/GoalLiteralEvidence"
+      },
+      "type": "array"
+    },
+    "goal": {
+      "items": {
+        "$ref": "#/$defs/Atom"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "unidomain-goal-state-review-v1",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "resolved",
+        "ambiguous"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "confidence"
+  ],
+  "type": "object"
+}
+
+
+Your previous JSON matched the schema but failed contextual reconstruction validation. Return a corrected JSON object whose contextual semantics satisfy every item below:
+- goal ambiguous: The instruction refers to 'the white book' and 'the pink book', but the visible books are yellow, white, and blue. There is no book with a clearly pink cover or spine, and two books (Book of Jam and A Table in Paris) have white spines. It is ambiguous which book is meant by 'the white book' and which by 'the pink book'.

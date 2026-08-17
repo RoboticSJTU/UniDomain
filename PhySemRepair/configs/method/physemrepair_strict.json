@@ -1,0 +1,11 @@
+{
+  "schema_version": "physemrepair-method-config-v1",
+  "_target_": "physemrepair.method.PhySemRepairMethod",
+  "contract_path": "src/physemrepair/resources/physical_semantics.json",
+  "enable_visual_review": true,
+  "review_max_attempts": 3,
+  "review_min_confidence": 0.8,
+  "require_visual_grounding": true,
+  "visual_grounding_policy_path": "src/physemrepair/resources/visual_grounding_policy.json",
+  "visual_grounding_max_attempts": 3
+}

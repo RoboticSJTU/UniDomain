@@ -1,0 +1,135 @@
+{
+  "schema_version": "unidomain-visual-grounding-observation-draft-v1",
+  "image": {
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920,
+    "height": 1440
+  },
+  "gravity_axis": "positive_y",
+  "entities": [
+    {
+      "object_id": "bowl",
+      "status": "VISIBLE",
+      "confidence": 0.98,
+      "bbox": {
+        "x_min": 70,
+        "y_min": 420,
+        "x_max": 270,
+        "y_max": 610
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 90, "y": 610 },
+          "end": { "x": 250, "y": 610 }
+        }
+      ],
+      "visible_cues": ["white ceramic", "round shape", "black rim"]
+    },
+    {
+      "object_id": "jujube",
+      "status": "VISIBLE",
+      "confidence": 0.95,
+      "bbox": {
+        "x_min": 120,
+        "y_min": 500,
+        "x_max": 170,
+        "y_max": 550
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["reddish-brown color", "oval shape", "inside bowl"]
+    },
+    {
+      "object_id": "orange_plate",
+      "status": "VISIBLE",
+      "confidence": 0.98,
+      "bbox": {
+        "x_min": 760,
+        "y_min": 340,
+        "x_max": 900,
+        "y_max": 600
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 770, "y": 600 },
+          "end": { "x": 890, "y": 600 }
+        }
+      ],
+      "visible_cues": ["orange color", "round plate", "vertical in rack"]
+    },
+    {
+      "object_id": "rack",
+      "status": "VISIBLE",
+      "confidence": 0.99,
+      "bbox": {
+        "x_min": 420,
+        "y_min": 340,
+        "x_max": 950,
+        "y_max": 700
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 430, "y": 700 },
+          "end": { "x": 940, "y": 700 }
+        }
+      ],
+      "visible_cues": ["black metal", "multiple slots", "holds plates"]
+    },
+    {
+      "object_id": "red_plate",
+      "status": "VISIBLE",
+      "confidence": 0.98,
+      "bbox": {
+        "x_min": 540,
+        "y_min": 350,
+        "x_max": 700,
+        "y_max": 600
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 550, "y": 600 },
+          "end": { "x": 690, "y": 600 }
+        }
+      ],
+      "visible_cues": ["red color", "round plate", "vertical in rack"]
+    },
+    {
+      "object_id": "table",
+      "status": "VISIBLE",
+      "confidence": 0.97,
+      "bbox": {
+        "x_min": 0,
+        "y_min": 340,
+        "x_max": 1000,
+        "y_max": 1000
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [
+        {
+          "start": { "x": 0, "y": 1000 },
+          "end": { "x": 1000, "y": 1000 }
+        }
+      ],
+      "visible_cues": ["green cloth", "flat horizontal surface"]
+    },
+    {
+      "object_id": "walnut",
+      "status": "VISIBLE",
+      "confidence": 0.95,
+      "bbox": {
+        "x_min": 180,
+        "y_min": 500,
+        "x_max": 230,
+        "y_max": 550
+      },
+      "region_source": "vlm_bbox",
+      "support_surfaces": [],
+      "visible_cues": ["brown color", "round shape", "inside bowl"]
+    }
+  ],
+  "floor_surfaces": []
+}

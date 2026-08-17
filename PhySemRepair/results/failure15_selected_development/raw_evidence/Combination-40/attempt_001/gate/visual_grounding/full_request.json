@@ -1,0 +1,327 @@
+{
+  "applicability": "REQUIRED",
+  "claims": [
+    {
+      "claim_id": "identity:block_blue",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "block_blue",
+      "target": null
+    },
+    {
+      "claim_id": "identity:block_green",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "block_green",
+      "target": null
+    },
+    {
+      "claim_id": "identity:block_orange",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "block_orange",
+      "target": null
+    },
+    {
+      "claim_id": "identity:block_purple",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "block_purple",
+      "target": null
+    },
+    {
+      "claim_id": "identity:block_red",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "block_red",
+      "target": null
+    },
+    {
+      "claim_id": "identity:block_yellow",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "block_yellow",
+      "target": null
+    },
+    {
+      "claim_id": "identity:bowl_green",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "bowl_green",
+      "target": null
+    },
+    {
+      "claim_id": "identity:bowl_orange",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "bowl_orange",
+      "target": null
+    },
+    {
+      "claim_id": "identity:bowl_white",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "bowl_white",
+      "target": null
+    },
+    {
+      "claim_id": "identity:bowl_yellow",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "bowl_yellow",
+      "target": null
+    },
+    {
+      "claim_id": "identity:rack",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "rack",
+      "target": null
+    },
+    {
+      "claim_id": "identity:table",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "table",
+      "target": null
+    },
+    {
+      "claim_id": "identity:yellow_drawer",
+      "kind": "object_identity",
+      "predicate": null,
+      "provenance": "candidate_initial",
+      "subject": "yellow_drawer",
+      "target": null
+    },
+    {
+      "claim_id": "relation:on_table:block_blue:table",
+      "kind": "direct_support",
+      "predicate": "on_table",
+      "provenance": "candidate_initial",
+      "subject": "block_blue",
+      "target": "table"
+    },
+    {
+      "claim_id": "relation:on_table:block_green:table",
+      "kind": "direct_support",
+      "predicate": "on_table",
+      "provenance": "candidate_initial",
+      "subject": "block_green",
+      "target": "table"
+    },
+    {
+      "claim_id": "relation:on:block_orange:block_blue",
+      "kind": "direct_support",
+      "predicate": "on",
+      "provenance": "candidate_initial",
+      "subject": "block_orange",
+      "target": "block_blue"
+    },
+    {
+      "claim_id": "relation:on:block_purple:block_green",
+      "kind": "direct_support",
+      "predicate": "on",
+      "provenance": "candidate_initial",
+      "subject": "block_purple",
+      "target": "block_green"
+    },
+    {
+      "claim_id": "relation:on:block_red:block_orange",
+      "kind": "direct_support",
+      "predicate": "on",
+      "provenance": "candidate_initial",
+      "subject": "block_red",
+      "target": "block_orange"
+    },
+    {
+      "claim_id": "relation:on:block_yellow:block_purple",
+      "kind": "direct_support",
+      "predicate": "on",
+      "provenance": "candidate_initial",
+      "subject": "block_yellow",
+      "target": "block_purple"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_green:rack",
+      "kind": "direct_support",
+      "predicate": "on_rack",
+      "provenance": "candidate_initial",
+      "subject": "bowl_green",
+      "target": "rack"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_orange:rack",
+      "kind": "direct_support",
+      "predicate": "on_rack",
+      "provenance": "candidate_initial",
+      "subject": "bowl_orange",
+      "target": "rack"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_white:rack",
+      "kind": "direct_support",
+      "predicate": "on_rack",
+      "provenance": "candidate_initial",
+      "subject": "bowl_white",
+      "target": "rack"
+    },
+    {
+      "claim_id": "relation:on_rack:bowl_yellow:rack",
+      "kind": "direct_support",
+      "predicate": "on_rack",
+      "provenance": "candidate_initial",
+      "subject": "bowl_yellow",
+      "target": "rack"
+    }
+  ],
+  "entities": [
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "block_blue",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "block_green",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "block_orange",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "block_purple",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "block_red",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": false,
+      "is_stable_root": false,
+      "object_id": "block_yellow",
+      "required_identity": true,
+      "type_predicates": []
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "bowl_green",
+      "required_identity": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "bowl_orange",
+      "required_identity": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "bowl_white",
+      "required_identity": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": false,
+      "object_id": "bowl_yellow",
+      "required_identity": true,
+      "type_predicates": [
+        "bowl"
+      ]
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "green_drawer",
+      "required_identity": false,
+      "type_predicates": [
+        "drawer"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "rack",
+      "required_identity": true,
+      "type_predicates": [
+        "rack"
+      ]
+    },
+    {
+      "can_directly_support": true,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "table",
+      "required_identity": true,
+      "type_predicates": [
+        "table"
+      ]
+    },
+    {
+      "can_directly_support": false,
+      "is_fixture": true,
+      "is_stable_root": true,
+      "object_id": "yellow_drawer",
+      "required_identity": true,
+      "type_predicates": [
+        "drawer"
+      ]
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "38c304fd97f9913dca2bd70adff0618a4376740bc4ec06a4c329cfe3223d5916",
+    "width": 1920
+  },
+  "reason": "non-passthrough candidate requires pixel evidence for action-critical initial relations",
+  "schema_version": "unidomain-visual-grounding-request-v1"
+}

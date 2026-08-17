@@ -1,0 +1,39 @@
+{
+  "blockers": [
+    "rack: Multiple disjoint or excessive horizontal dark-band interpretations remain; rail assignment abstained."
+  ],
+  "config_sha256": "14741c94bdd7dcb29ca1282f70bba6aa33cf2ad6da0e2dc9fb3b794c37549717",
+  "diagnostics": [
+    {
+      "accepted_segment_count": 0,
+      "candidate_band_count": 8,
+      "dark_pixel_fraction": 0.4167942005638341,
+      "explanation": "Multiple disjoint or excessive horizontal dark-band interpretations remain; rail assignment abstained.",
+      "gray_dynamic_range": 0.43529411764705883,
+      "object_id": "rack",
+      "otsu_threshold": 0.302734375,
+      "rejected_band_counts": {
+        "insufficient_dark_fill": 0,
+        "insufficient_local_contrast": 2,
+        "too_thick": 1
+      },
+      "status": "AMBIGUOUS"
+    }
+  ],
+  "gravity_axis": "positive_y",
+  "image": {
+    "height": 1440,
+    "sha256": "7b32e5599a3c565417172bfbce0c3b310678fc46cd21a86c0250eceff2cdc146",
+    "width": 1920
+  },
+  "producer": "numpy-pillow-adaptive-fixture-surfaces-v1",
+  "proposals": [
+    {
+      "object_id": "rack",
+      "status": "AMBIGUOUS",
+      "support_surfaces": []
+    }
+  ],
+  "schema_version": "unidomain-adaptive-fixture-surfaces-v1",
+  "status": "ABSTAINED"
+}

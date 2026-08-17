@@ -1,0 +1,34 @@
+{
+    "objects": [
+        "bowl1",
+        "jujube1",
+        "orange_plate",
+        "rack1",
+        "red_plate",
+        "robot",
+        "table1",
+        "walnut1"
+    ],
+    "init": [
+        "(bowl bowl1)",
+        "(clear bowl1)",
+        "(clear jujube1)",
+        "(clear orange_plate)",
+        "(clear red_plate)",
+        "(clear walnut1)",
+        "(hand_free robot)",
+        "(in_bowl jujube1 bowl1)",
+        "(in_bowl walnut1 bowl1)",
+        "(on_rack orange_plate rack1)",
+        "(on_rack red_plate rack1)",
+        "(on_table bowl1 table1)",
+        "(plate orange_plate)",
+        "(plate red_plate)",
+        "(rack rack1)",
+        "(stable_support_root table1)",
+        "(table table1)",
+        "(valid_stack_context bowl1)",
+        "(valid_stack_context rack1)"
+    ],
+    "goal": "(and (on_plate jujube1 red_plate) (on_plate walnut1 orange_plate))"
+}
